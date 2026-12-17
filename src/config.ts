@@ -20,4 +20,7 @@ export const esyoh = {
   showSample: import.meta.env.PUBLIC_PREVIEW === 'true',
   pixelId: '',
   widgetId: '',
+  // The first real widget, a test at Jill's request (December 17, 2026): programs by degree, on /training/ only.
+  domain: 'gointocybersecurity.com',
+  programsWidget: '857503',
 };

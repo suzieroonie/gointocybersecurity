@@ -1,6 +1,7 @@
 ---
 import Hub from '../../layouts/Hub.astro';
 import Training from '../../components/Training.astro';
+import Programs from '../../components/Programs.astro';
 import LinkList from '../../components/LinkList.astro';
 import { allLinks, sectionInfo } from '../../lib';
 const links = await allLinks();
@@ -8,6 +9,10 @@ const next = ['/guides/degree-or-certificate/', '/guides/cost/', '/guides/choosi
 const info = await sectionInfo('training');
 ---
 <Hub {...info} title="Cybersecurity Training: 5 Routes Compared" description="Compare five ways to train for cybersecurity: self-study, certificates, associate, bachelor's and master's degrees, with time and trade-offs." name="Training" path="/training/" h1="How to train for cybersecurity" lead="There's no single right route. The best one depends on what you've already done, what you can spend and how soon you need a paycheck.">
+  <Programs />
   <Training />
-  <div class="bg-surface px-gutter py-band"><div class="mx-auto max-w-page"><h2 class="text-title-l">Before you decide</h2><div class="mt-7"><LinkList items={next} /></div></div></div>
+  <div class="bg-surface px-gutter py-band"><div class="mx-auto max-w-page"><p class="ready"><span class="font-display text-title-m">Know which route fits?</span> <a href="#programs" class="btn">See programs by degree</a></p><h2 class="text-title-l">Before you decide</h2><div class="mt-7"><LinkList items={next} /></div></div></div>
 </Hub>
+<style>
+  .ready { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem 2rem; margin-bottom: clamp(2.5rem, 5vw, 4rem); padding-bottom: 2rem; border-bottom: 1px solid var(--color-rule); font-weight: 750; }
+</style>

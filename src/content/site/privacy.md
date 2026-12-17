@@ -34,6 +34,8 @@ We receive your name, email address and message, and we use them only to answer 
 
 School listings marked "Sponsored" are provided by an advertising partner. When they're on a page, the partner may use cookies or similar tools to show schools that fit your area and to record visits from our site.
 
+Our training page has one of these listings now, from a company called ESYOH. When that page opens, ESYOH receives its address and title, your IP address, and details about your browser and device, such as screen size, language and time zone. It uses those details to recognize the same device again, count visits and catch false clicks.
+
 If you fill in a form or visit a school through a listing, the details you give go to that partner and the school, under their own privacy policies. They may contact you by phone, text or email if you agree to that on their form.
 
 ## Children

@@ -1,0 +1,82 @@
+---
+// A sponsored ESYOH widget: cybersecurity programs by degree level. Each level is a window in the tower that lights up.
+// ESYOH's code draws the links, so it needs a script. If the script is blocked, people get a link to our own school list.
+// Their stylesheet is turned off with their own "remove_css" setting, and the look comes from here instead.
+import { esyoh } from '../config';
+type Props = Record<string, never>;
+---
+<aside id="programs" aria-labelledby="programs-title" class="relative z-1 bg-fog px-gutter">
+  <div class="panel mx-auto max-w-page">
+    <div class="words">
+      <p class="text-small"><strong>Sponsored.</strong> Schools pay to be in these results.</p>
+      <h2 id="programs-title" class="mt-3 text-title-l">Find a program by degree</h2>
+      <p class="mt-4 text-lead text-ink-soft">Choose a level to see matching programs.</p>
+    </div>
+    <div class="tower on-dark">
+      <div class="esy_widget_container"><p class="fallback">The sponsored list didn't load. You can still <a href="/schools/">browse schools by state</a>.</p></div>
+    </div>
+    <p class="unsure">Not sure which one you need? <a href="#training">Compare the five routes</a> first.</p>
+  </div>
+</aside>
+<script is:inline defer data-cfasync="false" src="https://www.esyoh.com/clients/js/widget.js?ver=3.0.0" id="esyoh-widget-js"></script>
+<script is:inline data-cfasync="false" define:vars={{ domain: esyoh.domain, widget: esyoh.programsWidget }}>
+  document.addEventListener('DOMContentLoaded', () => {
+    const box = document.querySelector('#programs .esy_widget_container');
+    if (!box) return;
+    // An ad blocker stopped it: close up the empty space and show the link to our own list.
+    if (!window.ESY) { box.closest('.panel')?.classList.add('blocked'); return; }
+    // Marks the links as paid for search engines, and drops the stray hyphen ESYOH puts before "See All". Addresses stay as they are.
+    new MutationObserver(() => {
+      for (const link of box.querySelectorAll('a[href*="/find-schools/"]')) {
+        link.rel = 'sponsored';
+        if (link.getAttribute('aria-hidden') === 'true') link.tabIndex = -1;
+        else if (/^\s*-/.test(link.textContent)) link.textContent = link.textContent.replace(/^\s*-\s*/, '');
+      }
+    }).observe(box, { childList: true, subtree: true });
+    window.ESY.Widget({ domain_id: domain, widget_id: widget, remove_css: 'y' });
+  });
+</script>
+<style>
+  .panel { position: relative; top: -2.25rem; display: grid; border-radius: var(--radius-control); background: var(--color-sheet); box-shadow: 0 1.75rem 4rem -1.5rem rgb(5 8 15 / 0.55); }
+  .words { padding: clamp(1.25rem, 3.5vw, 3rem); }
+  .unsure { padding: 1.25rem clamp(1.25rem, 3.5vw, 3rem); }
+  .tower { position: relative; padding: clamp(0.75rem, 1.6vw, 1.25rem); background: var(--color-night); }
+  /* Room is held for the list so the page doesn't jump when it arrives. */
+  .esy_widget_container { position: relative; min-height: 31.25rem !important; }
+  .fallback { padding: 1.5rem; visibility: hidden; animation: show 0s 4s forwards; }
+  .blocked .esy_widget_container { min-height: 0 !important; }
+  .blocked .fallback { visibility: visible; }
+  @keyframes show { to { visibility: visible; } }
+  @media (width >= 64rem) {
+    .panel { grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); grid-template-rows: 3fr 2fr; }
+    .words { align-self: end; padding-bottom: 0; }
+    .unsure { align-self: start; }
+    .tower { grid-area: 1 / 2 / span 2; border-radius: 0 var(--radius-control) var(--radius-control) 0; }
+    .esy_widget_container { min-height: 27.5rem !important; }
+  }
+
+  .panel.blocked { grid-template: none; }
+  .blocked .tower { grid-area: auto; border-radius: 0; }
+  .blocked .words { padding-bottom: 1.5rem; }
+
+  .tower :global(.esy_widget_header) { padding: 0.15rem 0.25rem 0.75rem; font-size: var(--text-small); color: var(--color-on-dark-soft); }
+  .tower :global(ul) { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.5rem; }
+  /* Wide word spacing puts each word on its own line, so the degree level can be set large without changing ESYOH's text. */
+  .tower :global(li:not(:last-child) a) { word-spacing: 100vw; }
+  .tower :global(li:not(:last-child) a::first-line) { font: 750 min(var(--text-title-m), 18.5cqi) / 1.2 var(--font-display); }
+  .tower :global(li) { container-type: inline-size; }
+  .tower :global(li a) { display: block; height: 100%; min-height: 7.5rem; padding: 1.1rem clamp(0.7rem, 1.2vw, 1.1rem); border-radius: var(--radius-pane); background: var(--color-block); color: var(--color-on-dark); box-shadow: inset 0 -3.5rem 3rem -2.5rem rgb(5 8 15 / 0.55); line-height: 1.25; text-decoration: none; transition: background 0.35s, color 0.2s, box-shadow 0.35s; }
+  .tower :global(li a:is(:hover, :focus-visible)) { background: var(--color-accent); color: var(--color-on-accent); box-shadow: 0 0 2.5rem rgb(244 96 15 / 0.6); }
+  /* The last link is "See All", the one button that's always lit. */
+  .tower :global(li:last-child) { grid-column: 1 / -1; }
+  .tower :global(li:last-child a) { display: grid; min-height: 3.75rem; box-shadow: none; place-content: center; padding: 0.75rem 1rem; background: var(--color-accent); color: var(--color-on-accent); font-weight: 700; font-size: var(--text-lead); text-align: center; }
+  .tower :global(li:last-child a:is(:hover, :focus-visible)) { background: var(--color-accent-hot); }
+  @media (width >= 40rem) { .tower :global(ul) { grid-template-columns: repeat(3, minmax(0, 1fr)); } .tower :global(li:not(:last-child) a) { min-height: 9rem; } .esy_widget_container { min-height: 27.5rem !important; } }
+
+  /* ESYOH's own ad label and its explanation */
+  .tower :global(.esy_sponsored) { position: relative; padding-top: 0.5rem; text-align: right; font-size: var(--text-small); }
+  .tower :global(.disclosure-trigger) { min-height: 1.75rem; padding: 0 0.25rem; color: var(--color-on-dark-soft); text-decoration: underline; text-underline-offset: 0.2em; }
+  .tower :global(.disclosure-tooltip) { position: absolute; right: 0; bottom: 100%; z-index: 2; width: min(24rem, 100%); padding: 1rem 1.15rem; border-radius: var(--radius-control); background: var(--color-sheet); color: var(--color-ink); text-align: left; box-shadow: 0 1rem 2.5rem rgb(5 8 15 / 0.5); }
+  .tower :global(.disclosure-tooltip a) { color: var(--color-link) !important; }
+  .tower :global(.disclosure-credit) { display: block; margin-top: 0.5rem; }
+</style>

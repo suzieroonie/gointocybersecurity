@@ -112,6 +112,9 @@ This site earns money from ESYOH school listings. ESYOH reviews a finished site 
 - `src/config.ts` holds both switches. Change them only when Jill says so.
 - Launched December 17, 2026. If `launched` is set back to `false`, every page carries `noindex, nofollow`.
 - Until ESYOH approves the site, no listings appear on the public site. The made-up sample shows only in a private preview: `PUBLIC_PREVIEW=true npm run build`.
+- Exception: `Programs.astro` is a real ESYOH widget on `/training/`, a test Jill asked for. It stays there only until she says otherwise.
+- ESYOH widgets won't show on a page whose title, main heading or address contains the word "free".
+- Never change the addresses in ESYOH's links. They carry the tracking that pays. Don't click them to test; that can count as a false click.
 - Mark every paid listing "Sponsored" and keep the disclosure in the footer. Listings never change the advice, pay figures or order of schools.
 
 ## Pages
