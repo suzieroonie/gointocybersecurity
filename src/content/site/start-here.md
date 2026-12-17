@@ -9,7 +9,7 @@ order: 1
 updated: 2026-12-17
 facts: []
 faqs: [{"q": "Do I need to be good at math?", "a": "No. Basic arithmetic covers most jobs. Careful reading matters far more."}, {"q": "Do I need a degree?", "a": "It helps, but people do get in without one, usually through IT support and certifications."}, {"q": "Can I work from home?", "a": "Many people do, often after a year or two in an office. Be wary of ads promising remote work with no experience."}]
-sources: [{"label": "Bureau of Labor Statistics, information security analysts", "url": "https://www.bls.gov/ooh/computer-and-information-technology/information-security-analysts.htm"}, {"label": "Bureau of Labor Statistics, computer support specialists", "url": "https://www.bls.gov/ooh/computer-and-information-technology/computer-support-specialists.htm"}, {"label": "SecurityWeek, cybersecurity job postings, October 2026", "url": "https://www.securityweek.com/us-cybersecurity-job-postings-fall-26-as-ai-security-engineer-demand-soars/amp/"}]
+sources: [{"label": "Bureau of Labor Statistics, information security analysts", "url": "https://www.bls.gov/ooh/computer-and-information-technology/information-security-analysts.htm"}, {"label": "Bureau of Labor Statistics, computer support specialists", "url": "https://www.bls.gov/ooh/computer-and-information-technology/computer-support-specialists.htm"}, {"label": "SecurityWeek, cybersecurity job postings, October 2026", "url": "https://www.securityweek.com/us-cybersecurity-job-postings-fall-26-as-ai-security-engineer-demand-soars/"}]
 related: ["/guides/no-experience/", "/careers/", "/training/", "/guides/glossary/"]
 ---
 ## What cybersecurity is

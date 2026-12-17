@@ -10,7 +10,7 @@ updated: 2026-12-17
 time: "1 to 2 years"
 facts: []
 faqs: [{"q": "Do I need the GRE?", "a": "Many cybersecurity programs don't ask for it. Check each school's page."}, {"q": "Can I get a master's in cybersecurity without an IT degree?", "a": "Yes. Some programs are designed for it and begin with catch-up courses."}]
-sources: [{"label": "ISC2, CISSP experience rules", "url": "https://www.isc2.org/Insights/2026/05/CISSP-Experiene-Waiver-Updates"}, {"label": "U.S. Department of Education, IPEDS, 2024–25", "url": "https://nces.ed.gov/ipeds/"}]
+sources: [{"label": "ISC2, CISSP experience rules", "url": "https://www.isc2.org/insights/2026/05/cissp-experiene-waiver-updates"}, {"label": "U.S. Department of Education, IPEDS, 2024–25", "url": "https://nces.ed.gov/ipeds/"}]
 related: ["/exams/cissp/", "/careers/security-engineer/", "/schools/online/", "/guides/paying-for-school/"]
 ---
 ## When it makes sense

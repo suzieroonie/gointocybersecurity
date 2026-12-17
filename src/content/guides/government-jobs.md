@@ -10,7 +10,7 @@ updated: 2026-12-17
 group: "Getting hired"
 facts: []
 faqs: [{"q": "Can I get a security clearance on my own?", "a": "No. An employer or agency has to sponsor you for a job that needs one."}, {"q": "Do all government cybersecurity jobs need a clearance?", "a": "No. Many state, city and school district jobs don't, and neither do some federal ones."}]
-sources: [{"label": "Bureau of Labor Statistics, wages, May 2025", "url": "https://www.bls.gov/oes/"}, {"label": "CompTIA CySA+, Defense Department approval", "url": "https://www.comptia.org/en-eu/blog/what-is-comptia-cysa-certification/"}, {"label": "UMBC, Scholarship for Service facts", "url": "https://cybersecurity.umbc.edu/scholarship-for-service-sfs"}]
+sources: [{"label": "Bureau of Labor Statistics, wages, May 2025", "url": "https://www.bls.gov/oes/"}, {"label": "CompTIA CySA+, Defense Department approval", "url": "https://www.comptia.org/en-eu/blog/what-is-comptia-cysa-certification/"}, {"label": "UMBC, Scholarship for Service facts", "url": "https://cybersecurity.umbc.edu/scholarship-for-service-sfs/"}]
 related: ["/pay/", "/guides/paying-for-school/", "/exams/security-plus/", "/careers/compliance-analyst/"]
 ---
 ## Where the jobs are

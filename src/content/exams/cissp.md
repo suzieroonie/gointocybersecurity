@@ -12,7 +12,7 @@ cost: "$749"
 from: "ISC2"
 facts: [{"label": "Experience", "value": "Five years, or four with a waiver"}]
 faqs: [{"q": "Can I get CISSP with no experience?", "a": "You can pass the exam and become an Associate of ISC2, but you can't call yourself a CISSP until you have the work experience."}, {"q": "Does a degree count toward CISSP?", "a": "A qualifying degree can replace one of the five years."}]
-sources: [{"label": "ISC2, CISSP experience rules, May 2026", "url": "https://www.isc2.org/insights/2026/05/cissp-experiene-waiver-updates"}, {"label": "CSO, CISSP requirements and cost", "url": "https://www.csoonline.com/article/3602822/cissp-certification-requirements-training-and-cost.html"}]
+sources: [{"label": "ISC2, CISSP experience rules, May 2026", "url": "https://www.isc2.org/insights/2026/05/cissp-experiene-waiver-updates"}, {"label": "ISC2, exam prices", "url": "https://www.isc2.org/Register-For-Exam/ISC2-Exam-Pricing"}]
 related: ["/exams/security-plus/", "/careers/security-engineer/", "/training/masters-degree/", "/exams/cysa-plus/"]
 ---
 ## Why beginners keep seeing it

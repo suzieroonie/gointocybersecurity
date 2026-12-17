@@ -10,7 +10,7 @@ updated: 2026-12-17
 group: "Paying for it"
 facts: []
 faqs: [{"q": "What does NSA-recognized mean?", "a": "The National Security Agency has reviewed the school's cybersecurity program and named it a Center of Academic Excellence. It doesn't mean the school is part of the NSA."}, {"q": "Are for-profit schools bad?", "a": "Not all of them. But they often cost several times the community college price, so make them show you what the extra money buys."}]
-sources: [{"label": "National Security Agency, Centers of Academic Excellence", "url": "https://www.nsa.gov/resources/students-educators/centers-academic-excellence/"}, {"label": "CAE Community, NSA-recognized institutions", "url": "https://maps.caecommunity.org/"}, {"label": "U.S. Department of Education, IPEDS, 2024–25", "url": "https://nces.ed.gov/ipeds/"}]
+sources: [{"label": "National Security Agency, Centers of Academic Excellence", "url": "https://www.nsa.gov/Academics/Centers-of-Academic-Excellence/"}, {"label": "CAE Community, NSA-recognized institutions", "url": "https://maps.caecommunity.org/"}, {"label": "U.S. Department of Education, IPEDS, 2024–25", "url": "https://nces.ed.gov/ipeds/"}]
 related: ["/schools/", "/schools/online/", "/guides/cost/", "/guides/bootcamps/"]
 ---
 ## Check 1: is it accredited?

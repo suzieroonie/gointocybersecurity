@@ -10,7 +10,7 @@ updated: 2026-12-17
 time: "Often 3 to 6 months, part time"
 facts: []
 faqs: [{"q": "Can I really get a job without a degree?", "a": "Yes, usually starting in IT support. The government's guide says both support and security analyst jobs can be open to people with a diploma plus certifications."}, {"q": "How much does self-study cost?", "a": "You can learn for free. Budget about $440 for the Security+ exam, plus a little for practice tests."}]
-sources: [{"label": "Bureau of Labor Statistics, information security analysts", "url": "https://www.bls.gov/ooh/computer-and-information-technology/information-security-analysts.htm"}, {"label": "Bureau of Labor Statistics, computer support specialists", "url": "https://www.bls.gov/ooh/computer-and-information-technology/computer-support-specialists.htm"}, {"label": "CompTIA Security+", "url": "https://www.comptia.org/certifications/security"}]
+sources: [{"label": "Bureau of Labor Statistics, information security analysts", "url": "https://www.bls.gov/ooh/computer-and-information-technology/information-security-analysts.htm"}, {"label": "Bureau of Labor Statistics, computer support specialists", "url": "https://www.bls.gov/ooh/computer-and-information-technology/computer-support-specialists.htm"}, {"label": "CompTIA Security+", "url": "https://www.comptia.org/en-us/certifications/security/"}]
 related: ["/exams/security-plus/", "/guides/practice-at-home/", "/guides/no-experience/", "/exams/google-cybersecurity-certificate/"]
 ---
 ## Is this you?

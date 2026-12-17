@@ -10,7 +10,7 @@ updated: 2026-12-17
 group: "Getting started"
 facts: []
 faqs: [{"q": "Is cybersecurity still a good career in 2027?", "a": "For people who like the work and can be patient about the first job, yes. It's a poor choice if you only heard that it's easy money."}]
-sources: [{"label": "Dice, AI and cybersecurity careers", "url": "https://dice.com/career-advice/cyber-pros-ai-and-other-advanced-skills-will-matter-more-in-2026"}, {"label": "SecurityWeek, cybersecurity job postings, October 2026", "url": "https://www.securityweek.com/us-cybersecurity-job-postings-fall-26-as-ai-security-engineer-demand-soars/amp/"}, {"label": "Bureau of Labor Statistics, information security analysts", "url": "https://www.bls.gov/ooh/computer-and-information-technology/information-security-analysts.htm"}]
+sources: [{"label": "Dice, AI and cybersecurity careers", "url": "https://www.dice.com/career-advice/cyber-pros-ai-and-other-advanced-skills-will-matter-more-in-2026"}, {"label": "SecurityWeek, cybersecurity job postings, October 2026", "url": "https://www.securityweek.com/us-cybersecurity-job-postings-fall-26-as-ai-security-engineer-demand-soars/"}, {"label": "Bureau of Labor Statistics, information security analysts", "url": "https://www.bls.gov/ooh/computer-and-information-technology/information-security-analysts.htm"}]
 related: ["/guides/how-long/", "/careers/soc-analyst/", "/guides/no-experience/", "/guides/practice-at-home/"]
 ---
 ## What's already changing

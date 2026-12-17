@@ -12,7 +12,7 @@ cost: "About $548 for both"
 from: "CompTIA"
 facts: [{"label": "Exams", "value": "Two, up to 90 questions each"}]
 faqs: [{"q": "Is A+ worth it for cybersecurity?", "a": "Indirectly. It helps you get the IT job that leads to security. It isn't a security certification."}, {"q": "How long does A+ take?", "a": "Two to four months part time for both exams is common."}]
-sources: [{"label": "CompTIA A+ V15 exam details", "url": "https://www.comptia.org/en-us/certifications/a/core-1-v15/"}, {"label": "CBT Nuggets, A+ exam price", "url": "https://www.cbtnuggets.com/blog/certifications/comptia/comptia-a-plus-exam-update-2025"}]
+sources: [{"label": "CompTIA A+ V15 exam details", "url": "https://www.comptia.org/en-us/certifications/a/core-1-v15/"}, {"label": "StationX, U.S. exam prices, December 2026", "url": "https://app.stationx.net/vouchers/comptia-exam-cost/united-states"}]
 related: ["/careers/help-desk-technician/", "/exams/network-plus/", "/exams/certified-in-cybersecurity/", "/guides/no-experience/"]
 ---
 ## Who should take it

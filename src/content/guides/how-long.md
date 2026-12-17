@@ -10,7 +10,7 @@ updated: 2026-12-17
 group: "Getting started"
 facts: []
 faqs: [{"q": "Can I get into cybersecurity in three months?", "a": "You can learn the basics in three months. Landing a security job that fast, from zero, is rare."}]
-sources: [{"label": "Bureau of Labor Statistics, information security analysts", "url": "https://www.bls.gov/ooh/computer-and-information-technology/information-security-analysts.htm"}, {"label": "SecurityWeek, cybersecurity job postings, October 2026", "url": "https://www.securityweek.com/us-cybersecurity-job-postings-fall-26-as-ai-security-engineer-demand-soars/amp/"}]
+sources: [{"label": "Bureau of Labor Statistics, information security analysts", "url": "https://www.bls.gov/ooh/computer-and-information-technology/information-security-analysts.htm"}, {"label": "SecurityWeek, cybersecurity job postings, October 2026", "url": "https://www.securityweek.com/us-cybersecurity-job-postings-fall-26-as-ai-security-engineer-demand-soars/"}]
 related: ["/guides/no-experience/", "/training/", "/careers/help-desk-technician/", "/guides/will-ai-replace-cybersecurity-jobs/"]
 ---
 ## Starting from zero

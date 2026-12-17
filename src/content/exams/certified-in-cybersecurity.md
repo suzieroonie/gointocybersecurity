@@ -12,7 +12,7 @@ cost: "$199"
 from: "ISC2"
 facts: [{"label": "Yearly fee", "value": "$50"}]
 faqs: [{"q": "Is the ISC2 CC exam still free?", "a": "Not for new people. The free program ended on May 20, 2026, and the exam now costs $199."}, {"q": "Can CC get me a job?", "a": "Rarely by itself. It shows you're serious, and it helps most alongside IT experience."}]
-sources: [{"label": "ISC2, why the free program ended", "url": "https://www.isc2.org/1MCC"}, {"label": "ISC2 announcement, April 2026", "url": "https://www.isc2.org/insights/2026/04/one-million-certified-cyber-conclusion"}]
+sources: [{"label": "ISC2, why the free program ended", "url": "https://www.isc2.org/landing/1mcc"}, {"label": "ISC2 announcement, April 2026", "url": "https://www.isc2.org/insights/2026/04/one-million-certified-cyber-conclusion"}]
 related: ["/exams/security-plus/", "/training/self-study/", "/exams/google-cybersecurity-certificate/", "/guides/no-experience/"]
 ---
 ## What changed

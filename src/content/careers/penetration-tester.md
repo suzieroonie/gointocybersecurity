@@ -12,7 +12,7 @@ firstJob: "Rarely"
 pay: "$129,180"
 facts: []
 faqs: [{"q": "Can I become a penetration tester without a degree?", "a": "Yes, some do. You'll need strong proof of skill and usually several years of related work."}, {"q": "Is ethical hacking legal?", "a": "Only with written permission from the owner of the system, and only within the limits they set."}]
-sources: [{"label": "Bureau of Labor Statistics, information security analysts", "url": "https://www.bls.gov/ooh/computer-and-information-technology/information-security-analysts.htm"}, {"label": "SecurityWeek, cybersecurity job postings, October 2026", "url": "https://www.securityweek.com/us-cybersecurity-job-postings-fall-26-as-ai-security-engineer-demand-soars/amp/"}]
+sources: [{"label": "Bureau of Labor Statistics, information security analysts", "url": "https://www.bls.gov/ooh/computer-and-information-technology/information-security-analysts.htm"}, {"label": "SecurityWeek, cybersecurity job postings, October 2026", "url": "https://www.securityweek.com/us-cybersecurity-job-postings-fall-26-as-ai-security-engineer-demand-soars/"}]
 related: ["/careers/soc-analyst/", "/guides/practice-at-home/", "/careers/security-engineer/", "/guides/bootcamps/"]
 ---
 ## What the day is like

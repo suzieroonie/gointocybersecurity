@@ -10,7 +10,7 @@ updated: 2026-12-17
 time: "About 4 years, less with transfer credits"
 facts: []
 faqs: [{"q": "Is a cybersecurity degree hard?", "a": "The math is lighter than computer science. The volume of new terms is what surprises people. Steady weekly study beats cramming."}, {"q": "Can I get a bachelor's in cybersecurity online?", "a": "Yes. More than 80 schools on our list report an online bachelor's you can finish at a distance."}]
-sources: [{"label": "Bureau of Labor Statistics, information security analysts", "url": "https://www.bls.gov/ooh/computer-and-information-technology/information-security-analysts.htm"}, {"label": "U.S. Department of Education, IPEDS, 2024–25", "url": "https://nces.ed.gov/ipeds/"}, {"label": "National Security Agency, Centers of Academic Excellence", "url": "https://www.nsa.gov/resources/students-educators/centers-academic-excellence/"}]
+sources: [{"label": "Bureau of Labor Statistics, information security analysts", "url": "https://www.bls.gov/ooh/computer-and-information-technology/information-security-analysts.htm"}, {"label": "U.S. Department of Education, IPEDS, 2024–25", "url": "https://nces.ed.gov/ipeds/"}, {"label": "National Security Agency, Centers of Academic Excellence", "url": "https://www.nsa.gov/Academics/Centers-of-Academic-Excellence/"}]
 related: ["/guides/degree-or-certificate/", "/guides/choosing-a-school/", "/schools/online/", "/training/masters-degree/"]
 ---
 ## Who needs one

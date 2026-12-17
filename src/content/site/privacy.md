@@ -20,6 +20,8 @@ The practice cases and school filters run on your own device. Your answers aren'
 
 Like nearly every website, ours is delivered by a hosting company, Cloudflare. It keeps basic technical records, such as IP addresses and pages requested, to keep the site secure and working.
 
+Cloudflare also adds a small script that counts visits and measures how quickly pages load. We use the totals to see which pages are useful and whether anything is slow.
+
 ## If you use our contact form
 
 We receive your name, email address and message, and we use them only to answer you. The form is delivered to our email inbox by Cloudflare, the company that hosts this site. We don't add you to a mailing list or share your message with schools. Ask us and we'll delete it.

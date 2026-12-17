@@ -12,7 +12,7 @@ cost: "About $439"
 from: "CompTIA"
 facts: [{"label": "Questions", "value": "Up to 90 in 90 minutes"}, {"label": "Passing score", "value": "750 out of 900"}]
 faqs: [{"q": "Is Security+ hard for beginners?", "a": "It covers a lot of ground, and the terms are new. Most beginners need two to four months of steady study."}, {"q": "Does Security+ expire?", "a": "Yes, after three years. You can renew it with continuing education or by passing a newer or higher exam."}, {"q": "Should I take Network+ first?", "a": "It helps, because security makes more sense once you know networks. If money is tight, study the topics and pay only for the Security+ exam."}]
-sources: [{"label": "CompTIA Security+", "url": "https://www.comptia.org/certifications/security"}, {"label": "CompTIA Security+ V7 exam details", "url": "https://www.comptia.org/pt/certificacoes/security"}, {"label": "StationX, Security+ versions, November 2026", "url": "https://app.stationx.net/articles/comptia-security-plus-exam-cost"}, {"label": "HackerDNA, Security+ price, 2026", "url": "https://hackerdna.com/blog/costo-certificacion-security-plus"}]
+sources: [{"label": "CompTIA Security+", "url": "https://www.comptia.org/en-us/certifications/security/"}, {"label": "CompTIA Security+ V7 exam details", "url": "https://www.comptia.org/en-us/certifications/security/v7/"}, {"label": "StationX, Security+ versions, November 2026", "url": "https://app.stationx.net/articles/comptia-security-plus-exam-cost"}, {"label": "HackerDNA, Security+ price, 2026", "url": "https://hackerdna.com/blog/security-plus-certification-cost"}]
 related: ["/training/self-study/", "/exams/network-plus/", "/careers/soc-analyst/", "/guides/practice-at-home/"]
 ---
 ## Two versions are out right now

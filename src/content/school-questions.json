@@ -1,7 +1,7 @@
 [
   { "id": "price", "order": 1, "question": "What will I pay in total?", "why": "Ask for one number that includes books, fees and any exam." },
   { "id": "exam", "order": 2, "question": "Which exam does this prepare me for?", "why": "Get the version too, and ask if the exam fee is included." },
-  { "id": "nsa", "order": 3, "question": "Is the program on the NSA's list?", "why": "The National Security Agency recognizes strong programs as Centers of Academic Excellence.", "link": { "label": "About the NSA program", "url": "https://www.nsa.gov/resources/students-educators/centers-academic-excellence/" } },
+  { "id": "nsa", "order": 3, "question": "Is the program on the NSA's list?", "why": "The National Security Agency recognizes strong programs as Centers of Academic Excellence.", "link": { "label": "About the NSA program", "url": "https://www.nsa.gov/Academics/Centers-of-Academic-Excellence/" } },
   { "id": "practice", "order": 4, "question": "How much of it is hands-on?", "why": "You want practice labs you can talk about in an interview." },
   { "id": "jobs", "order": 5, "question": "What first jobs did last year's graduates get?", "why": "Ask for job titles and how many students finished." }
 ]
