@@ -1,11 +1,10 @@
 ---
-interface Props { id: string; title: string; lead?: string; tone?: 'navy' | 'dawn' | 'fog' | 'surface'; split?: boolean }
+interface Props { id: string; title: string; lead?: string; tone?: 'navy' | 'fog' | 'surface'; split?: boolean }
 const { id, title, lead, tone = 'surface', split = false } = Astro.props;
-const tones = { navy: 'on-dark bg-navy', dawn: 'on-dark dawn', fog: 'bg-fog', surface: 'bg-surface' } as const;
-const dark = tone === 'navy' || tone === 'dawn';
+const tones = { navy: 'on-dark bg-navy', fog: 'bg-fog', surface: 'bg-surface' } as const;
+const dark = tone === 'navy';
 ---
 <section id={id} aria-labelledby={`${id}-title`} class:list={['relative px-gutter py-band', tones[tone]]}>
-  <slot name="behind" />
   <div class:list={['relative mx-auto max-w-page', split && 'lg:grid lg:grid-cols-[minmax(0,1fr)_minmax(0,1.6fr)] lg:gap-x-16']}>
     <div>
       <h2 id={`${id}-title`} class="max-w-head text-title-l">{title}</h2>
@@ -14,7 +13,3 @@ const dark = tone === 'navy' || tone === 'dawn';
     <slot />
   </div>
 </section>
-<style>
-  /* The sky getting lighter. Stays dark enough for white text all the way down. */
-  .dawn { background: radial-gradient(70% 45% at 62% 100%, color-mix(in oklab, var(--color-glow) 38%, transparent), transparent), linear-gradient(var(--color-navy), var(--color-steel) 35%, var(--color-block)); }
-</style>

@@ -1,12 +1,10 @@
 ---
 import Logo from './Logo.astro';
-import Skyline from './Skyline.astro';
 import { site } from '../config';
 type Props = Record<string, never>;
 ---
-<footer class="on-dark bg-night">
-  <div class="bg-surface"><Skyline seed={41} layers={['near']} class="block h-28 w-full lg:h-40 [--color-navy:var(--color-night)]" /></div>
-  <div class="px-gutter pt-8 pb-14">
+<footer class="on-dark border-t border-rule-dark bg-night">
+  <div class="px-gutter py-16">
     <div class="mx-auto grid max-w-page gap-x-16 gap-y-8 md:grid-cols-[minmax(0,1fr)_minmax(0,2fr)]">
       <div><Logo /></div>
       <div class="grid gap-4 text-small text-on-dark-soft">

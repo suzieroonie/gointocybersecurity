@@ -26,8 +26,8 @@ const hasListing = esyoh.live || esyoh.showSample;
   </div>
 </Section>
 <style>
-  .asks { padding: clamp(1.5rem, 3.4vw, 3rem); border-radius: var(--radius-control); background: repeating-linear-gradient(115deg, transparent 0 7rem, rgb(255 255 255 / 0.045) 7rem 14rem), linear-gradient(160deg, var(--color-block), var(--color-steel)); }
+  .asks { padding: clamp(1.5rem, 3.4vw, 3rem); border-radius: var(--radius-control); background: var(--color-steel); }
   ol { counter-reset: ask; }
   li { counter-increment: ask; position: relative; padding-left: 3rem; }
-  li::before { content: counter(ask); position: absolute; left: 0; top: -0.1em; font: 900 var(--text-title-m) / 1 var(--font-display); color: var(--color-accent-hot); }
+  li::before { content: counter(ask); position: absolute; left: 0; top: -0.1em; font: 750 var(--text-title-m) / 1 var(--font-display); color: var(--color-accent-hot); }
 </style>

@@ -2,7 +2,7 @@
   {
     "id": "email",
     "order": 1,
-    "title": "The pay stub email",
+    "title": "Is this email real?",
     "alert": "Priya in accounting is working late. She just got an email and asks, \"Is this real?\"",
     "known": "The company really does use Pellbrook Payroll. Its emails come from pellbrookpayroll.com.",
     "logTitle": "The email",
@@ -49,7 +49,7 @@
     ],
     "odd": 1,
     "clearHint": "Something is off here. Compare each line with what you know about the real company.",
-    "found": "You got it. The address is missing an \"o\": pellbrok, not pellbrook. What do you do first?",
+    "found": "You got it. The address is missing an \"o\": pellbrok, not pellbrook.",
     "actions": [
       {
         "text": "Tell Priya to delete it",
@@ -63,7 +63,7 @@
       },
       {
         "text": "Block the sender and see who else got it",
-        "reply": "Light's out. Eleven other people had the same email and two had clicked, so you reset their passwords before they got up.",
+        "reply": "That's the right call. Eleven other people had the same email and two had clicked, so you reset their passwords before they got up.",
         "right": true
       }
     ],
@@ -71,14 +71,25 @@
     "likedReply": "You like looking out for people. There's a whole side of this field that teaches staff and handles what they report.",
     "work": "people",
     "place": "Accounting",
-    "row": 3,
-    "column": 2,
-    "columnSmall": 2
+    "light": {
+      "window": {
+        "left": 60.46,
+        "top": 16.45,
+        "width": 6.22,
+        "height": 12.81
+      },
+      "glow": {
+        "left": 53.58,
+        "top": 2.33,
+        "width": 19.92,
+        "height": 41.0
+      }
+    }
   },
   {
     "id": "sign-ins",
     "order": 2,
-    "title": "The locked-out coworker",
+    "title": "Why is Marcus locked out?",
     "alert": "Marcus has been locked out of his account all day. He's still at his desk, trying.",
     "known": "Marcus works in the Columbus, Ohio office. He uses one laptop and wasn't traveling.",
     "logTitle": "Marcus's sign-ins",
@@ -131,7 +142,7 @@
     ],
     "odd": 3,
     "clearHint": "One of these sign-ins isn't Marcus. Check the times and the places together.",
-    "found": "Right. Nobody gets from Ohio to Portugal in 39 minutes. Someone else is in his account. What do you do first?",
+    "found": "Right. Nobody gets from Ohio to Portugal in 39 minutes. Someone else is in his account.",
     "actions": [
       {
         "text": "Email Marcus to ask about it",
@@ -140,7 +151,7 @@
       },
       {
         "text": "Sign everyone out and reset the password",
-        "reply": "Light's out. The stranger is gone. You gave Marcus a new password, turned on a second sign-in step and sent him home.",
+        "reply": "That's the right call. The stranger is gone. You gave Marcus a new password, turned on a second sign-in step and sent him home.",
         "right": true
       },
       {
@@ -153,15 +164,26 @@
     "likedReply": "You like working out what happened. That's the heart of a security analyst's job.",
     "work": "respond",
     "place": "Sales",
-    "row": 5,
-    "column": 6,
-    "columnSmall": 4
+    "light": {
+      "window": {
+        "left": 81.28,
+        "top": 25.1,
+        "width": 8.96,
+        "height": 14.78
+      },
+      "glow": {
+        "left": 71.42,
+        "top": 8.8,
+        "width": 28.58,
+        "height": 47.33
+      }
+    }
   },
   {
     "id": "big-copy",
     "order": 3,
-    "title": "The server room",
-    "alert": "URGENT, says the system. At 2 am a server started copying 400 GB of files.",
+    "title": "Is this alarm an emergency?",
+    "alert": "At 2 am a server started copying 400 GB of files, and the system marked it urgent.",
     "known": "The company saves a backup copy of its files every night. The alarm was only switched on yesterday.",
     "logTitle": "Copies made by that server",
     "columns": [
@@ -205,7 +227,7 @@
     ],
     "odd": -1,
     "clearHint": "",
-    "found": "Exactly. It's the nightly backup doing its job. The alarm is new, so it didn't know that. What do you do?",
+    "found": "Exactly. It's the nightly backup doing its job. The alarm is new, so it didn't know that.",
     "actions": [
       {
         "text": "Shut the server down to be safe",
@@ -214,7 +236,7 @@
       },
       {
         "text": "Note why it's harmless and fix the alarm",
-        "reply": "Light's out. Plenty of alarms turn out to be nothing, and staying calm is part of the skill.",
+        "reply": "That's the right call. Plenty of alarms turn out to be nothing, and staying calm is part of the skill.",
         "right": true
       },
       {
@@ -227,8 +249,19 @@
     "likedReply": "You like making the system work better. The people who build and tune these tools do that all day.",
     "work": "build",
     "place": "Server room",
-    "row": 8,
-    "column": 4,
-    "columnSmall": 1
+    "light": {
+      "window": {
+        "left": 66.86,
+        "top": 45.34,
+        "width": 7.1,
+        "height": 12.35
+      },
+      "glow": {
+        "left": 59.04,
+        "top": 31.73,
+        "width": 22.71,
+        "height": 39.53
+      }
+    }
   }
 ]

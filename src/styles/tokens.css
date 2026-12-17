@@ -1,6 +1,6 @@
 /* The single source for every design value.
-   Look: an office tower at 2 am. Night blues and steel grays, with deep orange for the one light that's
-   still on. Orange means "look here" or "do this", and nothing else.
+   Look: an office tower at 2 am, photographed rather than drawn. Night blues and steel grays, with deep
+   orange for the lights still on. Orange means "look here" or "do this", and nothing else.
 
    Contrast, measured (WCAG 2.2 needs 4.5 for text, 3 for large text and borders)
    on dark       night    navy     steel    block    
@@ -35,43 +35,36 @@
   --color-rule: #b9c6d6;
   --color-rule-strong: #5b6c84;
   --color-rule-dark: #34507a;
-  /* Parts of the tower */
-  --color-facade: #1d3963;
-  --color-facade-low: #0f213d;
-  --color-ledge: #2c5288;
-  --color-glass: #142b4e;
-  --color-glass-dark: #0b1930;
-  --color-lamp: #ffc48f;
-  --color-ember: #3a1503;
   --color-focus: #1c4a8c;
   --color-focus-on-dark: #ff8a3d;
 
   --font-*: initial;
   --font-display: 'Big Shoulders Variable', 'Arial Narrow', Impact, sans-serif;
-  --font-body: 'Zalando Sans SemiExpanded Variable', Verdana, sans-serif;
+  --font-body: 'Sofia Sans Variable', 'Segoe UI', sans-serif;
 
   --text-*: initial;
-  --text-small: clamp(0.875rem, 0.86rem + 0.06vw, 0.9375rem);
-  --text-small--line-height: 1.5;
-  --text-base: clamp(1rem, 0.98rem + 0.1vw, 1.0625rem);
-  --text-base--line-height: 1.6;
-  --text-lead: clamp(1.125rem, 1.06rem + 0.28vw, 1.3125rem);
-  --text-lead--line-height: 1.5;
+  --text-small: clamp(1rem, 0.99rem + 0.05vw, 1.03rem);
+  --text-small--line-height: 1.45;
+  --text-base: clamp(1.125rem, 1.1rem + 0.1vw, 1.1875rem);
+  --text-base--line-height: 1.5;
+  --text-lead: clamp(1.25rem, 1.17rem + 0.35vw, 1.5rem);
+  --text-lead--line-height: 1.4;
   --text-title-s: clamp(1.5rem, 1.42rem + 0.35vw, 1.75rem);
   --text-title-s--line-height: 1.1;
   --text-title-m: clamp(2rem, 1.8rem + 0.9vw, 2.75rem);
   --text-title-m--line-height: 1;
-  --text-title-l: clamp(2.75rem, 2rem + 3.2vw, 5rem);
-  --text-title-l--line-height: 0.94;
-  --text-title-xl: clamp(3.6rem, 0.1rem + 7.5vw, 7.25rem);
-  --text-title-xl--line-height: 0.9;
+  --text-title-l: clamp(2.5rem, 2rem + 2.2vw, 4rem);
+  --text-title-l--line-height: 1;
+  --text-choice: clamp(2.25rem, 1.8rem + 1.6vw, 3.25rem);
+  --text-choice--line-height: 1;
+  --text-title-xl: clamp(3.4rem, 0.6rem + 5.9vw, 6.25rem);
+  --text-title-xl--line-height: 0.95;
 
   --spacing: 0.25rem;
   --spacing-gutter: clamp(1.125rem, 5vw, 5rem);
   --spacing-band: clamp(4rem, 2.5rem + 6vw, 8rem);
   --spacing-tap: 2.75rem;
   --spacing-row: 3.375rem;
-  --spacing-shaft: clamp(2.25rem, 1rem + 5vw, 6rem);
 
   --radius-*: initial;
   --radius-pane: 2px;

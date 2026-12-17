@@ -1,17 +1,18 @@
 ---
-// Each small window is one month, out of four years.
+// Training routes on one four-year scale. The lighter part of a bar is the range.
 import { getCollection } from 'astro:content';
 import Section from './Section.astro';
 import { byOrder } from '../lib';
 type Props = Record<string, never>;
 const routes = byOrder(await getCollection('routes'));
-const months = Array.from({ length: 48 }, (_, i) => i + 1);
+const share = (months: number): string => `${(months / 48) * 100}%`;
 ---
-<Section id="training" tone="fog" title="Five ways to train. Each window is one month." lead="Start with the shortest one that gets you hired. You can add the next while you're earning.">
-  <ul class="mt-12 lg:mt-16">
+<Section id="training" tone="fog" title="Five ways to train" lead="Start with the shortest one that gets you hired. You can add the next while you're earning.">
+  <div class="scale mt-12" aria-hidden="true">{['Start', '1 year', '2 years', '3 years', '4 years'].map((label) => <span>{label}</span>)}</div>
+  <ul>
     {routes.map(({ data }) => (
       <li class="route">
-        <div class="months" aria-hidden="true">{months.map((m) => <i class:list={[m <= data.monthsFrom ? 'full' : m <= data.monthsTo && 'maybe']}></i>)}</div>
+        <div class="track" aria-hidden="true"><i class="maybe" style={`width:${share(data.monthsTo)}`}></i><i class="sure" style={`width:${share(data.monthsFrom)}`}></i></div>
         <div class="grid gap-x-12 gap-y-3 pt-4 md:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)_minmax(0,1fr)]">
           <div><h3 class="text-title-m">{data.name}</h3><p class="mt-2 font-semibold text-link">{data.time}</p></div>
           <div><p class="text-small font-semibold">Best if</p><p class="text-ink-soft">{data.best}</p></div>
@@ -22,11 +23,9 @@ const months = Array.from({ length: 48 }, (_, i) => i + 1);
   </ul>
 </Section>
 <style>
-  .route + .route { margin-top: 3rem; }
-  .months { display: grid; grid-template-columns: repeat(48, minmax(0, 1fr)); gap: clamp(1px, 0.3vw, 5px); height: clamp(1.5rem, 1rem + 1.6vw, 2.5rem); }
-  .months i { background: var(--color-sheet); border-radius: var(--radius-pane); }
-  .months i:nth-child(12n + 1):not(:first-child) { margin-left: clamp(1px, 0.35vw, 5px); }
-  .months .full { background: linear-gradient(var(--color-glow), var(--color-block)); }
-  .months .maybe { background: var(--color-pale); }
-  .route:hover .full { background: linear-gradient(var(--color-accent-hot), var(--color-accent)); }
+  .scale { display: flex; justify-content: space-between; padding-bottom: 0.6rem; font-size: var(--text-small); color: var(--color-ink-soft); }
+  .route + .route { margin-top: 2.75rem; }
+  .track { position: relative; height: 0.625rem; background: var(--color-sheet); }
+  .track i { position: absolute; inset: 0 auto 0 0; }
+  .maybe { background: var(--color-pale); } .sure { background: var(--color-block); }
 </style>

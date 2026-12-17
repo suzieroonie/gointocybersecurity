@@ -92,13 +92,14 @@ Unless Jill explicitly asks for them, never use:
 - **Overused fonts**: Inter, Roboto, Arial, Space Grotesk, Orbitron, or monospace used for a "hacker" look
 - **Stock cybersecurity imagery**: hooded figures, padlocks, shields, green code rain, circuit boards
 
-The idea is an office tower at 2 am with a few lights still on. Each lit window is something to investigate.
+The idea is an office tower at 2 am with a few lights still on. Each lit window is something to investigate. It should feel like a film still: calm, grown-up and realistic.
 
+- **One picture per page**, used well. The tower is a realistic render, with each light on its own layer in `src/assets/tower/`. No cartoon drawings, flat illustrations, figures or icons as decoration.
+- **Restraint**: large type, plain color and empty space do the work. If a section looks busy, remove something.
 - **Color**: blues, blacks and grays, with deep orange for calls to action and the one thing to look at. Orange never decorates.
-- **Type**: Big Shoulders for headings, tall and narrow like the tower. Zalando Sans SemiExpanded for text.
-- **Depth**: build it from layers of sky, skyline and windows. Gradients are light in a scene, not a background wash.
-- **Building as structure**: floors, windows and towers carry real information, such as one window for each month of study.
+- **Type**: Big Shoulders for headings. Sofia Sans for text, because Jill found wide text fonts hard to like.
 - **Motion**: one orchestrated moment per page at most, plus small responses to what someone does. CSS first.
+- **Interactive features** say what they are, what to do and how long they take before someone clicks.
 
 Ask Jill before changing that direction. Self-host fonts and load only the weights in use.
 

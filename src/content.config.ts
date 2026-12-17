@@ -4,6 +4,8 @@ import { z } from 'astro/zod';
 
 const source = z.object({ label: z.string(), url: z.url() });
 
+const spot = z.object({ left: z.number(), top: z.number(), width: z.number(), height: z.number() });
+
 // The three practice cases in the home page tool. Everything in them is made up.
 const cases = defineCollection({
   loader: file('src/content/cases.json'),
@@ -11,10 +13,8 @@ const cases = defineCollection({
     order: z.number().int(),
     title: z.string(),
     place: z.string(),
-    // Where its lit window sits in the tower. columnSmall is for phones, which show six columns.
-    row: z.number().int().min(1).max(9),
-    column: z.number().int().min(1).max(8),
-    columnSmall: z.number().int().min(1).max(6),
+    // Where its lit window and its glow sit on the tower picture, in percent.
+    light: z.object({ window: spot, glow: spot }),
     alert: z.string(),
     known: z.string(),
     logTitle: z.string(),
@@ -29,12 +29,6 @@ const cases = defineCollection({
     likedReply: z.string(),
     work: reference('work'),
   }),
-});
-
-// What the hero says as the lights go out.
-const night = defineCollection({
-  loader: file('src/content/night.json'),
-  schema: z.object({ left: z.number().int(), hook: z.string(), button: z.string() }),
 });
 
 const work = defineCollection({
@@ -93,4 +87,4 @@ const schoolQuestions = defineCollection({
   schema: z.object({ order: z.number().int(), question: z.string(), why: z.string(), link: source.optional() }),
 });
 
-export const collections = { cases, night, work, jobs, routes, faqs, schoolQuestions };
+export const collections = { cases, work, jobs, routes, faqs, schoolQuestions };

@@ -1,54 +1,46 @@
 ---
-// Pay as a skyline. Every tower is drawn to the same scale, and every figure is also printed.
+// Pay drawn to one scale. Every figure is also printed.
 import { getCollection } from 'astro:content';
 import Section from './Section.astro';
-import Skyline from './Skyline.astro';
 import { byOrder } from '../lib';
 type Props = Record<string, never>;
 const jobs = byOrder(await getCollection('jobs'));
-const FLOOR = 5000;
 const ALL_JOBS = 50980;
+const TOP = Math.max(...jobs.map(({ data }) => data.middle));
 const money = (value: number): string => `$${value.toLocaleString('en-US')}`;
 ---
-<Section id="jobs" tone="dawn" title="Your first job may not have “security” in the title" lead="Security teams like to hire people who already know how a company's computers work. Many analysts start out in an IT department, and it pays while you learn.">
-  <Skyline slot="behind" seed={23} layers={['far']} class="absolute inset-x-0 bottom-0 h-1/3 w-full opacity-40" />
-  <div class="towers mt-14" style={`--all:${ALL_JOBS / FLOOR}`}>
-    <p class="line"><span>All U.S. jobs, {money(ALL_JOBS)}</span></p>
-    {jobs.map(({ data }, i) => (
-      <div class="tower" style={`--floors:${data.middle / FLOOR};--i:${i}`}>
+<Section id="jobs" tone="navy" title="Your first job may not have “security” in the title" lead="Security teams like to hire people who already know how a company's computers work. Many analysts start out in an IT department, and it pays while you learn.">
+  <div class="bars mt-14" style={`--all:${ALL_JOBS / TOP}`}>
+    {jobs.map(({ data }) => (
+      <div>
         <p class="pay">{money(data.middle)}</p>
-        <div class="block" aria-hidden="true"></div>
+        <div class="bar" style={`--share:${data.middle / TOP}`}></div>
       </div>
     ))}
+    <p class="line"><span>Middle pay for all U.S. jobs, {money(ALL_JOBS)}</span></p>
   </div>
-  <div class="ground grid gap-x-10 gap-y-10 pt-6 md:grid-cols-3">
+  <div class="grid gap-x-10 gap-y-10 pt-6 md:grid-cols-3">
     {jobs.map(({ data }) => (
       <article>
         <h3 class="text-title-m">{data.short}</h3>
-        <p class="mt-2 text-small text-on-dark-soft">8 in 10 earn between {money(data.low)} and {money(data.high)}</p>
+        <p class="mt-2 text-on-dark-soft">8 in 10 earn between {money(data.low)} and {money(data.high)}</p>
         <p class="mt-4">{data.does}</p>
         <p class="mt-3"><strong>You usually need:</strong> {data.need.charAt(0).toLowerCase() + data.need.slice(1)}.</p>
       </article>
     ))}
   </div>
-  <p class="mt-12 max-w-head text-small">The number on each tower is middle yearly pay, May 2025, with one floor for every $5,000. Half of workers earn more and half earn less, and beginners usually start lower. Support jobs are expected to shrink 3% from 2025 to 2035, but about 48,700 still open up each year. From the Bureau of Labor Statistics: <a href="https://www.bls.gov/ooh/computer-and-information-technology/computer-support-specialists.htm">support jobs</a> and <a href="https://www.bls.gov/ooh/computer-and-information-technology/information-security-analysts.htm">security analysts</a>.</p>
+  <p class="mt-12 max-w-head text-small text-on-dark-soft">The number on each bar is middle yearly pay, May 2025. Half of workers earn more and half earn less, and beginners usually start lower. Support jobs are expected to shrink 3% from 2025 to 2035, but about 48,700 still open up each year. From the Bureau of Labor Statistics: <a href="https://www.bls.gov/ooh/computer-and-information-technology/computer-support-specialists.htm">support jobs</a> and <a href="https://www.bls.gov/ooh/computer-and-information-technology/information-security-analysts.htm">security analysts</a>.</p>
 </Section>
 <style>
-  .towers { --f: clamp(0.8rem, 0.6rem + 0.75vw, 1.25rem); position: relative; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: end; column-gap: clamp(0.75rem, 4vw, 2.5rem); border-bottom: 6px solid var(--color-night); }
-  .tower { position: relative; }
-  .pay { font: 900 clamp(1.5rem, 0.9rem + 3.1vw, 4rem) / 1 var(--font-display); padding-bottom: 0.6rem; }
-  .tower:last-child .pay { color: var(--color-accent-hot); }
-  .block { height: calc(var(--floors) * var(--f)); background:
-    linear-gradient(90deg, transparent 78%, rgb(5 8 15 / 0.6) 78%),
-    repeating-linear-gradient(0deg, var(--color-night) 0 calc(var(--f) * 0.3), transparent calc(var(--f) * 0.3) var(--f)),
-    repeating-linear-gradient(90deg, var(--color-night) 0 0.35rem, transparent 0.35rem 1.35rem),
-    var(--lit, var(--color-pale)); }
-  .tower:last-child { --lit: linear-gradient(var(--color-accent-hot), var(--color-accent)); }
-  .line { position: absolute; inset: auto 0 calc(var(--all) * var(--f)); z-index: 1; border-bottom: 2px dashed var(--color-on-dark); pointer-events: none; }
-  .line span { position: absolute; left: 0; bottom: 0.35rem; padding: 0.15rem 0.5rem; background: var(--color-night); font-size: var(--text-small); font-weight: 600; white-space: nowrap; }
-  /* Towers rise as they come into view. */
+  .bars { --tall: clamp(13rem, 8rem + 14vw, 22rem); position: relative; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: end; column-gap: clamp(0.75rem, 3vw, 2.5rem); border-bottom: 1px solid var(--color-rule-strong); }
+  .pay { font: 750 clamp(1.5rem, 0.9rem + 2.6vw, 3.5rem) / 1 var(--font-display); padding-bottom: 0.6rem; }
+  .bar { height: calc(var(--share) * var(--tall)); background: var(--color-block); }
+  .bars > :nth-child(2) .bar { background: var(--color-glow); }
+  .bars > :nth-child(3) .bar { background: var(--color-accent); }
+  .line { position: absolute; inset: auto 0 calc(var(--all) * var(--tall)); border-bottom: 1px dashed var(--color-on-dark); pointer-events: none; }
+  .line span { position: absolute; left: 0.75rem; top: 0.4rem; width: calc(33% - 2.25rem); font-size: var(--text-small); line-height: 1.25; }
   @supports (animation-timeline: view()) {
-    .block { animation: rise-up linear backwards; animation-timeline: view(); animation-range: entry 5% cover calc(34% + var(--i) * 4%); transform-origin: bottom; }
-    @keyframes rise-up { from { clip-path: inset(100% 0 0); } to { clip-path: inset(0); } }
+    .bar { animation: grow linear backwards; animation-timeline: view(); animation-range: entry 5% cover 34%; }
+    @keyframes grow { from { clip-path: inset(100% 0 0); } to { clip-path: inset(0); } }
   }
 </style>
