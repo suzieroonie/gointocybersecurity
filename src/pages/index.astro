@@ -1,6 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
-import Cases from '../components/Cases.astro';
+import NightShift from '../components/NightShift.astro';
 import Work from '../components/Work.astro';
 import Jobs from '../components/Jobs.astro';
 import Training from '../components/Training.astro';
@@ -13,14 +13,6 @@ const schema = [
 ];
 ---
 <Base title={`How to Get Into Cybersecurity | ${site.name}`} description="New to cybersecurity? Work three practice cases, then compare the kinds of work, first jobs, pay and training that can get you in." schema={schema}>
-  <div class="bg-field px-gutter pt-9 pb-band lg:pt-12">
-    <div class="mx-auto max-w-page">
-      <div class="grid items-end gap-x-14 gap-y-5 lg:grid-cols-[minmax(0,1.45fr)_minmax(0,1fr)]">
-        <h1 class="text-title-xl">How to get into cybersecurity</h1>
-        <p class="max-w-text text-lead">Start by trying it. A beginner analyst looks at odd things all day and decides which ones are trouble. Here are three to work through, and you won't need any computer terms.</p>
-      </div>
-      <div class="mt-8 lg:mt-10"><Cases /></div>
-    </div>
-  </div>
+  <NightShift />
   <Work /><Jobs /><Training /><Schools /><Questions />
 </Base>

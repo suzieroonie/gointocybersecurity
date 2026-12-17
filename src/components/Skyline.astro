@@ -1,0 +1,36 @@
+---
+// The city in the distance, drawn in layers that fade into the haze.
+import { seeded } from '../lib';
+interface Props { seed?: number; layers?: ('far' | 'mid' | 'near')[]; class?: string }
+const { seed = 11, layers = ['far', 'mid', 'near'], class: className } = Astro.props;
+const shape = { far: { low: 130, high: 300, width: 46, dots: 0.1 }, mid: { low: 90, high: 230, width: 64, dots: 0.16 }, near: { low: 40, high: 130, width: 92, dots: 0.06 } } as const;
+const drawn = layers.map((layer, index) => {
+  const random = seeded(seed + index * 97);
+  const { low, high, width, dots } = shape[layer];
+  const lights: { x: number; y: number }[] = [];
+  let x = -10;
+  let path = 'M-10 400';
+  let masts = '';
+  while (x < 1610) {
+    const w = width * (0.55 + random() * 0.9);
+    const top = 400 - (low + (high - low) * random() ** 1.5);
+    const step = random() > 0.6 ? 10 + random() * 14 : 0;
+    path += `V${(top + step).toFixed(0)}H${(x + w * 0.3).toFixed(0)}V${top.toFixed(0)}H${(x + w * 0.75).toFixed(0)}V${(top + step).toFixed(0)}H${(x + w).toFixed(0)}`;
+    if (random() > 0.82) masts += `M${(x + w / 2).toFixed(0)} ${top.toFixed(0)}v-26h2v26z`;
+    for (let y = top + step + 10; y < 390; y += 12) for (let dx = 7; dx < w - 7; dx += 9) if (random() < dots) lights.push({ x: Math.round(x + dx), y: Math.round(y) });
+    x += w;
+  }
+  return { layer, path: `${path}V400z${masts}`, lights: lights.map((l) => `M${l.x} ${l.y}h3v5h-3z`).join('') };
+});
+---
+<svg viewBox="0 0 1600 400" preserveAspectRatio="xMidYMax slice" aria-hidden="true" class={className}>
+  {drawn.map(({ layer, path, lights }) => <g class={layer}><path d={path} class="block" /><path d={lights} class="lights" /></g>)}
+</svg>
+<style>
+  .far .block { fill: color-mix(in oklab, var(--color-block) 55%, var(--color-steel)); }
+  .far .lights { fill: var(--color-glow); opacity: 0.55; }
+  .mid .block { fill: var(--color-steel); }
+  .mid .lights { fill: var(--color-pale); opacity: 0.5; }
+  .near .block { fill: var(--color-navy); }
+  .near .lights { fill: var(--color-glow); opacity: 0.5; }
+</style>

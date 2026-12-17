@@ -1,0 +1,26 @@
+[
+  {
+    "id": "three",
+    "left": 3,
+    "hook": "It's 2:14 am. Everyone has gone home, but three lights are still on.",
+    "button": "Check the first light"
+  },
+  {
+    "id": "two",
+    "left": 2,
+    "hook": "2:31 am. One light out, two to go.",
+    "button": "Check the next light"
+  },
+  {
+    "id": "one",
+    "left": 1,
+    "hook": "2:47 am. One light left.",
+    "button": "Check the last light"
+  },
+  {
+    "id": "none",
+    "left": 0,
+    "hook": "3:05 am. The building is dark, and everyone's safe.",
+    "button": "Start over"
+  }
+]

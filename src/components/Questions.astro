@@ -1,8 +1,9 @@
 ---
 import { getCollection } from 'astro:content';
 import Section from './Section.astro';
+import { byOrder } from '../lib';
 type Props = Record<string, never>;
-const faqs = (await getCollection('faqs')).sort((a, b) => a.data.order - b.data.order);
+const faqs = byOrder(await getCollection('faqs'));
 ---
 <Section id="questions" title="What beginners ask first" split>
   <div class="mt-8 border-t lg:mt-0 border-rule-strong">
@@ -10,7 +11,7 @@ const faqs = (await getCollection('faqs')).sort((a, b) => a.data.order - b.data.
       <details open={i === 0} class="group border-b border-rule-strong">
         <summary class="flex cursor-pointer list-none items-center justify-between gap-6 py-5">
           <h3 class="text-title-s">{data.question}</h3>
-          <svg viewBox="0 0 16 16" class="size-4 flex-none group-open:rotate-180" aria-hidden="true"><path d="M2 5l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.5" /></svg>
+          <svg viewBox="0 0 16 16" class="size-5 flex-none group-open:rotate-180" aria-hidden="true"><path d="M2 5l6 6 6-6" fill="none" class="stroke-ink" stroke-width="2.5" /></svg>
         </summary>
         <div class="pb-6">
           <p class="max-w-text">{data.answer}</p>

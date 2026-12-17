@@ -88,11 +88,19 @@ Run `check` and `build` before every commit. Both must pass with no errors.
 
 Unless Jill explicitly asks for them, never use:
 
-- **Generic SaaS gradients**: purple-to-blue or neon washes, gradient text, glowing blobs, mesh backgrounds, glass cards
-- **Cliché "tech" fonts**: Inter, Roboto, Space Grotesk, Orbitron, Exo, Rajdhani, or monospace used for a "hacker" look
-- **Stock cybersecurity imagery**: hooded figures, padlocks, shields, green code rain, circuit boards, neon on black
+- **Generic SaaS looks**: purple gradients, gradient text, glowing blobs, glass cards, rows of identical rounded cards
+- **Overused fonts**: Inter, Roboto, Arial, Space Grotesk, Orbitron, or monospace used for a "hacker" look
+- **Stock cybersecurity imagery**: hooded figures, padlocks, shields, green code rain, circuit boards
 
-The look is striped green-and-white printout paper, with an orange marker that only ever shows the one thing that stands out. Type is Epunda Slab for headings and Radio Canada for text. Ask Jill before changing that direction. Self-host fonts and load only the weights in use.
+The idea is an office tower at 2 am with a few lights still on. Each lit window is something to investigate.
+
+- **Color**: blues, blacks and grays, with deep orange for calls to action and the one thing to look at. Orange never decorates.
+- **Type**: Big Shoulders for headings, tall and narrow like the tower. Zalando Sans SemiExpanded for text.
+- **Depth**: build it from layers of sky, skyline and windows. Gradients are light in a scene, not a background wash.
+- **Building as structure**: floors, windows and towers carry real information, such as one window for each month of study.
+- **Motion**: one orchestrated moment per page at most, plus small responses to what someone does. CSS first.
+
+Ask Jill before changing that direction. Self-host fonts and load only the weights in use.
 
 ## School listings (ESYOH) and launch
 

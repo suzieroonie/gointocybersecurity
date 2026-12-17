@@ -10,21 +10,24 @@ const sample = [
 ---
 {esyoh.live && <div class="esyoh-slot" data-pixel={esyoh.pixelId} data-widget={esyoh.widgetId}></div>}
 {!esyoh.live && esyoh.showSample && (
-  <aside aria-labelledby="listings-title" class="bg-surface p-5 sm:p-7">
+  <aside aria-labelledby="listings-title" class="listing">
     <p class="text-small"><strong>Sponsored.</strong> Schools pay to be listed here.</p>
     <h3 id="listings-title" class="mt-2 text-title-m">Schools enrolling now</h3>
     <ul class="mt-4">
       {sample.map((row, i) => (
         <li class="grid items-center gap-x-5 gap-y-3 border-t border-rule py-5 sm:grid-cols-[minmax(0,1fr)_auto]">
           <div>
-            <h4 class="font-display text-title-s font-semibold">Sample School {i + 1}</h4>
+            <h4 class="font-display text-title-s font-extrabold">Sample School {i + 1}</h4>
             <p>{row.program}</p>
             <p class="mt-1 text-small text-ink-soft">{row.points.join('. ')}.</p>
           </div>
-          <span class="inline-flex min-h-12 items-center justify-center rounded-control bg-action px-5 font-semibold text-on-action">Request info</span>
+          <span class="btn">Request info</span>
         </li>
       ))}
     </ul>
     <p class="border-t border-rule pt-4 text-small text-ink-soft">Sample layout with made-up schools. Real ones appear here after ESYOH approval.</p>
   </aside>
 )}
+<style>
+  .listing { padding: clamp(1.25rem, 3vw, 2.5rem); border-radius: var(--radius-control); background: var(--color-sheet); box-shadow: 0 1.5rem 3.5rem -2rem rgb(5 8 15 / 0.45); }
+</style>

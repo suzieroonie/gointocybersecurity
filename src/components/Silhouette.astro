@@ -1,0 +1,10 @@
+---
+// What you can make out through each lit window.
+interface Props { id: string }
+const { id } = Astro.props;
+---
+<svg viewBox="0 0 60 64" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+  {id === 'email' && <path d="M0 50h60v14H0zM33 31h19v14H33zM40 45h5v5h-5zM12 24a6 6 0 1 1 12 0 6 6 0 0 1-12 0zM8 50V40q0-8 10-8t10 8v10z" />}
+  {id === 'sign-ins' && <path d="M0 52h60v12H0zM6 33h18v13H6zM12 46h5v6h-5zM36 21a6.500 6.500 0 1 1 13 0 6.500 6.500 0 0 1-13 0zM30 52c0-12 1-21 12-21s13 9 13 21zM35 30l-5-11 4-2 6 11z" />}
+  {id === 'big-copy' && <path fill-rule="evenodd" d="M5 12h15v52H5zM23 12h15v52H23zM41 12h15v52H41zM8 17v3h9v-3zM8 24v3h9v-3zM8 31v3h9v-3zM8 38v3h9v-3zM26 17v3h9v-3zM26 24v3h9v-3zM26 38v3h9v-3zM44 17v3h9v-3zM44 31v3h9v-3zM44 38v3h9v-3z" />}
+</svg>

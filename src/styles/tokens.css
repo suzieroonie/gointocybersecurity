@@ -1,64 +1,84 @@
 /* The single source for every design value.
-   Look: striped printout paper, the green-and-white kind computer logs were once printed on.
-   Orange is the marker. It only ever means "this is the one that stands out."
+   Look: an office tower at 2 am. Night blues and steel grays, with deep orange for the one light that's
+   still on. Orange means "look here" or "do this", and nothing else.
 
-   Contrast (measured, WCAG 2.2):                white   stripe  field   mark    deep
-   ink      text                                 13.7    11.8    10.2    7.3     1.0
-   ink-soft secondary text                       8.1     6.9     6.0     4.3     1.7
-   action   links, buttons, focus                8.2     7.0     6.1     4.3     1.7
-   on-deep  footer text                          1.2     1.0     1.1     1.6     11.4
-   rule-strong  control borders                  4.9     4.2     3.7     2.6     2.8 */
+   Contrast, measured (WCAG 2.2 needs 4.5 for text, 3 for large text and borders)
+   on dark       night    navy     steel    block    
+   on-dark       18.3     16.4     13.3     8.0
+   on-dark-soft  11.4     10.2     8.3      4.9
+   accent-hot    8.5      7.7      6.2      3.7
+   accent        6.2      5.6      4.5      2.7
+   on light     sheet    surface  fog      accent   
+   ink          18.9     17.5     14.8     5.9
+   ink-soft     7.8      7.2      6.1      2.4
+   link         8.7      8.1      6.9      2.7
+   rule-strong  5.4      5.0      4.2      1.7 */
 @theme {
   --color-*: initial;
-  --color-surface: #ffffff;
-  --color-stripe: #e3f2e1;
-  --color-field: #c9e6c8;
-  --color-deep: #10332a;
-  --color-ink: #10332a;
-  --color-ink-soft: #38564b;
-  --color-on-deep: #dcefd9;
-  --color-action: #2b3fc0;
-  --color-action-strong: #1c2b8c;
-  --color-on-action: #ffffff;
-  --color-mark: #ffab4a;
-  --color-rule: #a9cfab;
-  --color-rule-strong: #4c7a65;
-  --color-focus: #1c2b8c;
-  --color-focus-on-deep: #ffab4a;
+  --color-night: #05080f;
+  --color-navy: #0b1729;
+  --color-steel: #13294a;
+  --color-block: #1c4a8c;
+  --color-glow: #4f88cb;
+  --color-pale: #a8c4e4;
+  --color-fog: #dde5ee;
+  --color-surface: #f4f7fa;
+  --color-sheet: #ffffff;
+  --color-ink: #0a1120;
+  --color-ink-soft: #465369;
+  --color-on-dark: #f1f5fa;
+  --color-on-dark-soft: #b3c5da;
+  --color-link: #1c4a8c;
+  --color-accent: #f4600f;
+  --color-accent-hot: #ff8a3d;
+  --color-on-accent: #0a1120;
+  --color-rule: #b9c6d6;
+  --color-rule-strong: #5b6c84;
+  --color-rule-dark: #34507a;
+  /* Parts of the tower */
+  --color-facade: #1d3963;
+  --color-facade-low: #0f213d;
+  --color-ledge: #2c5288;
+  --color-glass: #142b4e;
+  --color-glass-dark: #0b1930;
+  --color-lamp: #ffc48f;
+  --color-ember: #3a1503;
+  --color-focus: #1c4a8c;
+  --color-focus-on-dark: #ff8a3d;
 
   --font-*: initial;
-  --font-display: 'Epunda Slab Variable', Rockwell, 'Roboto Slab', serif;
-  --font-body: 'Radio Canada Variable', 'Segoe UI', sans-serif;
+  --font-display: 'Big Shoulders Variable', 'Arial Narrow', Impact, sans-serif;
+  --font-body: 'Zalando Sans SemiExpanded Variable', Verdana, sans-serif;
 
   --text-*: initial;
-  --text-small: clamp(0.9375rem, 0.92rem + 0.06vw, 0.975rem);
+  --text-small: clamp(0.875rem, 0.86rem + 0.06vw, 0.9375rem);
   --text-small--line-height: 1.5;
-  --text-base: clamp(1.0625rem, 1.04rem + 0.1vw, 1.125rem);
-  --text-base--line-height: 1.55;
-  --text-lead: clamp(1.1875rem, 1.12rem + 0.3vw, 1.375rem);
-  --text-lead--line-height: 1.45;
-  --text-title-s: clamp(1.25rem, 1.19rem + 0.26vw, 1.4375rem);
-  --text-title-s--line-height: 1.25;
-  --text-title-m: clamp(1.5rem, 1.38rem + 0.5vw, 1.875rem);
-  --text-title-m--line-height: 1.15;
-  --text-title-l: clamp(1.875rem, 1.5rem + 1.6vw, 2.875rem);
-  --text-title-l--line-height: 1.1;
-  --text-title-xl: clamp(2.5rem, 1.75rem + 3.2vw, 4.5rem);
-  --text-title-xl--line-height: 1;
+  --text-base: clamp(1rem, 0.98rem + 0.1vw, 1.0625rem);
+  --text-base--line-height: 1.6;
+  --text-lead: clamp(1.125rem, 1.06rem + 0.28vw, 1.3125rem);
+  --text-lead--line-height: 1.5;
+  --text-title-s: clamp(1.5rem, 1.42rem + 0.35vw, 1.75rem);
+  --text-title-s--line-height: 1.1;
+  --text-title-m: clamp(2rem, 1.8rem + 0.9vw, 2.75rem);
+  --text-title-m--line-height: 1;
+  --text-title-l: clamp(2.75rem, 2rem + 3.2vw, 5rem);
+  --text-title-l--line-height: 0.94;
+  --text-title-xl: clamp(3.6rem, 0.1rem + 7.5vw, 7.25rem);
+  --text-title-xl--line-height: 0.9;
 
   --spacing: 0.25rem;
   --spacing-gutter: clamp(1.125rem, 5vw, 5rem);
-  --spacing-band: clamp(3.25rem, 2rem + 5vw, 6.5rem);
+  --spacing-band: clamp(4rem, 2.5rem + 6vw, 8rem);
   --spacing-tap: 2.75rem;
   --spacing-row: 3.375rem;
-  --spacing-holes: clamp(1.25rem, 0.9rem + 1.4vw, 2.25rem);
+  --spacing-shaft: clamp(2.25rem, 1rem + 5vw, 6rem);
 
   --radius-*: initial;
-  --radius-mark: 2px;
-  --radius-control: 6px;
+  --radius-pane: 2px;
+  --radius-control: 4px;
 
   --container-*: initial;
-  --container-page: 78rem;
-  --container-text: 40rem;
-  --container-head: 46rem;
+  --container-page: 80rem;
+  --container-text: 38rem;
+  --container-head: 52rem;
 }

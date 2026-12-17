@@ -1,6 +1,6 @@
 ---
-import '@fontsource-variable/epunda-slab';
-import '@fontsource-variable/radio-canada';
+import '@fontsource-variable/big-shoulders';
+import '@fontsource-variable/zalando-sans-semiexpanded';
 import '../styles/global.css';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
@@ -27,7 +27,7 @@ const canonical = new URL(Astro.url.pathname, site.url).href;
     {schema.map((item) => <script is:inline type="application/ld+json" set:html={JSON.stringify({ '@context': 'https://schema.org', ...item })} />)}
   </head>
   <body>
-    <a href="#main" class="absolute -top-24 left-4 z-10 bg-surface px-4 py-3 font-semibold focus:top-3">Skip to content</a>
+    <a href="#main" class="absolute -top-24 left-4 z-20 bg-sheet px-4 py-3 font-semibold focus:top-3">Skip to content</a>
     <Header />
     <main id="main"><slot /></main>
     <Footer />

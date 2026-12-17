@@ -1,12 +1,11 @@
 ---
-// Three lines of a log, with one that stands out.
+// Nine windows, one still lit.
 type Props = Record<string, never>;
+const panes = Array.from({ length: 9 }, (_, i) => ({ x: (i % 3) * 8, y: Math.floor(i / 3) * 9.5, lit: i === 4 }));
 ---
-<span class="flex items-center gap-2.5 font-display text-title-s font-bold leading-none">
-  <svg viewBox="0 0 24 22" class="h-6 w-auto flex-none" aria-hidden="true">
-    <rect width="19" height="4" rx="1" fill="currentColor" />
-    <rect x="5" y="9" width="19" height="4" rx="1" class="fill-mark" />
-    <rect y="18" width="19" height="4" rx="1" fill="currentColor" />
+<span class="flex items-center gap-2.5 font-display text-title-s font-extrabold leading-none">
+  <svg viewBox="0 0 22 27" class="h-7 w-auto flex-none" aria-hidden="true">
+    {panes.map((pane) => <rect x={pane.x} y={pane.y} width="6" height="7.5" class={pane.lit ? 'fill-accent' : 'fill-glow'} />)}
   </svg>
   Go Into Cybersecurity
 </span>

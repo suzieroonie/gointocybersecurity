@@ -3,19 +3,26 @@
 
 @layer base {
   html { color-scheme: light; scroll-behavior: smooth; }
-  body { font-family: var(--font-body); font-size: var(--text-base); line-height: var(--text-base--line-height); color: var(--color-ink); background: var(--color-surface); overflow-x: clip; }
-  h1, h2, h3 { font-family: var(--font-display); text-wrap: balance; }
-  h1, h2 { font-weight: 700; letter-spacing: -0.015em; }
-  h3 { font-weight: 650; }
+  body { font-family: var(--font-body); font-size: var(--text-base); line-height: var(--text-base--line-height); color: var(--color-ink); background: var(--color-night); overflow-x: clip; }
+  h1, h2, h3 { font-family: var(--font-display); font-weight: 800; text-wrap: balance; }
   p { text-wrap: pretty; }
-  a { color: var(--color-action); text-decoration: underline; text-underline-offset: 0.2em; }
-  a:hover { color: var(--color-action-strong); }
-  button:not([aria-disabled='true']) { cursor: pointer; }
-  :focus-visible { outline: 3px solid var(--color-focus); outline-offset: 3px; border-radius: var(--radius-mark); }
-  .on-deep :focus-visible { outline-color: var(--color-focus-on-deep); }
+  a { color: var(--color-link); text-decoration: underline; text-underline-offset: 0.2em; }
+  a:hover { text-decoration-thickness: 2px; }
+  button:not(:disabled, [aria-disabled='true']) { cursor: pointer; }
+  :focus-visible { outline: 3px solid var(--color-focus); outline-offset: 3px; border-radius: var(--radius-pane); }
+  .on-dark { color: var(--color-on-dark); }
+  .on-dark a:not(.btn) { color: var(--color-on-dark); }
+  .on-dark :focus-visible { outline-color: var(--color-focus-on-dark); }
+  .on-light { color: var(--color-ink); }
+  .on-light :focus-visible { outline-color: var(--color-focus); }
   [hidden] { display: none !important; }
   @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }
-    *, *::before, *::after { animation: none !important; transition: none !important; }
+    *, *::before, *::after, ::backdrop { animation: none !important; transition: none !important; }
   }
+}
+
+@layer components {
+  .btn { display: inline-flex; min-height: 3rem; align-items: center; justify-content: center; padding: 0.55rem 1.4rem; border-radius: var(--radius-control); font-weight: 650; line-height: 1.2; text-decoration: none; color: var(--color-on-accent); background: var(--color-accent); box-shadow: 0 0 0 0 var(--color-accent); transition: background 0.2s, box-shadow 0.25s; }
+  .btn:hover { background: var(--color-accent-hot); box-shadow: 0 0 2.25rem -0.25rem var(--color-accent); }
 }

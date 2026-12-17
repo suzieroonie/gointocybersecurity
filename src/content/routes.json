@@ -1,7 +1,52 @@
 [
-  { "id": "self-study", "order": 1, "name": "Teach yourself and pass an exam", "time": "A few months, part time", "best": "You already work in IT, or you want to test your interest before paying for school.", "watch": "An exam on its own rarely beats experience. Pair it with practice you can show." },
-  { "id": "certificate", "order": 2, "name": "College certificate", "time": "Often under a year", "best": "You want structure and a teacher, and you may already have a degree in something else.", "watch": "Prices vary wildly for similar classes. Check your community college first." },
-  { "id": "associate", "order": 3, "name": "Associate degree", "time": "About 2 years", "best": "You're starting fresh and want a help desk or network job at the end.", "watch": "Make sure the credits transfer before you enroll." },
-  { "id": "bachelors", "order": 4, "name": "Bachelor's degree", "time": "About 4 years, less with transfer credits", "best": "You want the degree that security analyst jobs typically ask for.", "watch": "Work in IT while you study if you can. Employers want both." },
-  { "id": "masters", "order": 5, "name": "Master's degree", "time": "1 to 2 years", "best": "You have a bachelor's in another field, or you're in IT and aiming to lead a team.", "watch": "It's an expensive first step if you've never worked in IT." }
+  {
+    "id": "self-study",
+    "order": 1,
+    "name": "Teach yourself and pass an exam",
+    "time": "Often 3 to 6 months, part time",
+    "best": "You already work in IT, or you want to test your interest before paying for school.",
+    "watch": "An exam on its own rarely beats experience. Pair it with practice you can show.",
+    "monthsFrom": 3,
+    "monthsTo": 6
+  },
+  {
+    "id": "certificate",
+    "order": 2,
+    "name": "College certificate",
+    "time": "Often 6 to 12 months",
+    "best": "You want structure and a teacher, and you may already have a degree in something else.",
+    "watch": "Prices vary wildly for similar classes. Check your community college first.",
+    "monthsFrom": 6,
+    "monthsTo": 12
+  },
+  {
+    "id": "associate",
+    "order": 3,
+    "name": "Associate degree",
+    "time": "About 2 years",
+    "best": "You're starting fresh and want a help desk or network job at the end.",
+    "watch": "Make sure the credits transfer before you enroll.",
+    "monthsFrom": 24,
+    "monthsTo": 24
+  },
+  {
+    "id": "bachelors",
+    "order": 4,
+    "name": "Bachelor's degree",
+    "time": "About 4 years, less with transfer credits",
+    "best": "You want the degree that security analyst jobs typically ask for.",
+    "watch": "Work in IT while you study if you can. Employers want both.",
+    "monthsFrom": 48,
+    "monthsTo": 48
+  },
+  {
+    "id": "masters",
+    "order": 5,
+    "name": "Master's degree",
+    "time": "1 to 2 years",
+    "best": "You have a bachelor's in another field, or you're in IT and aiming to lead a team.",
+    "watch": "It's an expensive first step if you've never worked in IT.",
+    "monthsFrom": 12,
+    "monthsTo": 24
+  }
 ]

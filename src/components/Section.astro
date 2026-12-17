@@ -1,14 +1,20 @@
 ---
-interface Props { id: string; title: string; lead?: string; tone?: 'surface' | 'stripe' | 'field'; split?: boolean }
+interface Props { id: string; title: string; lead?: string; tone?: 'navy' | 'dawn' | 'fog' | 'surface'; split?: boolean }
 const { id, title, lead, tone = 'surface', split = false } = Astro.props;
-const tones = { surface: 'bg-surface', stripe: 'bg-stripe', field: 'bg-field' } as const;
+const tones = { navy: 'on-dark bg-navy', dawn: 'on-dark dawn', fog: 'bg-fog', surface: 'bg-surface' } as const;
+const dark = tone === 'navy' || tone === 'dawn';
 ---
-<section id={id} aria-labelledby={`${id}-title`} class:list={['px-gutter py-band', tones[tone]]}>
-  <div class:list={['mx-auto max-w-page', split && 'lg:grid lg:grid-cols-[minmax(0,1fr)_minmax(0,1.7fr)] lg:gap-x-14']}>
+<section id={id} aria-labelledby={`${id}-title`} class:list={['relative px-gutter py-band', tones[tone]]}>
+  <slot name="behind" />
+  <div class:list={['relative mx-auto max-w-page', split && 'lg:grid lg:grid-cols-[minmax(0,1fr)_minmax(0,1.6fr)] lg:gap-x-16']}>
     <div>
       <h2 id={`${id}-title`} class="max-w-head text-title-l">{title}</h2>
-      {lead && <p class="mt-4 max-w-text text-lead text-ink-soft">{lead}</p>}
+      {lead && <p class:list={['mt-5 max-w-text text-lead', dark ? 'text-on-dark-soft' : 'text-ink-soft']}>{lead}</p>}
     </div>
     <slot />
   </div>
 </section>
+<style>
+  /* The sky getting lighter. Stays dark enough for white text all the way down. */
+  .dawn { background: radial-gradient(70% 45% at 62% 100%, color-mix(in oklab, var(--color-glow) 38%, transparent), transparent), linear-gradient(var(--color-navy), var(--color-steel) 35%, var(--color-block)); }
+</style>

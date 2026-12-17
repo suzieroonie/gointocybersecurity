@@ -1,23 +1,44 @@
 ---
+// The tower cut open: one kind of work on each floor, with an elevator that keeps pace as you scroll.
 import { getCollection } from 'astro:content';
 import Section from './Section.astro';
+import Room from './Room.astro';
+import { byOrder } from '../lib';
 type Props = Record<string, never>;
-const work = (await getCollection('work')).sort((a, b) => a.data.order - b.data.order);
+const work = byOrder(await getCollection('work'));
 ---
-<Section id="work" title="Most people picture a hacker. The field has at least five kinds of work." lead="You only need to like one of them.">
-  <ul class="mt-10 border-y border-rule-strong">
-    {work.map(({ id, data }) => (
-      <li id={`work-${id}`} class="grid gap-x-10 gap-y-3 px-4 py-6 odd:bg-stripe target:bg-mark md:grid-cols-[minmax(0,1fr)_minmax(0,1.5fr)] lg:grid-cols-[minmax(0,1fr)_minmax(0,1.35fr)_minmax(0,1.35fr)] lg:px-6">
-        <div>
-          <h3 class="text-title-m">{data.name}</h3>
-          <p class="mt-2 text-small">{data.firstJob} a first job</p>
-        </div>
-        <p>{data.day}</p>
-        <div class="md:col-start-2 lg:col-start-3">
-          <p>{data.suits}</p>
-          <p class="mt-3 text-small"><strong>Search for:</strong> {data.titles}</p>
-        </div>
-      </li>
-    ))}
-  </ul>
+<Section id="work" tone="navy" title="Five floors, five kinds of work" lead="Most people picture a hacker. Step inside and there's a lot more going on, and you only need to like one floor.">
+  <div class="cut mt-12 lg:mt-16">
+    <div class="shaft" aria-hidden="true"><div class="car"></div></div>
+    <ul>
+      {work.map(({ id, data }) => (
+        <li id={`work-${id}`} class="floor">
+          <div class="room"><Room id={id} /></div>
+          <div class="words">
+            <p class="text-small font-semibold text-on-dark-soft">{data.firstJob} a first job</p>
+            <h3 class="mt-1 text-title-m">{data.name}</h3>
+            <p class="mt-3">{data.day}</p>
+            <p class="mt-3 text-on-dark-soft">{data.suits}</p>
+            <p class="mt-3 text-small"><strong>Search for:</strong> {data.titles}</p>
+          </div>
+        </li>
+      ))}
+    </ul>
+  </div>
 </Section>
+<style>
+  .cut { display: grid; grid-template-columns: var(--spacing-shaft) minmax(0, 1fr); border-top: 12px solid var(--color-rule-dark); }
+  .shaft { background: repeating-linear-gradient(transparent 0 1.5rem, rgb(5 8 15 / 0.5) 1.5rem 1.75rem), linear-gradient(90deg, transparent 49%, var(--color-rule-dark) 49% 51%, transparent 51%), var(--color-night); border-right: 8px solid var(--color-rule-dark); }
+  .car { position: sticky; top: 42vh; height: calc(var(--spacing-shaft) * 1.35); margin: 0.5rem 4px 0.5rem; border-radius: var(--radius-pane); background: linear-gradient(90deg, transparent 48%, var(--color-ember) 48% 52%, transparent 52%), linear-gradient(var(--color-accent-hot), var(--color-accent)); box-shadow: 0 0 2.5rem color-mix(in oklab, var(--color-accent) 65%, transparent); }
+  .floor { display: grid; border-bottom: 12px solid var(--color-rule-dark); scroll-margin-top: 1rem; transition: background 0.4s; }
+  .floor:target { background: var(--color-steel); }
+  .room { min-height: 12rem; overflow: hidden; }
+  .room :global(svg) { display: block; width: 100%; height: 100%; transition: transform 0.8s cubic-bezier(0.2, 0.7, 0.2, 1); }
+  .floor:hover .room :global(svg) { transform: scale(1.035); transform-origin: 50% 100%; }
+  .words { align-self: center; padding: 1.25rem 0 1.75rem 1rem; max-width: 36rem; }
+  @media (width >= 56rem) {
+    .floor { grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); }
+    .room { min-height: 19rem; }
+    .words { padding: 1.75rem 0 1.75rem 3rem; }
+  }
+</style>

@@ -1,15 +1,19 @@
 ---
 import Logo from './Logo.astro';
+import Skyline from './Skyline.astro';
 import { site } from '../config';
 type Props = Record<string, never>;
 ---
-<footer class="on-deep bg-deep px-gutter py-14 text-on-deep">
-  <div class="mx-auto grid max-w-page gap-x-16 gap-y-8 md:grid-cols-[minmax(0,1fr)_minmax(0,2fr)]">
-    <div><Logo /></div>
-    <div class="grid gap-4 text-small">
-      <p class="max-w-text"><strong>How this site makes money.</strong> Some schools may pay to be listed here. Those listings are always marked "Sponsored," and they don't change our advice or our pay figures.</p>
-      <p class="max-w-text">{site.name} is independent. It isn't connected to CompTIA, any school or any government agency. Pay figures describe groups of workers and don't predict what you'll earn.</p>
-      <p>© 2026 {site.name}</p>
+<footer class="on-dark bg-night">
+  <div class="bg-surface"><Skyline seed={41} layers={['near']} class="block h-28 w-full lg:h-40 [--color-navy:var(--color-night)]" /></div>
+  <div class="px-gutter pt-8 pb-14">
+    <div class="mx-auto grid max-w-page gap-x-16 gap-y-8 md:grid-cols-[minmax(0,1fr)_minmax(0,2fr)]">
+      <div><Logo /></div>
+      <div class="grid gap-4 text-small text-on-dark-soft">
+        <p class="max-w-text"><strong class="text-on-dark">How this site makes money.</strong> Some schools may pay to be listed here. Those listings are always marked "Sponsored," and they don't change our advice or our pay figures.</p>
+        <p class="max-w-text">{site.name} is independent. It isn't connected to CompTIA, any school or any government agency. Pay figures describe groups of workers and don't predict what you'll earn.</p>
+        <p>© 2026 {site.name}</p>
+      </div>
     </div>
   </div>
 </footer>

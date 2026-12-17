@@ -14,8 +14,8 @@
   },
   "dependencies": {
     "@astrojs/sitemap": "^3.7.8",
-    "@fontsource-variable/epunda-slab": "^5.3.1",
-    "@fontsource-variable/radio-canada": "^5.3.1",
+    "@fontsource-variable/big-shoulders": "^5.3.1",
+    "@fontsource-variable/zalando-sans-semiexpanded": "^5.3.1",
     "@tailwindcss/vite": "^4.3.5",
     "astro": "^7.5.2",
     "tailwindcss": "^4.3.5"

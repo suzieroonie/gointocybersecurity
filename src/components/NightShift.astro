@@ -1,0 +1,376 @@
+---
+// The hero and signature tool: a dark office tower where each lit window is a practice case.
+// Why this needs a script: it reacts to which line someone picks, and turns lights off as cases close.
+// With scripting off, every case and its answer shows as plain text under the tower.
+// All people, companies and records are made up.
+import { getCollection, getEntry } from 'astro:content';
+import Skyline from './Skyline.astro';
+import Silhouette from './Silhouette.astro';
+import { byOrder, seeded } from '../lib';
+type Props = Record<string, never>;
+
+const cases = byOrder(await getCollection('cases'));
+const night = (await getCollection('night')).sort((a, b) => b.data.left - a.data.left);
+const start = night[0];
+if (!start) throw new Error('night.json needs a first entry');
+const ends = await Promise.all(cases.map(async ({ data }) => {
+  const work = await getEntry(data.work);
+  return { label: data.likedLabel, reply: data.likedReply, href: `#work-${work.id}`, link: `See "${work.data.name}"` };
+}));
+
+const random = seeded(7);
+const ROWS = 9;
+const COLUMNS = 8;
+const panes = Array.from({ length: ROWS * COLUMNS }, (_, i) => {
+  const row = Math.floor(i / COLUMNS) + 1;
+  const column = (i % COLUMNS) + 1;
+  const chance = random();
+  return { row, column, kind: chance > 0.9 ? 'dim' : chance > 0.66 ? 'blind' : 'plain', delay: (0.3 + random() * 1.9).toFixed(2) };
+});
+---
+<night-shift id="top" class="scene on-dark">
+  <div class="sky" aria-hidden="true"></div>
+  <div class="city"><Skyline class="block h-full w-full" /></div>
+
+  <div class="layout">
+    <div class="copy">
+      <h1 class="text-title-xl font-black">How to <br class="max-lg:hidden" />get into <br class="max-lg:hidden" />cybersecurity</h1>
+      <p data-hook role="status" class="hook max-w-text">{start.data.hook}</p>
+      <div data-intro>
+        <p class="mt-3 max-w-text text-lead text-on-dark-soft">Find out why. Deciding what's trouble and what's nothing is a security analyst's job, and you can try it without knowing any computer terms.</p>
+        <p class="js-only mt-7"><button type="button" data-open-next class="btn">{start.data.button}</button></p>
+      </div>
+      <div data-end hidden tabindex="-1" class="mt-6">
+        <p data-score class="max-w-text text-lead text-on-dark-soft"></p>
+        <p class="mt-5 font-semibold" id="liked">Which light would you happily check again tomorrow?</p>
+        <div class="mt-3 flex flex-wrap gap-2" role="group" aria-labelledby="liked">
+          {ends.map((end) => <button type="button" data-liked={end.reply} data-href={end.href} data-link={end.link} class="pick">{end.label}</button>)}
+          <button type="button" data-liked="That's useful to know before you pay for school. If you'd still like to work with computers, IT support has more variety and more people." data-href="#jobs" data-link="See what support jobs pay" class="pick">None of them</button>
+        </div>
+        <p data-verdict role="status" class="mt-5 max-w-text text-lead"></p>
+        <button type="button" data-again class="mt-3 min-h-tap font-semibold underline underline-offset-4">Start over</button>
+      </div>
+    </div>
+
+    <div class="tower">
+      <div class="roof" aria-hidden="true"><i class="mast"></i><i class="tank"></i><i class="vent"></i></div>
+      <div class="side" aria-hidden="true"></div>
+      <div class="front">
+        <div class="panes">
+          {panes.map((pane) => <i aria-hidden="true" class:list={['pane', pane.kind]} data-wide={pane.column > 6 ? '' : undefined} style={`grid-area:${pane.row}/${pane.column};--d:${pane.delay}s`}></i>)}
+          {cases.map(({ id, data }, index) => (
+            <button type="button" data-light={id} aria-haspopup="dialog" class="light js-only" style={`--row:${data.row};--col:${data.column};--col-small:${data.columnSmall};--d:${2.1 + index * 0.3}s`}>
+              <span class="glass"><Silhouette id={id} /></span>
+              <span class="tag"><span class="sr-only">Light on in </span>{data.place}</span>
+            </button>
+          ))}
+        </div>
+        <div class="lobby" aria-hidden="true"><i></i><i class="door"></i><i></i></div>
+      </div>
+    </div>
+  </div>
+
+  {cases.map(({ id, data }) => (
+    <dialog data-case={id} data-odd={data.odd} data-clear-hint={data.clearHint} data-found={data.found} aria-labelledby={`case-${id}`} class="room">
+      <div class="note on-dark">
+        <h2 id={`case-${id}`} tabindex="-1" class="text-title-m">{data.alert}</h2>
+        <p class="mt-4 max-w-text text-on-dark-soft">{data.known}</p>
+        <p class="no-js-only mt-4">{data.found} {data.actions.find((action) => action.right)?.text}.</p>
+        <div class="talk js-only">
+          <p data-say role="status" class="font-semibold">Pick the line that doesn't belong. A wrong guess gets you a hint.</p>
+          <div data-actions hidden class="mt-4 grid gap-2">
+            {data.actions.map((action) => <button type="button" data-right={action.right ? '' : undefined} data-reply={action.reply} class="pick">{action.text}</button>)}
+          </div>
+          <button type="button" data-done hidden class="btn mt-5">Back outside</button>
+        </div>
+      </div>
+      <div class="log on-light">
+        <div class="flex items-center justify-between gap-4">
+          <h3 class="text-title-s">{data.logTitle}</h3>
+          <button type="button" data-close class="js-only min-h-tap px-2 font-semibold text-link underline underline-offset-4">Close</button>
+        </div>
+        <div class:list={['cols heads', `cols-${data.columns.length}`]} aria-hidden="true">{data.columns.map((name) => <span>{name}</span>)}</div>
+        <ul class="border-t-2 border-ink">
+          {data.rows.map((row, i) => (
+            <li>
+              <button type="button" data-row={i} data-hint={row.hint} class:list={['line cols', `cols-${data.columns.length}`]}>
+                {row.cells.map((cell) => <span>{cell.split('@').map((part, n) => <Fragment>{n > 0 && <Fragment>@<wbr /></Fragment>}{part}</Fragment>)}</span>)}
+              </button>
+            </li>
+          ))}
+        </ul>
+        <button type="button" data-clear class="js-only pick pick-light mt-4">Every line looks fine</button>
+        <p class="mt-4 text-small text-ink-soft">Practice only. The people, companies and records are made up.</p>
+      </div>
+    </dialog>
+  ))}
+
+  <script type="application/json" data-night set:html={JSON.stringify(night.map(({ data }) => data))} />
+</night-shift>
+
+<style>
+  @reference '../styles/global.css';
+  .scene { position: relative; display: block; isolation: isolate; overflow: clip; background: var(--color-night); }
+  .sky { position: absolute; inset: 0; z-index: -3; background:
+    radial-gradient(60% 42% at 72% 88%, color-mix(in oklab, var(--color-glow) 60%, transparent), transparent),
+    radial-gradient(90% 60% at 30% 108%, color-mix(in oklab, var(--color-block) 85%, transparent), transparent 75%),
+    linear-gradient(var(--color-night) 8%, var(--color-navy) 46%, var(--color-steel) 78%, var(--color-block)); }
+  .sky::after { content: ''; position: absolute; inset: 0 0 45%; opacity: 0.55; background:
+    radial-gradient(1px 1px at 22% 31%, var(--color-on-dark) 99%, transparent), radial-gradient(1.5px 1.5px at 71% 12%, var(--color-pale) 99%, transparent),
+    radial-gradient(1px 1px at 45% 64%, var(--color-pale) 99%, transparent), radial-gradient(1px 1px at 88% 48%, var(--color-on-dark) 99%, transparent),
+    radial-gradient(1.5px 1.5px at 9% 78%, var(--color-pale) 99%, transparent), radial-gradient(1px 1px at 60% 86%, var(--color-on-dark) 99%, transparent);
+    background-size: 23rem 17rem; }
+  @media (width < 64rem) { .sky::after { content: none; } }
+  .city { position: absolute; inset: auto 0 0; z-index: -2; width: 100%; height: min(46%, 23rem); }
+
+  .layout { display: grid; max-width: var(--container-page); margin-inline: auto; padding: 6.5rem 0 0; gap: 3rem; width: calc(100% - 2 * var(--spacing-gutter)); }
+  .copy { animation: rise 0.9s 0.1s cubic-bezier(0.2, 0.7, 0.2, 1) backwards; }
+  .copy h1 { hyphens: manual; }
+  .hook { margin-top: 2.25rem; font: 700 var(--text-title-s) / 1.15 var(--font-display); color: var(--color-accent-hot); text-wrap: balance; }
+  @keyframes rise { from { opacity: 0; transform: translateY(1.5rem); } }
+
+  /* The tower. One face toward us, one turned away. */
+  .tower { position: relative; align-self: end; width: 100%; max-width: 36rem; margin-inline: auto; padding-left: clamp(1.5rem, 5vw, 4.5rem); }
+  .front { position: relative; padding: 1rem clamp(0.6rem, 1.4vw, 1rem) 0; background: linear-gradient(90deg, transparent 60%, rgb(0 0 0 / 0.35)), linear-gradient(var(--color-facade), var(--color-facade-low)); border-top: 6px solid var(--color-ledge); }
+  .side { position: absolute; inset: 0 auto 0 0; width: clamp(1.5rem, 5vw, 4.5rem); background:
+    repeating-linear-gradient(90deg, transparent 0 30%, rgb(5 8 15 / 0.75) 30% 36%),
+    repeating-linear-gradient(var(--color-glass-dark) 0 0.8rem, var(--color-night) 0.8rem 3.6rem); clip-path: polygon(0 2.25rem, 100% 0, 100% 100%, 0 100%); }
+  .roof { position: absolute; bottom: 100%; left: 24%; right: 6%; height: 3.5rem; }
+  .roof i { position: absolute; bottom: 0; background: var(--color-steel); }
+  .mast { left: 70%; width: 3px; height: 3.1rem; background: var(--color-glow) !important; }
+  .mast::after { content: ''; position: absolute; top: -4px; left: -3px; width: 9px; height: 9px; border-radius: 50%; background: var(--color-on-dark); box-shadow: 0 0 14px 4px var(--color-glow); animation: beacon 3.2s infinite; }
+  .tank { left: 8%; width: 4.25rem; height: 2.5rem; clip-path: polygon(0 22%, 50% 0, 100% 22%, 100% 78%, 88% 78%, 88% 100%, 82% 100%, 82% 78%, 18% 78%, 18% 100%, 12% 100%, 12% 78%, 0 78%); }
+  .vent { left: 38%; width: 5rem; height: 1.1rem; }
+  @keyframes beacon { 0%, 60%, 100% { opacity: 0.25; } 70%, 80% { opacity: 1; } }
+
+  .panes { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); grid-auto-rows: 3rem; gap: 0.55rem; }
+  .pane { position: relative; border-radius: var(--radius-pane); background: linear-gradient(115deg, var(--color-glass) 0 38%, var(--color-glass-dark) 38.5% 100%); box-shadow: inset 0 0 0 1px rgb(5 8 15 / 0.6); }
+  .pane[data-wide] { display: none; }
+  .pane.dim { background: linear-gradient(var(--color-ledge), var(--color-facade)); }
+  .pane.blind { background: repeating-linear-gradient(var(--color-facade-low) 0 4px, var(--color-navy) 4px 7px); }
+  /* Everyone leaves: each window starts lit and goes dark in its own time. */
+  .pane::after { content: ''; position: absolute; inset: 0; border-radius: inherit; background: linear-gradient(var(--color-fog), var(--color-pale)); opacity: 0; animation: lights-out 0.22s var(--d) steps(2) backwards; }
+  @keyframes lights-out { from { opacity: 1; } }
+
+  .light { position: relative; grid-row: var(--row); grid-column: var(--col-small); z-index: 1; }
+  .glass { position: absolute; inset: -3px; overflow: hidden; border-radius: var(--radius-pane); background: linear-gradient(var(--color-accent-hot), var(--color-accent) 70%); box-shadow: 0 0 0 2px var(--color-lamp), 0 0 2.75rem 0.4rem color-mix(in oklab, var(--color-accent) 75%, transparent); transition: transform 0.25s cubic-bezier(0.2, 0.8, 0.3, 1.3), box-shadow 0.25s; animation: breathe 3.4s 3s ease-in-out infinite; }
+  .glass :global(svg) { position: absolute; inset: 0; width: 100%; height: 100%; fill: var(--color-ember); }
+  @keyframes breathe { 50% { box-shadow: 0 0 0 2px var(--color-lamp), 0 0 4rem 1rem color-mix(in oklab, var(--color-accent) 80%, transparent); } }
+  .light:hover .glass, .light:focus-visible .glass { transform: scale(1.22); }
+  .light:focus-visible { outline-offset: 10px; }
+  .tag { position: absolute; left: calc(100% + 0.7rem); top: 50%; translate: 0 -50%; padding: 0.3rem 0.6rem; border-radius: var(--radius-pane); background: var(--color-on-dark); color: var(--color-ink); font-size: var(--text-small); font-weight: 650; line-height: 1.2; white-space: nowrap; animation: rise 0.4s var(--d) backwards; }
+  .tag::before { content: ''; position: absolute; right: 100%; top: 50%; translate: 0 -50%; border: 0.35rem solid transparent; border-right-color: var(--color-on-dark); }
+  .light:disabled .glass { background: linear-gradient(115deg, var(--color-glass) 0 38%, var(--color-glass-dark) 38.5%); box-shadow: inset 0 0 0 1px rgb(5 8 15 / 0.6); animation: none; transition: background 0.5s, box-shadow 0.8s 0.2s; transform: none; inset: 0; }
+  .light:disabled .glass :global(svg), .light:disabled .tag { opacity: 0; }
+
+  .lobby { display: grid; grid-template-columns: 1fr 5.5rem 1fr; gap: 0.55rem; height: 5.25rem; margin-top: 0.9rem; padding-top: 0.9rem; border-top: 5px solid var(--color-ledge); }
+  .lobby i { background: linear-gradient(var(--color-ledge), var(--color-glass)); }
+  .lobby .door { background: linear-gradient(90deg, transparent 49%, var(--color-glass-dark) 49% 51%, transparent 51%), linear-gradient(var(--color-fog), var(--color-glow)); box-shadow: 0 0 2.5rem 0 var(--color-glow); }
+
+  /* Inside a room */
+  .room { width: min(68rem, calc(100vw - 1.5rem)); max-width: none; max-height: calc(100dvh - 1.5rem); margin: auto; padding: 0; overflow: auto; overscroll-behavior: contain; border-radius: var(--radius-control); background: var(--color-sheet); box-shadow: 0 0 0 3px var(--color-accent), 0 0 9rem 1rem color-mix(in oklab, var(--color-accent) 55%, transparent); }
+  .room[open] { display: grid; opacity: 1; transform: none; transition: opacity 0.25s, transform 0.45s cubic-bezier(0.2, 0.8, 0.2, 1); }
+  @starting-style { .room[open] { opacity: 0; transform: scale(0.5) translateX(30%); } }
+  .room::backdrop { background: rgb(5 8 15 / 0.78); }
+  .note { padding: clamp(1.25rem, 3vw, 2.5rem); background: linear-gradient(160deg, var(--color-block), var(--color-navy) 75%); }
+  .note h2:focus { outline: none; }
+  .talk { margin-top: 1.25rem; padding-top: 1.25rem; border-top: 1px solid var(--color-rule-dark); }
+  .log { padding: clamp(1rem, 2.6vw, 2.25rem); }
+  .cols { display: grid; column-gap: 1rem; }
+  .cols-2 { grid-template-columns: minmax(0, 1fr) minmax(0, 3.2fr); }
+  .cols-3 { grid-template-columns: minmax(0, 1.05fr) minmax(0, 1.2fr) minmax(0, 1.25fr); }
+  .heads { padding: 0.75rem 3.25rem 0.4rem 0.75rem; font-size: var(--text-small); font-weight: 600; color: var(--color-ink-soft); }
+  .line { position: relative; width: 100%; min-height: var(--spacing-row); align-items: center; padding: 0.5rem 3.25rem 0.5rem 0.75rem; border-bottom: 1px solid var(--color-rule); text-align: left; line-height: 1.3; overflow-wrap: break-word; transition: background 0.15s; }
+  .line::after { content: ''; position: absolute; right: 0.9rem; top: calc(50% - 0.7rem); width: 1.2rem; height: 1.4rem; border: 2px solid var(--color-rule-strong); border-radius: var(--radius-pane); }
+  .line:focus-visible { outline-offset: -3px; }
+  .line:hover:not([aria-disabled]) { background: var(--color-fog); }
+  .line[data-seen] { color: var(--color-ink-soft); text-decoration: line-through; }
+  .line[data-hit] { background: linear-gradient(90deg, var(--color-accent-hot), var(--color-accent)); font-weight: 650; animation: sweep 0.5s cubic-bezier(0.2, 0.7, 0.2, 1); }
+  .line[data-hit]::after { background: var(--color-ink); border-color: var(--color-ink); }
+  @keyframes sweep { from { background-size: 0 100%; background-repeat: no-repeat; } to { background-size: 100% 100%; background-repeat: no-repeat; } }
+
+  .pick { min-height: var(--spacing-tap); padding: 0.55rem 1rem; text-align: left; font-weight: 600; line-height: 1.3; border: 2px solid var(--color-pale); border-radius: var(--radius-control); color: var(--color-on-dark); background: rgb(5 8 15 / 0.35); transition: background 0.15s, color 0.15s; }
+  .pick:hover:not([aria-disabled], [aria-pressed='true']) { background: var(--color-on-dark); color: var(--color-ink); }
+  .pick[aria-disabled] { color: var(--color-on-dark-soft); text-decoration: line-through; border-style: dashed; }
+  .pick-light { width: 100%; color: var(--color-ink); background: transparent; border-color: var(--color-rule-strong); }
+  .pick-light:hover:not([aria-disabled], [aria-pressed='true']) { background: var(--color-fog); }
+  .pick-light[aria-disabled] { color: var(--color-ink-soft); }
+  .pick[aria-pressed='true'] { background: var(--color-accent); border: 2px solid var(--color-accent-hot); color: var(--color-on-accent); text-decoration: none; }
+
+  .no-js-only { display: none; }
+  @media (scripting: none) {
+    .no-js-only { display: block; }
+    .js-only { display: none; }
+    .room { position: static; display: grid; margin-block: 1.5rem; max-height: none; }
+  }
+  @media (width < 40rem) {
+    .line, .heads { padding-inline: 0.4rem; column-gap: 0.6rem; font-size: var(--text-small); }
+    .line::after { content: none; }
+    .cols-2 { grid-template-columns: 4.4rem minmax(0, 1fr); }
+    .cols-3 { grid-template-columns: 6.2rem minmax(0, 1fr) minmax(0, 1.05fr); }
+  }
+  @media (width < 64rem) {
+    /* On a phone the question comes first, then the evidence, then what to do about it. */
+    .note { display: contents; }
+    .note > :not(.talk) { margin: 0; padding-inline: clamp(1.25rem, 3vw, 2.5rem); background: var(--color-block); max-width: none; color: var(--color-on-dark); }
+    .note > h2 { padding-top: 1.5rem; }
+    .note > h2 + p { padding-block: 0.75rem 1.25rem; }
+    .talk { margin: 0; padding: 1.25rem; background: var(--color-navy); color: var(--color-on-dark); border: 0; order: 2; position: sticky; bottom: 0; z-index: 2; }
+  }
+  @media (width >= 64rem) {
+    .layout { grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr); min-height: min(58rem, max(44rem, 100svh)); gap: 4rem; padding-top: 0; }
+    .copy { align-self: center; padding-block: 7rem 4rem; }
+    .tower { margin: 0 0 0 auto; padding-top: 0; margin-top: 8.5rem; height: calc(100% - 8.5rem); display: flex; }
+    .front { flex: 1; display: flex; flex-direction: column; }
+    .panes { flex: 1; grid-template-columns: repeat(8, minmax(0, 1fr)); grid-auto-rows: auto; grid-template-rows: repeat(9, minmax(0, 1fr)); gap: 0.65rem; }
+    .pane[data-wide] { display: block; }
+    .light { grid-column: var(--col); }
+    .room[open] { grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr); }
+  }
+</style>
+
+<script>
+  interface Night { left: number; hook: string; button: string }
+
+  class NightShift extends HTMLElement {
+    private slips = 0;
+
+    private one(selector: string, root: ParentNode = this): HTMLElement {
+      const found = root.querySelector<HTMLElement>(selector);
+      if (!found) throw new Error(`Night shift: missing ${selector}`);
+      return found;
+    }
+    private all(selector: string, root: ParentNode = this): HTMLElement[] {
+      return [...root.querySelectorAll<HTMLElement>(selector)];
+    }
+    private get lights(): HTMLButtonElement[] {
+      return [...this.querySelectorAll<HTMLButtonElement>('[data-light]')];
+    }
+    private room(id: string): HTMLDialogElement {
+      const found = this.querySelector<HTMLDialogElement>(`dialog[data-case="${id}"]`);
+      if (!found) throw new Error(`Night shift: no room ${id}`);
+      return found;
+    }
+    private openRoom(): HTMLDialogElement | null {
+      return this.querySelector<HTMLDialogElement>('dialog[open]');
+    }
+
+    connectedCallback(): void {
+      this.addEventListener('click', (event) => {
+        const target = event.target;
+        if (target instanceof HTMLDialogElement) { target.close(); return; }
+        const button = target instanceof Element ? target.closest<HTMLElement>('button') : null;
+        if (!button || button.getAttribute('aria-disabled') === 'true') return;
+        const data = button.dataset;
+        if (data['light'] !== undefined) this.enter(data['light']);
+        else if (data['openNext'] !== undefined) this.enter(this.lights.find((light) => !light.disabled)?.dataset['light'] ?? '');
+        else if (data['close'] !== undefined) this.openRoom()?.close();
+        else if (data['row'] !== undefined || data['clear'] !== undefined) this.pick(button);
+        else if (data['reply'] !== undefined) this.act(button);
+        else if (data['done'] !== undefined) this.leave();
+        else if (data['liked'] !== undefined) this.verdict(button);
+        else if (data['again'] !== undefined) this.restart();
+      });
+    }
+
+    private enter(id: string): void {
+      const room = this.room(id);
+      room.showModal();
+      room.scrollTop = 0;
+      this.one('h2', room).focus({ preventScroll: true });
+    }
+    private off(button: HTMLElement): void {
+      button.setAttribute('aria-disabled', 'true');
+    }
+
+    private pick(button: HTMLElement): void {
+      const room = this.openRoom();
+      if (!room) return;
+      const say = this.one('[data-say]', room);
+      const picked = Number(button.dataset['row'] ?? -1);
+      if (picked !== Number(room.dataset['odd'])) {
+        this.slips += 1;
+        this.off(button);
+        if (picked >= 0) button.dataset['seen'] = '';
+        say.textContent = (picked < 0 ? room.dataset['clearHint'] : button.dataset['hint']) ?? '';
+        return;
+      }
+      this.all('[data-row]', room).forEach((row) => { this.off(row); delete row.dataset['seen']; });
+      if (picked < 0) { button.setAttribute('aria-pressed', 'true'); this.off(button); }
+      else { button.dataset['hit'] = ''; this.one('[data-clear]', room).hidden = true; }
+      say.textContent = room.dataset['found'] ?? '';
+      this.one('[data-actions]', room).hidden = false;
+    }
+
+    private act(button: HTMLElement): void {
+      const room = this.openRoom();
+      if (!room) return;
+      this.one('[data-say]', room).textContent = button.dataset['reply'] ?? '';
+      if (button.dataset['right'] === undefined) {
+        this.slips += 1;
+        this.off(button);
+        return;
+      }
+      this.one('[data-actions]', room).hidden = true;
+      const done = this.one('[data-done]', room);
+      done.hidden = false;
+      done.focus({ preventScroll: true });
+      room.dataset['solved'] = '';
+    }
+
+    private leave(): void {
+      const room = this.openRoom();
+      if (!room) return;
+      room.close();
+      const light = this.lights.find((item) => item.dataset['light'] === room.dataset['case']);
+      if (light) light.disabled = true;
+      this.update();
+    }
+
+    private update(focus = true): void {
+      const left = this.lights.filter((light) => !light.disabled).length;
+      const nights = JSON.parse(this.one('[data-night]').textContent ?? '[]') as Night[];
+      const now = nights.find((night) => night.left === left);
+      const next = this.one('[data-open-next]');
+      if (now) { this.one('[data-hook]').textContent = now.hook; next.textContent = now.button; }
+      this.one('[data-intro]').hidden = left === 0;
+      const end = this.one('[data-end]');
+      end.hidden = left > 0;
+      if (left === 0) this.one('[data-score]').textContent = this.slips === 0
+        ? 'You got through the whole shift without a wrong turn.'
+        : `You took ${this.slips} wrong turn${this.slips === 1 ? '' : 's'} along the way. That's how people learn this job, too.`;
+      if (focus) (left === 0 ? end : next).focus({ preventScroll: true });
+      if (left === 0 || !focus) this.one('.copy').scrollIntoView({ block: 'nearest' });
+    }
+
+    private verdict(button: HTMLElement): void {
+      this.all('[data-liked]').forEach((other) => other.setAttribute('aria-pressed', String(other === button)));
+      const link = document.createElement('a');
+      link.href = button.dataset['href'] ?? '#work';
+      link.textContent = button.dataset['link'] ?? '';
+      link.style.fontWeight = '650';
+      this.one('[data-verdict]').replaceChildren(`${button.dataset['liked'] ?? ''} `, link);
+    }
+
+    private restart(): void {
+      this.slips = 0;
+      this.lights.forEach((light) => { light.disabled = false; });
+      this.all('dialog').forEach((room) => {
+        this.all('button', room).forEach((button) => {
+          button.removeAttribute('aria-disabled');
+          button.removeAttribute('aria-pressed');
+          delete button.dataset['seen'];
+          delete button.dataset['hit'];
+        });
+        this.one('[data-clear]', room).hidden = false;
+        this.one('[data-actions]', room).hidden = true;
+        this.one('[data-done]', room).hidden = true;
+        this.one('[data-say]', room).textContent = "Pick the line that doesn't belong. A wrong guess gets you a hint.";
+      });
+      this.all('[data-liked]').forEach((button) => button.removeAttribute('aria-pressed'));
+      this.one('[data-verdict]').textContent = '';
+      this.update();
+    }
+  }
+  customElements.define('night-shift', NightShift);
+</script>
