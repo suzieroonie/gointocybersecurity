@@ -7,11 +7,11 @@ import FaqList from '../components/FaqList.astro';
 import Sources from '../components/Sources.astro';
 import LinkList from '../components/LinkList.astro';
 import Listings from '../components/Listings.astro';
-import { allLinks, crumbs, editor, faqSchema, longDate } from '../lib';
+import { allLinks, crumbs, editor, faqSchema, isoDate, longDate } from '../lib';
 import { site } from '../config';
 import type { CollectionEntry } from 'astro:content';
-interface Props { data: CollectionEntry<'site'>['data']; path: string; section?: [string, string]; facts?: { label: string; value: string }[]; light?: 'email' | 'sign-ins'; plain?: boolean; extraSchema?: Record<string, unknown>[] }
-const { data, path, section, facts = [], light = 'email', plain = false, extraSchema = [] } = Astro.props;
+interface Props { data: CollectionEntry<'site'>['data']; path: string; section?: [string, string]; facts?: { label: string; value: string }[]; light?: 'email' | 'sign-ins'; plain?: boolean; extraSchema?: Record<string, unknown>[]; type?: 'WebPage' | 'AboutPage'; about?: Record<string, unknown> }
+const { data, path, section, facts = [], light = 'email', plain = false, extraSchema = [], type = 'WebPage', about } = Astro.props;
 const links = await allLinks();
 const related = data.related.map((href) => {
   const found = links.find((link) => link.href === href);
@@ -21,13 +21,13 @@ const related = data.related.map((href) => {
 const trail: [string, string?][] = [...(section ? [section] : []), [data.short]];
 const schema = [
   crumbs([...(section ? [section] : []), [data.short, path]]),
-  ...(plain ? [] : [{ '@type': 'Article', headline: data.h1, description: data.description, dateModified: data.updated.toISOString().slice(0, 10), mainEntityOfPage: site.url + path, author: editor, publisher: { '@id': `${site.url}/#organization` } }]),
+  ...(plain ? [] : [{ '@type': 'Article', '@id': `${site.url}${path}#article`, headline: data.h1, description: data.description, datePublished: isoDate(data.published), dateModified: isoDate(data.updated), inLanguage: 'en-US', image: `${site.url}/share.jpg`, mainEntityOfPage: { '@id': `${site.url}${path}#page` }, author: { '@type': 'Person', '@id': editor['@id'], name: editor.name, url: editor.url }, publisher: { '@id': `${site.url}/#organization` }, ...(data.sources.length > 0 ? { citation: data.sources.map((source) => ({ '@type': 'CreativeWork', name: source.label, url: source.url })) } : {}) }]),
   ...extraSchema,
   ...faqSchema(data.faqs),
 ];
 const all = [...facts, ...data.facts];
 ---
-<Base title={data.title} description={data.description} schema={schema}>
+<Base title={data.title} description={data.description} schema={schema} type={type} published={data.published} updated={data.updated} {...(about ? { about } : {})}>
   <PageTop trail={trail} title={data.h1} lead={data.lead} light={light} />
   <div class="bg-surface px-gutter py-band">
     <div class="mx-auto grid max-w-page gap-x-20 gap-y-12 lg:grid-cols-[minmax(0,1fr)_18rem]">

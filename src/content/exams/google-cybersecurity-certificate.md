@@ -13,7 +13,7 @@ from: "Google and Coursera"
 facts: [{"label": "Courses", "value": "Eight, online"}]
 faqs: [{"q": "Can I get a job with only the Google certificate?", "a": "It's possible but hard. Add Security+ and some IT experience, even volunteer work."}, {"q": "Do I need any experience to start?", "a": "No. It's built for beginners."}]
 sources: [{"label": "Google, Cybersecurity Certificate", "url": "https://grow.google/certificates/cybersecurity/"}, {"label": "Coursera, Google Cybersecurity", "url": "https://www.coursera.org/professional-certificates/google-cybersecurity"}]
-related: ["/exams/security-plus/", "/training/self-study/", "/guides/practice-at-home/", "/guides/bootcamps/"]
+related: ["/exams/security-plus/", "/exams/certified-in-cybersecurity/", "/training/self-study/", "/guides/practice-at-home/"]
 ---
 ## What you get
 

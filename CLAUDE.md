@@ -109,7 +109,7 @@ Ask Jill before changing that direction. Self-host fonts and load only the weigh
 This site earns money from ESYOH school listings. ESYOH reviews a finished site first and only then provides its code.
 
 - `src/config.ts` holds both switches. Change them only when Jill says so.
-- While `launched` is `false`, every page carries `noindex, nofollow`.
+- Launched December 17, 2026. If `launched` is set back to `false`, every page carries `noindex, nofollow`.
 - Until ESYOH approves the site, no listings appear on the public site. The made-up sample shows only in a private preview: `PUBLIC_PREVIEW=true npm run build`.
 - Mark every paid listing "Sponsored" and keep the disclosure in the footer. Listings never change the advice, pay figures or order of schools.
 
@@ -118,6 +118,12 @@ This site earns money from ESYOH school listings. ESYOH reviews a finished site 
 - Careers, training, exams, guides and the site's own pages are Markdown files in `src/content/`. Add a file and the page, its menu entries and its links appear.
 - `/schools/` covers every state from one template. School lists are sorted by recent graduates and are never ranked.
 - A page's `related` links must exist. The build stops if one doesn't.
+
+## Search engines and AI tools
+
+- `Base.astro` writes one connected schema block on every page. Add new types there or through a layout's `schema` prop, and only describe what the page shows.
+- `src/dates.json` feeds the sitemap. Change `home` when the home page changes and `records` when the school or pay data is rebuilt. Written pages use their own `updated` date.
+- `/llms.txt` builds itself from the content. `robots.txt` allows every crawler, AI tools included.
 
 ## Contact form
 

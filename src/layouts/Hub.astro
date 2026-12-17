@@ -2,11 +2,11 @@
 // The front page of a section.
 import Base from './Base.astro';
 import PageTop from '../components/PageTop.astro';
-import { crumbs } from '../lib';
-interface Props { title: string; description: string; name: string; path: string; h1: string; lead: string; light?: 'email' | 'sign-ins' }
-const { title, description, name, path, h1, lead, light = 'email' } = Astro.props;
+import { crumbs, pageList } from '../lib';
+interface Props { title: string; description: string; name: string; path: string; h1: string; lead: string; light?: 'email' | 'sign-ins'; items?: { href: string; short: string }[]; schema?: Record<string, unknown>[]; updated?: Date }
+const { title, description, name, path, h1, lead, light = 'email', items = [], schema = [], updated } = Astro.props;
 ---
-<Base title={title} description={description} schema={[crumbs([[name, path]])]}>
+<Base title={title} description={description} type={items.length > 0 ? 'CollectionPage' : 'WebPage'} schema={[crumbs([[name, path]]), ...(items.length > 0 ? [pageList(h1, items)] : []), ...schema]} {...(updated ? { updated } : {})}>
   <PageTop trail={[[name]]} title={h1} lead={lead} light={light}><slot name="top" /></PageTop>
   <slot />
 </Base>

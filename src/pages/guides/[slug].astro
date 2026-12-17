@@ -1,9 +1,14 @@
 ---
 import { getCollection, render, type CollectionEntry } from 'astro:content';
 import Article from '../../layouts/Article.astro';
+import { site } from '../../config';
 export const getStaticPaths = async () => (await getCollection('guides')).map((entry) => ({ params: { slug: entry.id }, props: { entry } }));
 interface Props { entry: CollectionEntry<'guides'> }
 const { entry } = Astro.props;
 const { Content } = await render(entry);
+// The glossary's "**Term:** meaning" lines, as definitions search engines and AI tools can read.
+const id = `${site.url}/guides/glossary/#terms`;
+const terms = entry.id !== 'glossary' ? [] : [...(entry.body ?? '').matchAll(/^- \*\*(.+?):\*\* (.+)$/gm)].map(([, name, description]) => ({ '@type': 'DefinedTerm', name, description, inDefinedTermSet: { '@id': id } }));
+const extra = terms.length === 0 ? [] : [{ '@type': 'DefinedTermSet', '@id': id, name: entry.data.title, hasDefinedTerm: terms }];
 ---
-<Article data={entry.data} path={`/guides/${entry.id}/`} section={['Guides', '/guides/']}><Content /></Article>
+<Article data={entry.data} path={`/guides/${entry.id}/`} section={['Guides', '/guides/']} extraSchema={extra}><Content /></Article>

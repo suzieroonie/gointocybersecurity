@@ -5,6 +5,9 @@
   "build": { "command": "npm run build" },
   "main": "worker/index.ts",
   "assets": { "directory": "./dist", "binding": "ASSETS", "not_found_handling": "404-page", "run_worker_first": ["/api/*"] },
+  // Turns off the extra workers.dev address so search engines only find one copy of the site.
+  "workers_dev": false,
+  "preview_urls": false,
   // Sends contact form messages. The address they go to is the CONTACT_TO secret in Cloudflare.
   "send_email": [{ "name": "EMAIL" }],
   // At most 3 messages a minute from one visitor.

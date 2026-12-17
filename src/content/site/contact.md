@@ -1,6 +1,6 @@
 ---
 title: "Contact Go Into Cybersecurity"
-description: "How to report a mistake, ask a question or suggest a topic."
+description: "Send us a question about starting in cybersecurity, report a mistake on the site or suggest a topic. We reply in 1-2 business days."
 h1: "Get in touch"
 lead: "Tell us about a mistake, ask a question or suggest something we should cover."
 short: "Contact"

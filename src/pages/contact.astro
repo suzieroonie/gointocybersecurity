@@ -9,7 +9,7 @@ if (!entry) throw new Error('src/content/site/contact.md is missing');
 const { data } = entry;
 const { Content } = await render(entry);
 ---
-<Base title={data.title} description={data.description} schema={[crumbs([[data.short, '/contact/']])]}>
+<Base title={data.title} description={data.description} type="ContactPage" updated={data.updated} schema={[crumbs([[data.short, '/contact/']])]}>
   <PageTop trail={[[data.short]]} title={data.h1} lead={data.lead} light="email" />
   <div class="bg-surface px-gutter py-band">
     <div class="mx-auto grid max-w-page gap-x-20 gap-y-16 lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]">

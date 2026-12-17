@@ -1,7 +1,7 @@
 // The switches you'll actually change live here.
 
 // LAUNCH SWITCH. While this is false, search engines are asked not to index the site.
-const launched = false;
+const launched = true;
 
 export const site = {
   name: 'Go Into Cybersecurity',

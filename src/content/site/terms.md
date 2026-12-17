@@ -1,6 +1,6 @@
 ---
 title: "Terms of Use | Go Into Cybersecurity"
-description: "The terms for using Go Into Cybersecurity."
+description: "The terms for using Go Into Cybersecurity, including what our career, school and pay information can and can't promise you."
 h1: "Terms of use"
 lead: "Plain terms for a plain guide."
 short: "Terms"

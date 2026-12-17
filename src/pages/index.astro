@@ -7,12 +7,9 @@ import Training from '../components/Training.astro';
 import Schools from '../components/Schools.astro';
 import Questions from '../components/Questions.astro';
 import { site } from '../config';
-const schema = [
-  { '@type': 'WebSite', '@id': `${site.url}/#website`, name: site.name, url: `${site.url}/` },
-  { '@type': 'Organization', '@id': `${site.url}/#organization`, name: site.name, url: `${site.url}/`, logo: `${site.url}/favicon.svg` },
-];
+import dates from '../dates.json';
 ---
-<Base title={`How to Get Into Cybersecurity | ${site.name}`} description="New to cybersecurity? Work three practice cases, then compare the kinds of work, first jobs, pay and training that can get you in." schema={schema}>
+<Base title={`How to Get Into Cybersecurity | ${site.name}`} description="New to cybersecurity? Work three practice cases, then compare the kinds of work, first jobs, pay and training that can get you in." updated={new Date(dates.home)}>
   <NightShift />
   <Work /><Jobs /><Training /><Schools /><Questions />
 </Base>

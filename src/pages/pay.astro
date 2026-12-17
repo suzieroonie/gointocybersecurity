@@ -4,6 +4,7 @@ import Hub from '../layouts/Hub.astro';
 import PayRange from '../components/PayRange.astro';
 import Sources from '../components/Sources.astro';
 import { count, money, placeName, US } from '../lib';
+import { site } from '../config';
 const states = await getCollection('states');
 const cities = (await getCollection('cities')).sort((a, b) => b.data.analyst - a.data.analyst);
 const known = states.filter((s) => s.data.analyst);
@@ -11,13 +12,20 @@ const real = (s: (typeof states)[number]): number => ((s.data.analyst ?? 0) / s.
 const paid = [...known].sort((a, b) => (b.data.analyst ?? 0) - (a.data.analyst ?? 0)).slice(0, 5);
 const feels = [...known].sort((a, b) => real(b) - real(a)).slice(0, 5);
 const jobs = [...states].filter((s) => s.data.jobs).sort((a, b) => (b.data.jobs ?? 0) - (a.data.jobs ?? 0)).slice(0, 5);
+const dataset = {
+  '@type': 'Dataset', '@id': `${site.url}/pay/#data`, name: 'Cybersecurity and IT support pay by U.S. state and metro area, May 2025', url: `${site.url}/pay/`,
+  description: `Middle yearly pay for information security analysts, network support specialists and computer user support specialists by U.S. state, where published, and analyst pay in ${cities.length} metro areas, with state analyst pay adjusted for local prices. Figures come from the Bureau of Labor Statistics and the Bureau of Economic Analysis.`,
+  creator: { '@id': `${site.url}/#organization` }, isAccessibleForFree: true, temporalCoverage: '2025-05', spatialCoverage: { '@type': 'Place', name: 'United States' },
+  variableMeasured: ['Information security analyst median yearly pay', 'Network support specialist median yearly pay', 'Computer user support specialist median yearly pay', 'Number of information security analyst jobs'],
+  isBasedOn: ['https://www.bls.gov/oes/', 'https://www.bea.gov/data/prices-inflation/regional-price-parities-state-and-metro-area'],
+};
 const lists = [
   { title: 'Highest pay', rows: paid.map((s) => [s, money(s.data.analyst ?? 0)] as const) },
   { title: 'Goes furthest after living costs', rows: feels.map((s) => [s, money(real(s))] as const) },
   { title: 'Most analysts working there', rows: jobs.map((s) => [s, count(s.data.jobs ?? 0)] as const) },
 ];
 ---
-<Hub title="Cybersecurity Salary by State and City (2025 Data)" description="What security analysts, network support and help desk staff earn in every state and 36 metro areas, adjusted for living costs. Official May 2025 figures." name="Pay" path="/pay/" h1="What cybersecurity work pays" lead="Headlines quote the pay for experienced analysts. Here's that figure for every state, next to what the jobs people start in pay." light="sign-ins">
+<Hub schema={[dataset]} title="Cybersecurity Salary by State and City (2025 Data)" description="What security analysts, network support and help desk staff earn in every state and 36 metro areas, adjusted for living costs. Official May 2025 figures." name="Pay" path="/pay/" h1="What cybersecurity work pays" lead="Headlines quote the pay for experienced analysts. Here's that figure for every state, next to what the jobs people start in pay." light="sign-ins">
   <section aria-labelledby="us" class="on-dark bg-steel px-gutter py-band"><div class="mx-auto max-w-page">
     <h2 id="us" class="text-title-l">Across the United States</h2>
     <div class="mt-10 grid gap-x-14 gap-y-10 lg:grid-cols-3">

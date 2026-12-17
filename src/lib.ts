@@ -22,11 +22,27 @@ export const AWARD = { certificate: 'Certificate', associate: 'Associate', bache
 export const TYPE = { public: 'Public', nonprofit: 'Private nonprofit', career: 'For-profit' } as const;
 export const placeName = (state: State): string => (state.data.abbr === 'DC' ? 'Washington, D.C.' : state.data.name);
 
-export const editor = { '@type': 'Person', '@id': `${site.url}/about/#editor`, name: site.author, jobTitle: 'Founder and editor', url: `${site.url}/about/#who-runs-this-site`, worksFor: { '@id': `${site.url}/#organization` } };
-export const crumbs = (items: [string, string][]): Record<string, unknown> => ({
+// Facts about the site for search engines and AI tools. Base.astro joins them into one connected block on every page.
+type Schema = Record<string, unknown>;
+const ORG = { '@id': `${site.url}/#organization` };
+export const isoDate = (date: Date): string => date.toISOString().slice(0, 10);
+export const editor = { '@type': 'Person', '@id': `${site.url}/about/#editor`, name: site.author, jobTitle: 'Founder and editor', url: `${site.url}/about/#who-runs-this-site`, worksFor: ORG };
+export const siteSchema: Schema[] = [
+  { '@type': 'Organization', ...ORG, name: site.name, url: `${site.url}/`, description: 'A free guide for people who are new to cybersecurity: careers, pay, training, exams and schools, from government records and official sources.', logo: { '@type': 'ImageObject', url: `${site.url}/logo.png`, width: 512, height: 512 }, founder: { '@id': editor['@id'] }, contactPoint: { '@type': 'ContactPoint', contactType: 'editorial', url: `${site.url}/contact/` }, publishingPrinciples: `${site.url}/how-we-work/` },
+  { '@type': 'WebSite', '@id': `${site.url}/#website`, name: site.name, url: `${site.url}/`, inLanguage: 'en-US', publisher: ORG },
+  editor,
+];
+export const crumbs = (items: [string, string][]): Schema => ({
   '@type': 'BreadcrumbList',
+  '@id': `${site.url}${items.at(-1)?.[1] ?? '/'}#breadcrumb`,
   itemListElement: [['Home', '/'] as [string, string], ...items].map(([name, path], i) => ({ '@type': 'ListItem', position: i + 1, name, item: site.url + path })),
 });
+// What a section's front page tells search engines: the pages in it, and when one last changed.
+export const sectionInfo = async (name: 'careers' | 'training' | 'exams' | 'guides'): Promise<{ items: { href: string; short: string }[]; updated: Date }> => {
+  const entries = byOrder<CollectionEntry<typeof name>>(await getCollection(name));
+  return { items: entries.map((entry) => ({ href: `/${name}/${entry.id}/`, short: entry.data.short })), updated: new Date(Math.max(...entries.map((entry) => entry.data.updated.getTime()))) };
+};
+export const pageList = (name: string, items: { href: string; short: string }[]): Schema => ({ '@type': 'ItemList', name, numberOfItems: items.length, itemListElement: items.map((item, i) => ({ '@type': 'ListItem', position: i + 1, name: item.short, url: site.url + item.href })) });
 export const faqSchema = (items: { q: string; a: string }[]): Record<string, unknown>[] => (items.length === 0 ? [] : [{ '@type': 'FAQPage', mainEntity: items.map(({ q, a }) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) }]);
 
 // Every page that can be linked to as "related", with its name and one-line description.

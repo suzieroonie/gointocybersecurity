@@ -2,11 +2,12 @@
 import Hub from '../../layouts/Hub.astro';
 import Training from '../../components/Training.astro';
 import LinkList from '../../components/LinkList.astro';
-import { allLinks } from '../../lib';
+import { allLinks, sectionInfo } from '../../lib';
 const links = await allLinks();
 const next = ['/guides/degree-or-certificate/', '/guides/cost/', '/guides/choosing-a-school/', '/guides/bootcamps/'].flatMap((href) => links.filter((link) => link.href === href));
+const info = await sectionInfo('training');
 ---
-<Hub title="Cybersecurity Training: 5 Routes Compared" description="Compare five ways to train for cybersecurity: self-study, certificates, associate, bachelor's and master's degrees, with time and trade-offs." name="Training" path="/training/" h1="How to train for cybersecurity" lead="There's no single right route. The best one depends on what you've already done, what you can spend and how soon you need a paycheck.">
+<Hub {...info} title="Cybersecurity Training: 5 Routes Compared" description="Compare five ways to train for cybersecurity: self-study, certificates, associate, bachelor's and master's degrees, with time and trade-offs." name="Training" path="/training/" h1="How to train for cybersecurity" lead="There's no single right route. The best one depends on what you've already done, what you can spend and how soon you need a paycheck.">
   <Training />
   <div class="bg-surface px-gutter py-band"><div class="mx-auto max-w-page"><h2 class="text-title-l">Before you decide</h2><div class="mt-7"><LinkList items={next} /></div></div></div>
 </Hub>

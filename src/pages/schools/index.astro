@@ -17,7 +17,7 @@ const questions = byOrder(await getCollection('schoolQuestions'));
 const links = await allLinks();
 const next = ['/schools/online/', '/guides/choosing-a-school/', '/guides/paying-for-school/', '/guides/bootcamps/'].flatMap((href) => links.filter((l) => l.href === href));
 ---
-<Hub title="Cybersecurity Schools by State, With Prices" description={`Find ${count(schools.length)} U.S. schools that teach cybersecurity, with prices, degree levels, online options and NSA recognition, from government records.`} name="Schools" path="/schools/" h1="Find a cybersecurity school" lead={`We list ${count(schools.length)} schools from government records, with prices. ${count(nsa)} of them are recognized by the National Security Agency. None of them paid to be here.`}>
+<Hub items={states.map((state) => ({ href: `/schools/${state.id}/`, short: `Cybersecurity schools in ${placeName(state)}` }))} title="Cybersecurity Schools by State, With Prices" description={`Find ${count(schools.length)} U.S. schools that teach cybersecurity, with prices, degree levels, online options and NSA recognition, from government records.`} name="Schools" path="/schools/" h1="Find a cybersecurity school" lead={`We list ${count(schools.length)} schools from government records, with prices. ${count(nsa)} of them are recognized by the National Security Agency. None of them paid to be here.`}>
   <p slot="top" class="mt-7 flex flex-wrap gap-3"><a href="#states" class="btn">Choose your state</a><a href="/schools/online/" class="btn btn-quiet">{count(online)} online schools</a></p>
   <section id="states" aria-labelledby="states-title" class="bg-surface px-gutter py-band"><div class="mx-auto max-w-page">
     <h2 id="states-title" class="text-title-l">Schools by state</h2>

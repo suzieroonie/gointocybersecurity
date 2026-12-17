@@ -1,10 +1,11 @@
 ---
 import { getCollection } from 'astro:content';
 import Hub from '../../layouts/Hub.astro';
-import { byOrder } from '../../lib';
+import { byOrder, sectionInfo } from '../../lib';
 const exams = byOrder(await getCollection('exams'));
+const info = await sectionInfo('exams');
 ---
-<Hub title="Cybersecurity Certifications: Which to Take First" description="Seven cybersecurity certifications compared by level, cost and purpose, with the one most beginners should look at first." name="Exams" path="/exams/" h1="Which certification should you take first?" lead="For most beginners it's Security+. If you've never worked with computers, start with A+ instead. The rest can wait." light="sign-ins">
+<Hub {...info} title="Cybersecurity Certifications: Which to Take First" description="Seven cybersecurity certifications compared by level, cost and purpose, with the one most beginners should look at first." name="Exams" path="/exams/" h1="Which certification should you take first?" lead="For most beginners it's Security+. If you've never worked with computers, start with A+ instead. The rest can wait." light="sign-ins">
   <div class="bg-surface px-gutter py-band"><div class="mx-auto max-w-page">
     <h2 class="text-title-l">Seven certifications compared</h2>
     <table class="mt-8 block w-full text-left md:table">

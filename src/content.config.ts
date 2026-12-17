@@ -96,6 +96,7 @@ const article = z.object({
   short: z.string(), // name in menus and lists
   blurb: z.string(), // one line in lists
   order: z.number().int(),
+  published: z.coerce.date().default(new Date('2026-12-17')), // set this on pages added after launch
   updated: z.coerce.date(),
   facts: z.array(z.object({ label: z.string(), value: z.string() })).default([]),
   faqs: z.array(z.object({ q: z.string(), a: z.string() })).default([]),
