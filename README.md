@@ -11,4 +11,4 @@ Website for gointocybersecurity.com, built with Astro. See `CLAUDE.md` for the p
 
 ## Publish
 
-Cloudflare builds and publishes every push to `main`: build command `npm run build`, deploy command `npx wrangler deploy`.
+Cloudflare publishes every push to `main` with the deploy command `npx wrangler deploy`, which builds the site first. A build command in Cloudflare is optional.
