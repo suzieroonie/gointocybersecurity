@@ -1,0 +1,35 @@
+---
+// Pay ranges drawn to one scale. Every figure is printed, so the bars are decoration for screen readers.
+import { getCollection } from 'astro:content';
+import Section from './Section.astro';
+type Props = Record<string, never>;
+const jobs = (await getCollection('jobs')).sort((a, b) => a.data.order - b.data.order);
+const TOP = 200000;
+const money = (value: number): string => `$${value.toLocaleString('en-US')}`;
+const at = (value: number): string => `${(value / TOP) * 100}%`;
+---
+<Section id="jobs" tone="stripe" title="Your first job may not have “security” in the title" lead="Security teams like to hire people who already know how a company's computers work. Many analysts start out in an IT department, and it pays while you learn.">
+  <div class="mt-12 grid gap-12">
+    {jobs.map(({ data }) => (
+      <article class="grid gap-x-12 gap-y-4 lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)]">
+        <div>
+          <h3 class="text-title-m">{data.name}</h3>
+          <p class="mt-1 text-ink-soft">{data.step}</p>
+        </div>
+        <div>
+          <p class="flex flex-wrap items-baseline gap-x-3"><span class="font-display text-title-l font-bold">{money(data.middle)}</span> <span>middle pay</span></p>
+          <div class="relative mt-3 h-5 bg-surface" aria-hidden="true">
+            <div class="absolute inset-y-0 bg-rule-strong" style={`left:${at(data.low)};width:${at(data.high - data.low)}`}></div>
+            <div class="absolute -inset-y-1.5 w-1.5 -translate-x-1/2 bg-ink outline-2 outline-surface" style={`left:${at(data.middle)}`}></div>
+          </div>
+          <p class="mt-3 text-small">8 in 10 earn between {money(data.low)} and {money(data.high)}</p>
+          <dl class="mt-4 grid gap-x-8 gap-y-3 sm:grid-cols-2">
+            <div><dt class="text-small text-ink-soft">What you do</dt><dd>{data.does}</dd></div>
+            <div><dt class="text-small text-ink-soft">What you usually need</dt><dd>{data.need}</dd></div>
+          </dl>
+        </div>
+      </article>
+    ))}
+  </div>
+  <p class="mt-12 max-w-head text-small text-ink-soft">U.S. yearly pay, May 2025. Half of workers earn more than the middle figure and half earn less. Each track runs from $0 to $200,000, and beginners are usually nearer the left end. Support jobs are expected to shrink 3% from 2025 to 2035, but about 48,700 still open up each year. From the Bureau of Labor Statistics: <a href="https://www.bls.gov/ooh/computer-and-information-technology/computer-support-specialists.htm">support jobs</a> and <a href="https://www.bls.gov/ooh/computer-and-information-technology/information-security-analysts.htm">security analysts</a>.</p>
+</Section>

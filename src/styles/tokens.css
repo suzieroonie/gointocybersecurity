@@ -1,0 +1,64 @@
+/* The single source for every design value.
+   Look: striped printout paper, the green-and-white kind computer logs were once printed on.
+   Orange is the marker. It only ever means "this is the one that stands out."
+
+   Contrast (measured, WCAG 2.2):                white   stripe  field   mark    deep
+   ink      text                                 13.7    11.8    10.2    7.3     1.0
+   ink-soft secondary text                       8.1     6.9     6.0     4.3     1.7
+   action   links, buttons, focus                8.2     7.0     6.1     4.3     1.7
+   on-deep  footer text                          1.2     1.0     1.1     1.6     11.4
+   rule-strong  control borders                  4.9     4.2     3.7     2.6     2.8 */
+@theme {
+  --color-*: initial;
+  --color-surface: #ffffff;
+  --color-stripe: #e3f2e1;
+  --color-field: #c9e6c8;
+  --color-deep: #10332a;
+  --color-ink: #10332a;
+  --color-ink-soft: #38564b;
+  --color-on-deep: #dcefd9;
+  --color-action: #2b3fc0;
+  --color-action-strong: #1c2b8c;
+  --color-on-action: #ffffff;
+  --color-mark: #ffab4a;
+  --color-rule: #a9cfab;
+  --color-rule-strong: #4c7a65;
+  --color-focus: #1c2b8c;
+  --color-focus-on-deep: #ffab4a;
+
+  --font-*: initial;
+  --font-display: 'Epunda Slab Variable', Rockwell, 'Roboto Slab', serif;
+  --font-body: 'Radio Canada Variable', 'Segoe UI', sans-serif;
+
+  --text-*: initial;
+  --text-small: clamp(0.9375rem, 0.92rem + 0.06vw, 0.975rem);
+  --text-small--line-height: 1.5;
+  --text-base: clamp(1.0625rem, 1.04rem + 0.1vw, 1.125rem);
+  --text-base--line-height: 1.55;
+  --text-lead: clamp(1.1875rem, 1.12rem + 0.3vw, 1.375rem);
+  --text-lead--line-height: 1.45;
+  --text-title-s: clamp(1.25rem, 1.19rem + 0.26vw, 1.4375rem);
+  --text-title-s--line-height: 1.25;
+  --text-title-m: clamp(1.5rem, 1.38rem + 0.5vw, 1.875rem);
+  --text-title-m--line-height: 1.15;
+  --text-title-l: clamp(1.875rem, 1.5rem + 1.6vw, 2.875rem);
+  --text-title-l--line-height: 1.1;
+  --text-title-xl: clamp(2.5rem, 1.75rem + 3.2vw, 4.5rem);
+  --text-title-xl--line-height: 1;
+
+  --spacing: 0.25rem;
+  --spacing-gutter: clamp(1.125rem, 5vw, 5rem);
+  --spacing-band: clamp(3.25rem, 2rem + 5vw, 6.5rem);
+  --spacing-tap: 2.75rem;
+  --spacing-row: 3.375rem;
+  --spacing-holes: clamp(1.25rem, 0.9rem + 1.4vw, 2.25rem);
+
+  --radius-*: initial;
+  --radius-mark: 2px;
+  --radius-control: 6px;
+
+  --container-*: initial;
+  --container-page: 78rem;
+  --container-text: 40rem;
+  --container-head: 46rem;
+}

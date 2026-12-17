@@ -1,0 +1,256 @@
+---
+// The signature tool: three practice cases. All people, companies and records are made up.
+// Why this needs a script: it has to react to which line someone picks and walk them case by case.
+// With scripting off, every case and its answer shows as plain text.
+import { getCollection, getEntry } from 'astro:content';
+type Props = Record<string, never>;
+const cases = (await getCollection('cases')).sort((a, b) => a.data.order - b.data.order);
+const ends = await Promise.all(cases.map(async ({ id, data }) => {
+  const work = await getEntry(data.work);
+  return { id, label: data.likedLabel, reply: data.likedReply, href: `#work-${work.id}`, link: `See "${work.data.name}"` };
+}));
+---
+<case-desk id="cases" class="block scroll-mt-4">
+  <section aria-labelledby="cases-title" class="sheet bg-surface">
+    <div class="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1 pb-4">
+      <h2 id="cases-title" class="text-title-m">Pick the line that doesn't belong</h2>
+      <p data-progress class="js-only font-semibold">Case 1 of {cases.length}</p>
+    </div>
+
+    {cases.map(({ id, data }, index) => (
+      <article data-case={id} data-odd={data.odd} data-clear-hint={data.clearHint} data-found={data.found} data-on={index === 0 ? '' : undefined} aria-labelledby={`case-${id}`} class="case">
+        <div class="brief">
+          <h3 id={`case-${id}`} tabindex="-1" class="text-title-s">{data.alert}</h3>
+          <p class="mt-3 max-w-text text-ink-soft">{data.known}</p>
+        </div>
+        <div class="log">
+          <h4 class="sr-only">{data.logTitle}</h4>
+          <div class:list={['cols px-4 pb-1.5 text-small font-semibold text-ink-soft', `cols-${data.columns.length}`]} aria-hidden="true">{data.columns.map((name) => <span>{name}</span>)}</div>
+          <ul class="border-y border-rule-strong">
+            {data.rows.map((row, i) => (
+              <li class="odd:bg-stripe">
+                <button type="button" data-row={i} data-hint={row.hint} class:list={['row cols min-h-row w-full items-center px-4 py-2 text-left', `cols-${data.columns.length}`]}>
+                  {row.cells.map((cell) => <span><span class="cell">{cell.split('@').map((part, n) => <Fragment>{n > 0 && <Fragment>@<wbr /></Fragment>}{part}</Fragment>)}</span></span>)}
+                </button>
+              </li>
+            ))}
+          </ul>
+          <button type="button" data-clear class="js-only choice mt-3">Every line looks fine</button>
+        </div>
+        <div class="talk">
+          <p data-say role="status" class="js-only font-semibold">Not sure? Pick one anyway. A wrong guess gets you a hint.</p>
+          <div data-actions hidden class="mt-3 grid gap-2">
+            {data.actions.map((action) => <button type="button" data-right={action.right ? '' : undefined} data-reply={action.reply} class="choice">{action.text}</button>)}
+          </div>
+          <button type="button" data-next hidden class="choice choice-main mt-4">{index < cases.length - 1 ? 'Next case' : 'Finish up'}</button>
+          <p class="no-js-only">{data.found} {data.actions.find((action) => action.right)?.text}.</p>
+        </div>
+      </article>
+    ))}
+
+    <div data-end hidden>
+      <h3 tabindex="-1" class="text-title-l">That's three cases closed</h3>
+      <p data-score class="mt-3 max-w-text text-lead"></p>
+      <p class="mt-6 font-semibold" id="liked">Which one would you happily do again tomorrow?</p>
+      <div class="mt-3 grid gap-2 md:grid-cols-2" role="group" aria-labelledby="liked">
+        {ends.map((end) => <button type="button" data-liked={end.reply} data-href={end.href} data-link={end.link} class="choice">{end.label}</button>)}
+        <button type="button" data-liked="That's useful to know before you pay for school. If you'd still like to work with computers, IT support has more variety and more people." data-href="#jobs" data-link="See what support jobs pay" class="choice">None of them</button>
+      </div>
+      <p data-verdict role="status" class="mt-5 max-w-text text-lead"></p>
+      <button type="button" data-again class="mt-4 min-h-tap font-semibold text-action underline underline-offset-4">Start over</button>
+    </div>
+    <p class="mt-5 text-small text-ink-soft">Practice only. The people, companies and records are made up.</p>
+  </section>
+</case-desk>
+
+<style>
+  @reference '../styles/global.css';
+  /* Printout paper: a column of feed holes down each edge. */
+  .sheet { position: relative; padding: clamp(1.25rem, 2.4vw, 2rem) calc(var(--spacing-holes) + clamp(0.5rem, 2vw, 1.75rem)); }
+  .sheet::before, .sheet::after { content: ''; position: absolute; inset-block: 0; width: var(--spacing-holes); background: radial-gradient(circle, var(--color-field) 0 0.3rem, transparent 0.34rem) center 0.4rem / 100% 1.75rem repeat-y; }
+  .sheet::before { left: 0; border-right: 1px dashed var(--color-rule); }
+  .sheet::after { right: 0; border-left: 1px dashed var(--color-rule); }
+  .case { display: grid; gap: 1.25rem 3rem; }
+  .brief :focus-visible, .brief h3:focus, [data-end] h3:focus { outline: none; }
+  .cols { display: grid; column-gap: 1rem; }
+  .cols-2 { grid-template-columns: minmax(0, 1fr) minmax(0, 3.4fr); }
+  .cols-3 { grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr) minmax(0, 1.2fr); }
+  .row { font-variant-numeric: tabular-nums; position: relative; overflow-wrap: break-word; line-height: 1.3; }
+  .row:focus-visible { outline-offset: -3px; }
+  .row:hover:not([aria-disabled]) { background: var(--color-field); }
+  .row[data-seen] { color: var(--color-ink-soft); text-decoration: line-through; text-decoration-color: var(--color-rule-strong); }
+  /* The marker stroke that draws across the odd line. */
+  .cell { background: linear-gradient(var(--color-mark), var(--color-mark)) no-repeat left center / 0 100%; box-decoration-break: clone; -webkit-box-decoration-break: clone; padding: 0.2em 0.35em; margin-inline: -0.35em; }
+  .row[data-hit] .cell { background-size: 100% 100%; font-weight: 650; transition: background-size 0.35s ease-out; }
+  .row[data-hit] > :nth-child(2) .cell { transition-delay: 0.2s; }
+  .row[data-hit] > :nth-child(3) .cell { transition-delay: 0.4s; }
+  .choice { min-height: var(--spacing-tap); width: 100%; padding: 0.55rem 1rem; text-align: left; font-weight: 600; line-height: 1.3; border: 2px solid var(--color-rule-strong); border-radius: var(--radius-control); background: var(--color-surface); }
+  .choice:hover:not([aria-disabled], [aria-pressed='true']) { border-color: var(--color-action); color: var(--color-action); }
+  .choice[aria-disabled] { color: var(--color-ink-soft); text-decoration: line-through; border-style: dashed; }
+  .choice[aria-pressed='true'] { background: var(--color-mark); border: 2px solid var(--color-ink); color: var(--color-ink); }
+  .choice-main { width: auto; padding-inline: 1.5rem; background: var(--color-action); border-color: var(--color-action); color: var(--color-on-action); }
+  .choice-main:hover:not([aria-disabled]) { background: var(--color-action-strong); border-color: var(--color-action-strong); color: var(--color-on-action); }
+  .no-js-only { display: none; }
+  @media (scripting: none) {
+    .no-js-only { display: block; }
+    .js-only { display: none; }
+    .case + .case { margin-top: 3rem; }
+  }
+  @media (scripting: enabled) { .case:not([data-on]) { display: none; } }
+  @media (width >= 64rem) {
+    .case { grid-template-columns: minmax(0, 1fr) minmax(0, 1.45fr); grid-template-rows: auto 1fr; }
+    .log { grid-column: 2; grid-row: 1 / 3; }
+    .talk { grid-column: 1; }
+  }
+  /* A box to tick, so the lines read as something you can choose. */
+  @media (width >= 40rem) {
+    .row, .sheet .cols { padding-right: 3.25rem; }
+    .row::after { content: ''; position: absolute; right: 1rem; top: calc(50% - 0.6rem); width: 1.2rem; height: 1.2rem; border: 2px solid var(--color-rule-strong); border-radius: var(--radius-mark); background: var(--color-surface); }
+    .row[data-hit]::after { background: var(--color-mark); border-color: var(--color-ink); }
+  }
+  @media (width < 40rem) {
+    .sheet { padding-inline: calc(var(--spacing-holes) + 0.35rem); }
+    .cols { column-gap: 0.6rem; font-size: var(--text-small); }
+    .row, .sheet .cols { padding-inline: 0.5rem; }
+    .cols-2 { grid-template-columns: 4.1rem minmax(0, 1fr); }
+    .cols-3 { grid-template-columns: 6.1rem minmax(0, 1fr) minmax(0, 1fr); }
+  }
+</style>
+
+<script>
+  class CaseDesk extends HTMLElement {
+    private at = 0;
+    private slips = 0;
+
+    private one(selector: string, root: ParentNode = this): HTMLElement {
+      const found = root.querySelector<HTMLElement>(selector);
+      if (!found) throw new Error(`Case tool: missing ${selector}`);
+      return found;
+    }
+    private all(selector: string, root: ParentNode = this): HTMLElement[] {
+      return [...root.querySelectorAll<HTMLElement>(selector)];
+    }
+    private get cases(): HTMLElement[] {
+      return this.all('[data-case]');
+    }
+
+    connectedCallback(): void {
+      this.addEventListener('click', (event) => {
+        const button = event.target instanceof Element ? event.target.closest<HTMLElement>('button') : null;
+        if (!button || button.getAttribute('aria-disabled') === 'true') return;
+        const data = button.dataset;
+        if (data['row'] !== undefined || data['clear'] !== undefined) this.pick(button);
+        else if (data['reply'] !== undefined) this.act(button);
+        else if (data['next'] !== undefined) this.next();
+        else if (data['liked'] !== undefined) this.verdict(button);
+        else if (data['again'] !== undefined) this.restart();
+      });
+    }
+
+    private current(): HTMLElement {
+      const found = this.cases[this.at];
+      if (!found) throw new Error('Case tool: no such case');
+      return found;
+    }
+    private say(text: string): void {
+      this.one('[data-say]', this.current()).textContent = text;
+    }
+    private off(button: HTMLElement): void {
+      button.setAttribute('aria-disabled', 'true');
+    }
+
+    private pick(button: HTMLElement): void {
+      const card = this.current();
+      const picked = Number(button.dataset['row'] ?? -1);
+      if (picked !== Number(card.dataset['odd'])) {
+        this.slips += 1;
+        this.off(button);
+        if (picked >= 0) button.dataset['seen'] = '';
+        this.say((picked < 0 ? card.dataset['clearHint'] : button.dataset['hint']) ?? '');
+        return;
+      }
+      this.all('[data-row]', card).forEach((row) => { this.off(row); delete row.dataset['seen']; });
+      if (picked < 0) { button.setAttribute('aria-pressed', 'true'); this.off(button); button.style.textDecoration = 'none'; }
+      else { button.dataset['hit'] = ''; this.one('[data-clear]', card).hidden = true; }
+      this.say(card.dataset['found'] ?? '');
+      this.one('[data-actions]', card).hidden = false;
+      this.show(this.one('.talk', card));
+    }
+
+    private act(button: HTMLElement): void {
+      const card = this.current();
+      this.say(button.dataset['reply'] ?? '');
+      if (button.dataset['right'] === undefined) {
+        this.slips += 1;
+        this.off(button);
+        return;
+      }
+      this.one('[data-actions]', card).hidden = true;
+      const next = this.one('[data-next]', card);
+      next.hidden = false;
+      next.focus({ preventScroll: true });
+      this.show(this.one('.talk', card));
+    }
+
+    private next(): void {
+      delete this.current().dataset['on'];
+      this.at += 1;
+      const progress = this.one('[data-progress]');
+      if (this.at < this.cases.length) {
+        progress.textContent = `Case ${this.at + 1} of ${this.cases.length}`;
+        this.current().dataset['on'] = '';
+        this.one('h3', this.current()).focus({ preventScroll: true });
+      } else {
+        progress.textContent = 'All done';
+        this.one('[data-score]').textContent = this.slips === 0
+          ? 'And you did it without a single wrong turn.'
+          : `You took ${this.slips} wrong turn${this.slips === 1 ? '' : 's'} along the way. That's how people learn this job, too.`;
+        this.one('[data-end]').hidden = false;
+        this.one('[data-end] h3').focus({ preventScroll: true });
+      }
+      this.show(this);
+    }
+
+    private verdict(button: HTMLElement): void {
+      this.all('[data-liked]').forEach((other) => other.setAttribute('aria-pressed', String(other === button)));
+      const link = document.createElement('a');
+      link.href = button.dataset['href'] ?? '#work';
+      link.textContent = button.dataset['link'] ?? '';
+      link.className = 'font-semibold';
+      this.one('[data-verdict]').replaceChildren(`${button.dataset['liked'] ?? ''} `, link);
+    }
+
+    private restart(): void {
+      this.at = 0;
+      this.slips = 0;
+      this.cases.forEach((card) => {
+        delete card.dataset['on'];
+        this.all('button', card).forEach((button) => {
+          button.removeAttribute('aria-disabled');
+          button.removeAttribute('aria-pressed');
+          button.style.textDecoration = '';
+          delete button.dataset['seen'];
+          delete button.dataset['hit'];
+        });
+        this.one('[data-clear]', card).hidden = false;
+        this.one('[data-actions]', card).hidden = true;
+        this.one('[data-next]', card).hidden = true;
+        this.one('[data-say]', card).textContent = 'Not sure? Pick one anyway. A wrong guess gets you a hint.';
+      });
+      this.one('[data-end]').hidden = true;
+      this.all('[data-liked]').forEach((button) => button.removeAttribute('aria-pressed'));
+      this.one('[data-verdict]').textContent = '';
+      this.one('[data-progress]').textContent = `Case 1 of ${this.cases.length}`;
+      this.current().dataset['on'] = '';
+      this.one('h3', this.current()).focus({ preventScroll: true });
+      this.show(this);
+    }
+
+    // Scroll only when the part that changed is out of view.
+    private show(element: HTMLElement): void {
+      const box = element.getBoundingClientRect();
+      if (box.top < 0 || box.bottom > innerHeight) element.scrollIntoView({ block: box.height > innerHeight || element === this ? 'start' : 'nearest' });
+    }
+  }
+  customElements.define('case-desk', CaseDesk);
+</script>

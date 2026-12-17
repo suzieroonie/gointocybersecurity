@@ -1,0 +1,22 @@
+---
+import { getCollection } from 'astro:content';
+import Section from './Section.astro';
+import Listings from './Listings.astro';
+import { esyoh } from '../config';
+type Props = Record<string, never>;
+const questions = (await getCollection('schoolQuestions')).sort((a, b) => a.data.order - b.data.order);
+const hasListing = esyoh.live || esyoh.showSample;
+---
+<Section id="schools" tone="field" title="Before you pick a school, ask it these five things" lead="Ask for the answers in writing. A good school will have them ready.">
+  <div class:list={['mt-10 grid items-start gap-x-14 gap-y-10', hasListing && 'lg:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)]']}>
+    <ul class:list={['grid gap-x-12 gap-y-6', !hasListing && 'md:grid-cols-2']}>
+      {questions.map(({ data }) => (
+        <li>
+          <h3 class="text-title-s">{data.question}</h3>
+          <p class="mt-1">{data.why} {data.link && <a href={data.link.url}>{data.link.label}</a>}</p>
+        </li>
+      ))}
+    </ul>
+    <Listings />
+  </div>
+</Section>

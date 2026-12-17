@@ -1,0 +1,19 @@
+// The switches you'll actually change live here.
+
+// LAUNCH SWITCH. While this is false, search engines are asked not to index the site.
+const launched = false;
+
+export const site = {
+  name: 'Go Into Cybersecurity',
+  url: 'https://gointocybersecurity.com',
+  launched,
+} as const;
+
+// ESYOH school listings. Until the site is approved, leave `live` false and the IDs blank.
+// The made-up sample listing appears only in a private preview build (PUBLIC_PREVIEW=true).
+export const esyoh = {
+  live: false,
+  showSample: import.meta.env.PUBLIC_PREVIEW === 'true',
+  pixelId: '',
+  widgetId: '',
+};

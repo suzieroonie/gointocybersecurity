@@ -1,0 +1,79 @@
+[
+  {
+    "id": "email", "order": 1,
+    "title": "The pay stub email",
+    "alert": "Priya in accounting forwarded you an email. She asks, \"Is this real?\"",
+    "known": "The company really does use Pellbrook Payroll. Its emails come from pellbrookpayroll.com.",
+    "logTitle": "The email",
+    "columns": ["Part", "What it says"],
+    "rows": [
+      { "cells": ["From", "Pellbrook Payroll"], "hint": "That's the right company, but anyone can type any name there. Look for something harder to fake." },
+      { "cells": ["Address", "help@pellbrokpayroll.com"], "hint": "" },
+      { "cells": ["Sent", "Thursday, 9:12 am"], "hint": "A normal time for a payroll email. Keep looking." },
+      { "cells": ["Subject", "Your pay stub is ready"], "hint": "Real payroll emails say this too. Keep looking." },
+      { "cells": ["Message", "Hi Priya, sign in to see your pay stub."], "hint": "You're right to be wary of links. But the real company sends these too, so this doesn't prove it. Compare the details." }
+    ],
+    "odd": 1,
+    "clearHint": "Something is off here. Compare each line with what you know about the real company.",
+    "found": "You got it. The address is missing an \"o\": pellbrok, not pellbrook. What do you do first?",
+    "actions": [
+      { "text": "Tell Priya to delete it", "reply": "Priya is safe, but the same email could be sitting in forty other inboxes.", "right": false },
+      { "text": "Reply and ask who they are", "reply": "Now the sender knows somebody is reading. Never write back.", "right": false },
+      { "text": "Block the sender and see who else got it", "reply": "Case closed. Eleven other people had the same email and two had clicked, so you reset their passwords before lunch.", "right": true }
+    ],
+    "likedLabel": "The pay stub email",
+    "likedReply": "You like looking out for people. There's a whole side of this field that teaches staff and handles what they report.",
+    "work": "people"
+  },
+  {
+    "id": "sign-ins", "order": 2,
+    "title": "The locked-out coworker",
+    "alert": "Marcus can't get into his account this morning. He says he didn't change anything.",
+    "known": "Marcus works in the Columbus, Ohio office. He uses one laptop and wasn't traveling.",
+    "logTitle": "Marcus's sign-ins",
+    "columns": ["When", "Where", "What happened"],
+    "rows": [
+      { "cells": ["Mon 8:04 am", "Columbus, Ohio", "Signed in"], "hint": "Monday morning at his desk. That's Marcus." },
+      { "cells": ["Mon 12:51 pm", "Columbus, Ohio", "Signed in"], "hint": "Back from lunch. That's Marcus." },
+      { "cells": ["Tue 8:01 am", "Columbus, Ohio", "Signed in"], "hint": "Right on time, right place. Look at what comes after it." },
+      { "cells": ["Tue 8:40 am", "Lisbon, Portugal", "Changed password"], "hint": "" },
+      { "cells": ["Wed 8:02 am", "Columbus, Ohio", "Wrong password"], "hint": "That's Marcus getting locked out. So what happened before it?" }
+    ],
+    "odd": 3,
+    "clearHint": "One of these sign-ins isn't Marcus. Check the times and the places together.",
+    "found": "Right. Nobody gets from Ohio to Portugal in 39 minutes. Someone else is in his account. What do you do first?",
+    "actions": [
+      { "text": "Email Marcus to ask about it", "reply": "Whoever is in his account can read that email. Pick up the phone instead, after you've got them out.", "right": false },
+      { "text": "Sign everyone out and reset the password", "reply": "Case closed. The stranger is out. You called Marcus with a new password and turned on a second sign-in step.", "right": true },
+      { "text": "Wait to see if it happens again", "reply": "It's still happening. Every minute gives them longer inside.", "right": false }
+    ],
+    "likedLabel": "The locked-out coworker",
+    "likedReply": "You like working out what happened. That's the heart of a security analyst's job.",
+    "work": "respond"
+  },
+  {
+    "id": "big-copy", "order": 3,
+    "title": "The 2 am alarm",
+    "alert": "URGENT, says the system. A server copied 400 GB of files while everyone was asleep.",
+    "known": "The company saves a backup copy of its files every night. The alarm was only switched on yesterday.",
+    "logTitle": "Copies made by that server",
+    "columns": ["When", "How much", "Sent to"],
+    "rows": [
+      { "cells": ["Sun 2:00 am", "396 GB", "Backup storage"], "hint": "A big copy, but it went to the company's own storage. Compare it with the other nights." },
+      { "cells": ["Mon 2:00 am", "398 GB", "Backup storage"], "hint": "Same time and place as Sunday, and nearly the same size. Does it really stand out?" },
+      { "cells": ["Tue 2:00 am", "399 GB", "Backup storage"], "hint": "Same time and place as the others. Does it really stand out?" },
+      { "cells": ["Wed 2:00 am", "400 GB", "Backup storage"], "hint": "This is the one that set off the alarm. But how is it different from the other nights?" }
+    ],
+    "odd": -1,
+    "clearHint": "",
+    "found": "Exactly. It's the nightly backup doing its job. The alarm is new, so it didn't know that. What do you do?",
+    "actions": [
+      { "text": "Shut the server down to be safe", "reply": "You'd stop the backup and knock the whole office offline over nothing.", "right": false },
+      { "text": "Note why it's harmless and fix the alarm", "reply": "Case closed. Plenty of alarms turn out to be nothing, and staying calm is part of the skill.", "right": true },
+      { "text": "Delete the alert and move on", "reply": "Then it wakes somebody up again tomorrow at 2 am.", "right": false }
+    ],
+    "likedLabel": "The 2 am alarm",
+    "likedReply": "You like making the system work better. The people who build and tune these tools do that all day.",
+    "work": "build"
+  }
+]

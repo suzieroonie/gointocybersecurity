@@ -1,0 +1,14 @@
+---
+interface Props { id: string; title: string; lead?: string; tone?: 'surface' | 'stripe' | 'field'; split?: boolean }
+const { id, title, lead, tone = 'surface', split = false } = Astro.props;
+const tones = { surface: 'bg-surface', stripe: 'bg-stripe', field: 'bg-field' } as const;
+---
+<section id={id} aria-labelledby={`${id}-title`} class:list={['px-gutter py-band', tones[tone]]}>
+  <div class:list={['mx-auto max-w-page', split && 'lg:grid lg:grid-cols-[minmax(0,1fr)_minmax(0,1.7fr)] lg:gap-x-14']}>
+    <div>
+      <h2 id={`${id}-title`} class="max-w-head text-title-l">{title}</h2>
+      {lead && <p class="mt-4 max-w-text text-lead text-ink-soft">{lead}</p>}
+    </div>
+    <slot />
+  </div>
+</section>

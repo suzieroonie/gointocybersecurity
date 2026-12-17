@@ -1,0 +1,15 @@
+---
+import Logo from './Logo.astro';
+import { site } from '../config';
+type Props = Record<string, never>;
+---
+<footer class="on-deep bg-deep px-gutter py-14 text-on-deep">
+  <div class="mx-auto grid max-w-page gap-x-16 gap-y-8 md:grid-cols-[minmax(0,1fr)_minmax(0,2fr)]">
+    <div><Logo /></div>
+    <div class="grid gap-4 text-small">
+      <p class="max-w-text"><strong>How this site makes money.</strong> Some schools may pay to be listed here. Those listings are always marked "Sponsored," and they don't change our advice or our pay figures.</p>
+      <p class="max-w-text">{site.name} is independent. It isn't connected to CompTIA, any school or any government agency. Pay figures describe groups of workers and don't predict what you'll earn.</p>
+      <p>© 2026 {site.name}</p>
+    </div>
+  </div>
+</footer>

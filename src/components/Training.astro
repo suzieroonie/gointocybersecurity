@@ -1,0 +1,26 @@
+---
+import { getCollection } from 'astro:content';
+import Section from './Section.astro';
+type Props = Record<string, never>;
+const routes = (await getCollection('routes')).sort((a, b) => a.data.order - b.data.order);
+---
+<Section id="training" title="Five ways to train, from a few months to four years" lead="Start with the shortest one that gets you hired. You can add the next while you're earning.">
+  <table class="mt-10 block w-full text-left md:table">
+    <caption class="sr-only">Training routes compared by time, who they suit and what to watch for</caption>
+    <thead class="sr-only md:not-sr-only md:table-header-group">
+      <tr class="border-b-2 border-ink align-bottom">
+        <th scope="col" class="w-1/4 py-3 pr-8">Route</th><th scope="col" class="w-1/6 py-3 pr-8">Time</th><th scope="col" class="py-3 pr-8">Best if</th><th scope="col" class="py-3">Watch out</th>
+      </tr>
+    </thead>
+    <tbody class="block md:table-row-group">
+      {routes.map(({ data }) => (
+        <tr class="block border-b border-rule-strong py-5 align-top md:table-row md:py-0">
+          <th scope="row" class="block font-display text-title-s font-semibold md:table-cell md:py-5 md:pr-8">{data.name}</th>
+          <td class="block pt-1 font-semibold md:table-cell md:py-5 md:pr-8 md:font-normal">{data.time}</td>
+          <td class="block pt-3 md:table-cell md:py-5 md:pr-8"><span class="block text-small text-ink-soft md:hidden">Best if</span>{data.best}</td>
+          <td class="block pt-3 md:table-cell md:py-5"><span class="block text-small text-ink-soft md:hidden">Watch out</span>{data.watch}</td>
+        </tr>
+      ))}
+    </tbody>
+  </table>
+</Section>

@@ -1,0 +1,5 @@
+[
+  { "id": "user-support", "order": 1, "name": "Computer user support", "step": "A common way in", "low": 40980, "middle": 61860, "high": 100540, "need": "Some college, or a high school diploma plus IT certifications", "does": "Help desk work: passwords, laptops, and \"I clicked something strange.\"" },
+  { "id": "network-support", "order": 2, "name": "Network support", "step": "A step closer", "low": 47120, "middle": 76220, "high": 127780, "need": "Usually an associate degree, or a diploma plus IT certifications", "does": "Keep a company's network up, and learn what normal looks like." },
+  { "id": "security-analyst", "order": 3, "name": "Information security analyst", "step": "The job most people picture", "low": 75090, "middle": 129180, "high": 199850, "need": "Usually a bachelor's degree and a few years in IT", "does": "The cases you just tried, with bigger stakes." }
+]

@@ -1,0 +1,6 @@
+---
+interface Props { href: string; quiet?: boolean }
+const { href, quiet = false } = Astro.props;
+---
+<a href={href} class:list={['inline-flex min-h-12 items-center justify-center rounded-control border-2 px-5 py-2 font-semibold no-underline',
+  quiet ? 'border-ink text-ink hover:bg-ink hover:text-on-action' : 'border-action bg-action text-on-action hover:border-action-strong hover:bg-action-strong hover:text-on-action']}><slot /></a>
