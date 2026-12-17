@@ -20,7 +20,7 @@
     "monthsTo": 12
   },
   {
-    "id": "associate",
+    "id": "associate-degree",
     "order": 3,
     "name": "Associate degree",
     "time": "About 2 years",
@@ -30,7 +30,7 @@
     "monthsTo": 24
   },
   {
-    "id": "bachelors",
+    "id": "bachelors-degree",
     "order": 4,
     "name": "Bachelor's degree",
     "time": "About 4 years, less with transfer credits",
@@ -40,7 +40,7 @@
     "monthsTo": 48
   },
   {
-    "id": "masters",
+    "id": "masters-degree",
     "order": 5,
     "name": "Master's degree",
     "time": "1 to 2 years",

@@ -3,7 +3,7 @@
 type Props = Record<string, never>;
 const panes = Array.from({ length: 9 }, (_, i) => ({ x: (i % 3) * 8, y: Math.floor(i / 3) * 9.5, lit: i === 4 }));
 ---
-<span class="flex items-center gap-2.5 font-display text-title-s font-extrabold leading-none">
+<span class="flex items-center gap-2.5 font-display text-logo font-extrabold">
   <svg viewBox="0 0 22 27" class="h-7 w-auto flex-none" aria-hidden="true">
     {panes.map((pane) => <rect x={pane.x} y={pane.y} width="6" height="7.5" class={pane.lit ? 'fill-accent' : 'fill-glow'} />)}
   </svg>

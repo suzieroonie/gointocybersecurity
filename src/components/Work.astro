@@ -5,6 +5,8 @@ import Section from './Section.astro';
 import { byOrder } from '../lib';
 type Props = Record<string, never>;
 const work = byOrder(await getCollection('work'));
+const read = { respond: 'soc-analyst', people: 'security-awareness-specialist', rules: 'compliance-analyst', build: 'security-engineer', break: 'penetration-tester' } as const;
+const pageFor = (id: string): string => `/careers/${read[id as keyof typeof read]}/`;
 const first = { Often: 'Yes, this is where many people start', Sometimes: 'Sometimes, if you have related experience', Rarely: 'Not usually. Plan on a few years in IT first' } as const;
 ---
 <Section id="work" title="Five kinds of work" lead="Most people picture a hacker. There's a lot more to the field, and you only need to like one part of it.">
@@ -21,6 +23,7 @@ const first = { Often: 'Yes, this is where many people start', Sometimes: 'Somet
             <div><dt>Is it a first job?</dt><dd>{first[data.firstJob]}.</dd></div>
             <div><dt>Job titles to search for</dt><dd>{data.titles}</dd></div>
           </dl>
+          <p class="mt-7"><a href={pageFor(id)} class="font-semibold">Read more about this work</a></p>
         </div>
       </div>
     ))}

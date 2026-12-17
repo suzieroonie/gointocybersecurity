@@ -1,0 +1,48 @@
+---
+// Careers, training, exams, guides and the site's own pages all use this.
+import Base from './Base.astro';
+import PageTop from '../components/PageTop.astro';
+import Facts from '../components/Facts.astro';
+import FaqList from '../components/FaqList.astro';
+import Sources from '../components/Sources.astro';
+import LinkList from '../components/LinkList.astro';
+import Listings from '../components/Listings.astro';
+import { allLinks, crumbs, editor, faqSchema, longDate } from '../lib';
+import { site } from '../config';
+import type { CollectionEntry } from 'astro:content';
+interface Props { data: CollectionEntry<'site'>['data']; path: string; section?: [string, string]; facts?: { label: string; value: string }[]; light?: 'email' | 'sign-ins'; plain?: boolean; extraSchema?: Record<string, unknown>[] }
+const { data, path, section, facts = [], light = 'email', plain = false, extraSchema = [] } = Astro.props;
+const links = await allLinks();
+const related = data.related.map((href) => {
+  const found = links.find((link) => link.href === href);
+  if (!found) throw new Error(`${path} links to ${href}, which doesn't exist`);
+  return found;
+});
+const trail: [string, string?][] = [...(section ? [section] : []), [data.short]];
+const schema = [
+  crumbs([...(section ? [section] : []), [data.short, path]]),
+  ...(plain ? [] : [{ '@type': 'Article', headline: data.h1, description: data.description, dateModified: data.updated.toISOString().slice(0, 10), mainEntityOfPage: site.url + path, author: editor, publisher: { '@id': `${site.url}/#organization` } }]),
+  ...extraSchema,
+  ...faqSchema(data.faqs),
+];
+const all = [...facts, ...data.facts];
+---
+<Base title={data.title} description={data.description} schema={schema}>
+  <PageTop trail={trail} title={data.h1} lead={data.lead} light={light} />
+  <div class="bg-surface px-gutter py-band">
+    <div class="mx-auto grid max-w-page gap-x-20 gap-y-12 lg:grid-cols-[minmax(0,1fr)_18rem]">
+      <article class="prose"><slot /></article>
+      <aside class="grid content-start gap-10 lg:row-span-2">
+        <Facts items={all} />
+        <Sources items={data.sources} />
+        <p class="text-small text-ink-soft">{!plain && <>Edited by <a href="/about/#who-runs-this-site">{site.author}</a>. </>}Last checked {longDate(data.updated)}.</p>
+      </aside>
+      {data.faqs.length > 0 && <section aria-labelledby="faq"><h2 id="faq" class="mb-6 text-title-m">Common questions</h2><FaqList items={data.faqs} /></section>}
+    </div>
+  </div>
+  {!plain && <div class="bg-fog px-gutter py-band empty:hidden"><div class="mx-auto max-w-page">
+    <h2 class="text-title-m">Read next</h2>
+    <div class="mt-6"><LinkList items={related} /></div>
+    <div class="mt-12 empty:hidden"><Listings /></div>
+  </div></div>}
+</Base>

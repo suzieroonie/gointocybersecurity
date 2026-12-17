@@ -2,12 +2,11 @@
 // Pay drawn to one scale. Every figure is also printed.
 import { getCollection } from 'astro:content';
 import Section from './Section.astro';
-import { byOrder } from '../lib';
+import { byOrder, money } from '../lib';
 type Props = Record<string, never>;
 const jobs = byOrder(await getCollection('jobs'));
 const ALL_JOBS = 50980;
 const TOP = Math.max(...jobs.map(({ data }) => data.middle));
-const money = (value: number): string => `$${value.toLocaleString('en-US')}`;
 ---
 <Section id="jobs" tone="navy" title="Your first job may not have “security” in the title" lead="Security teams like to hire people who already know how a company's computers work. Many analysts start out in an IT department, and it pays while you learn.">
   <div class="bars mt-14" style={`--all:${ALL_JOBS / TOP}`}>
@@ -29,6 +28,7 @@ const money = (value: number): string => `$${value.toLocaleString('en-US')}`;
       </article>
     ))}
   </div>
+  <p class="mt-10 flex flex-wrap gap-3"><a href="/pay/" class="btn">See pay in your state</a><a href="/careers/" class="btn btn-quiet">Compare nine careers</a></p>
   <p class="mt-12 max-w-head text-small text-on-dark-soft">The number on each bar is middle yearly pay, May 2025. Half of workers earn more and half earn less, and beginners usually start lower. Support jobs are expected to shrink 3% from 2025 to 2035, but about 48,700 still open up each year. From the Bureau of Labor Statistics: <a href="https://www.bls.gov/ooh/computer-and-information-technology/computer-support-specialists.htm">support jobs</a> and <a href="https://www.bls.gov/ooh/computer-and-information-technology/information-security-analysts.htm">security analysts</a>.</p>
 </Section>
 <style>

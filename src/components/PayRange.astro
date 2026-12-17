@@ -1,0 +1,23 @@
+---
+// One job's pay on a shared $0 to $260,000 scale. Every figure is printed too.
+import { money } from '../lib';
+interface Props { name: string; middle: number; low?: number | undefined; high?: number | undefined; us: number; accent?: boolean }
+const { name, middle, low, high, us, accent = false } = Astro.props;
+const at = (value: number): string => `${Math.min(value / 2600, 100)}%`;
+---
+<div>
+  <p class="font-semibold">{name}</p>
+  <p class="font-display text-title-l font-bold">{money(middle)}</p>
+  <div class="track" aria-hidden="true">
+    {low && high ? <><i class:list={['range', { accent }]} style={`left:${at(low)};width:${at(high - low)}`}></i><i class="mid" style={`left:${at(middle)}`}></i></> : <i class:list={['range', { accent }]} style={`left:0;width:${at(middle)}`}></i>}
+    <i class="us" style={`left:${at(us)}`}></i>
+  </div>
+  <p class="mt-2 text-small opacity-80">{low && high && <>8 in 10 earn between {money(low)} and {money(high)}. </>}{middle !== us && `${money(Math.abs(middle - us))} ${middle > us ? 'above' : 'below'} the U.S. middle of ${money(us)}.`}</p>
+</div>
+<style>
+  .track { position: relative; height: 0.9rem; margin-top: 0.75rem; background: rgb(255 255 255 / 0.12); }
+  .track i { position: absolute; inset-block: 0; }
+  .range { background: var(--color-glow); } .accent { background: var(--color-accent); }
+  .mid { width: 5px; translate: -50%; background: var(--color-night); }
+  .us { inset-block: -0.35rem !important; border-left: 2px dashed var(--color-on-dark); }
+</style>

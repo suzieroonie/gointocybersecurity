@@ -1,18 +1,19 @@
 ---
 import Logo from './Logo.astro';
 type Props = Record<string, never>;
-const links = [['Kinds of work', '/#work'], ['First jobs', '/#jobs'], ['Training', '/#training'], ['Schools', '/#schools'], ['Questions', '/#questions']] as const;
+const here = Astro.url.pathname;
+const links = [['Start here', '/start-here/'], ['Careers', '/careers/'], ['Pay', '/pay/'], ['Training', '/training/'], ['Exams', '/exams/'], ['Schools', '/schools/'], ['Guides', '/guides/']] as const;
 ---
 <header class="on-dark absolute inset-x-0 top-0 z-10 px-gutter">
   <div class="mx-auto flex max-w-page flex-wrap items-center justify-between gap-x-2 py-3 lg:py-5">
     <a href="/" class="flex min-h-tap items-center no-underline"><Logo /></a>
     <nav aria-label="Main" class="hidden lg:block">
-      <ul class="flex gap-1">{links.map(([text, href]) => <li><a href={href} class="flex min-h-tap items-center px-3 font-medium no-underline hover:underline">{text}</a></li>)}</ul>
+      <ul class="flex gap-1">{links.map(([text, href]) => <li><a href={href} aria-current={here.startsWith(href) ? 'page' : undefined} class="flex min-h-tap items-center px-3 font-medium no-underline hover:underline aria-[current]:underline aria-[current]:decoration-accent aria-[current]:decoration-3">{text}</a></li>)}</ul>
     </nav>
     <details class="group lg:hidden open:w-full open:basis-full">
       <summary class="flex min-h-tap w-fit cursor-pointer list-none items-center rounded-control border-2 border-on-dark-soft px-4 font-semibold group-open:mb-2">Menu</summary>
       <nav aria-label="Main" class="bg-navy px-4">
-        <ul class="grid grid-cols-2 gap-x-4 py-2">{links.map(([text, href]) => <li><a href={href} class="flex min-h-12 items-center font-medium no-underline">{text}</a></li>)}</ul>
+        <ul class="grid grid-cols-2 gap-x-4 py-2">{links.map(([text, href]) => <li><a href={href} aria-current={here.startsWith(href) ? 'page' : undefined} class="flex min-h-12 items-center font-medium no-underline aria-[current]:underline">{text}</a></li>)}</ul>
       </nav>
     </details>
   </div>

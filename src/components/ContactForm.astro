@@ -1,0 +1,78 @@
+---
+// Sends a message through worker/index.ts. The address it goes to is never on the page or in this repo.
+// The script is here because the page has to send the message and say whether it arrived without losing what was typed.
+type Props = Record<string, never>;
+const topics = ['A question', 'A mistake on the site', 'A topic to cover', 'Schools and advertising', 'Something else'];
+const field = 'mt-2 block w-full rounded-control border-2 border-rule-strong bg-sheet px-4 py-3 font-normal text-ink scroll-mt-14';
+---
+<contact-form class="block max-w-text">
+  <form novalidate class="relative grid gap-6">
+    <div class="grid gap-6 sm:grid-cols-2">
+      <label class="block font-semibold">Your name<input class={field} name="name" autocomplete="name" maxlength="100" required /></label>
+      <label class="block font-semibold">Your email<input class={field} name="email" type="email" autocomplete="email" maxlength="200" required /></label>
+    </div>
+    <label class="block font-semibold">What's it about?<select class={field} name="topic">{topics.map((topic) => <option>{topic}</option>)}</select></label>
+    <label class="block font-semibold">Your message<textarea class={field} name="message" rows="7" maxlength="5000" required></textarea></label>
+    <div class="sr-only" aria-hidden="true"><label>Leave this empty<input name="website" tabindex="-1" autocomplete="off" /></label></div>
+    <p id="contact-error" class="rounded-control border-2 border-ink bg-sheet px-4 py-3 font-semibold" role="alert" hidden></p>
+    <div><button class="btn">Send message</button></div>
+    <p class="text-small text-ink-soft">We only use your details to answer you. See our <a href="/privacy/">privacy page</a>.</p>
+    <noscript><p>This form needs JavaScript turned on in your browser.</p></noscript>
+  </form>
+  <div data-sent role="status" tabindex="-1" hidden><h2 class="text-title-m">Thank you for your submission, we will get back to you in 1-2 business days.</h2></div>
+  <div data-wait hidden><h2 class="text-title-m">Our contact form is almost ready.</h2><p class="mt-4">Please check back shortly.</p></div>
+</contact-form>
+<script>
+  class ContactForm extends HTMLElement {
+    connectedCallback() {
+      const form = this.querySelector('form');
+      const button = this.querySelector('button');
+      const error = this.querySelector<HTMLElement>('[role="alert"]');
+      const sent = this.querySelector<HTMLElement>('[data-sent]');
+      const wait = this.querySelector<HTMLElement>('[data-wait]');
+      if (!form || !button || !error || !sent || !wait) return;
+      const opened = Date.now();
+      const input = (name: string) => form.querySelector<HTMLInputElement | HTMLTextAreaElement>(`[name="${name}"]`);
+      const clear = () => {
+        error.hidden = true;
+        for (const el of form.querySelectorAll('[aria-invalid]')) { el.removeAttribute('aria-invalid'); el.removeAttribute('aria-describedby'); }
+      };
+      const fail = (message: string, name?: string) => {
+        error.textContent = message;
+        const el = name ? input(name) : null;
+        // Put the note right under the field it's about, so it's in view on a phone.
+        const label = el?.closest('label');
+        if (label) label.after(error); else button.parentElement?.before(error);
+        error.hidden = false;
+        el?.setAttribute('aria-invalid', 'true');
+        el?.setAttribute('aria-describedby', error.id);
+        el?.focus();
+      };
+
+      // Until the address is set up in Cloudflare, say so instead of showing a form that can't send.
+      fetch('/api/contact').then((r) => r.json()).then((r: { ready?: boolean }) => { if (!r.ready) { form.hidden = true; wait.hidden = false; } }).catch(() => {});
+
+      form.addEventListener('submit', async (event) => {
+        event.preventDefault();
+        clear();
+        const email = input('email');
+        if (!input('name')?.value.trim()) return fail('Please add your name.', 'name');
+        if (!email?.value.trim() || !email.checkValidity()) return fail('Please check your email address so we can reply.', 'email');
+        if ((input('message')?.value.trim().length ?? 0) < 10) return fail('Please write a little more so we can help.', 'message');
+        button.disabled = true;
+        button.textContent = 'Sending…';
+        try {
+          const reply = await fetch('/api/contact', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ ...Object.fromEntries(new FormData(form)), seconds: (Date.now() - opened) / 1000 }) });
+          if (reply.ok) { form.hidden = true; sent.hidden = false; sent.focus(); return; }
+          const { error: code } = await reply.json().catch(() => ({})) as { error?: string };
+          fail(code === 'limit' ? "You've sent a few messages already. Please wait a minute and try again."
+            : code === 'fields' ? 'Please check your name, email and message.'
+            : "Your message didn't go through. It's still here, so please try again in a few minutes.");
+        } catch { fail("We couldn't reach the site. Check your connection and try again. Your message is still here."); }
+        button.disabled = false;
+        button.textContent = 'Send message';
+      });
+    }
+  }
+  customElements.define('contact-form', ContactForm);
+</script>

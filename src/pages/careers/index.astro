@@ -1,0 +1,21 @@
+---
+import { getCollection } from 'astro:content';
+import Hub from '../../layouts/Hub.astro';
+import LinkList from '../../components/LinkList.astro';
+import { byOrder } from '../../lib';
+const all = byOrder(await getCollection('careers'));
+const groups = [
+  { title: 'Where people get in', text: "Most people start with one of the first two, then move to the third. None of them asks you to be a hacker.", items: all.filter((e) => e.data.firstJob === 'Often') },
+  { title: 'Within reach if your background fits', text: "You can land one of these early if you've done related work somewhere else.", items: all.filter((e) => e.data.firstJob === 'Sometimes') },
+  { title: 'Where you can go later', text: 'Plan on a few years of experience before these.', items: all.filter((e) => e.data.firstJob === 'Rarely') },
+];
+---
+<Hub title="Cybersecurity Careers: 9 Jobs and How People Get In" description="Compare nine cybersecurity and IT careers: what the day is like, what each one pays and which ones hire beginners." name="Careers" path="/careers/" h1="Nine careers, and how people get into them" lead="Job ads make every role sound the same. Here's what people in each one do all day, and which ones take beginners." light="sign-ins">
+  <div class="bg-surface px-gutter py-band"><div class="mx-auto grid max-w-page gap-16">
+    {groups.map((group) => <section>
+      <h2 class="text-title-l">{group.title}</h2><p class="mt-3 max-w-text text-lead text-ink-soft">{group.text}</p>
+      <div class="mt-7"><LinkList items={group.items.map((e) => ({ href: `/careers/${e.id}/`, short: e.data.short, blurb: e.data.blurb, note: e.data.pay }))} /></div>
+    </section>)}
+    <p class="max-w-text text-small text-ink-soft">Pay is the U.S. middle for May 2025, from the <a href="https://www.bls.gov/ooh/computer-and-information-technology/">Bureau of Labor Statistics</a>. The government counts most security jobs together as "information security analysts," so those share one figure, and beginners usually start lower.</p>
+  </div></div>
+</Hub>

@@ -1,0 +1,12 @@
+---
+// The front page of a section.
+import Base from './Base.astro';
+import PageTop from '../components/PageTop.astro';
+import { crumbs } from '../lib';
+interface Props { title: string; description: string; name: string; path: string; h1: string; lead: string; light?: 'email' | 'sign-ins' }
+const { title, description, name, path, h1, lead, light = 'email' } = Astro.props;
+---
+<Base title={title} description={description} schema={[crumbs([[name, path]])]}>
+  <PageTop trail={[[name]]} title={h1} lead={lead} light={light}><slot name="top" /></PageTop>
+  <slot />
+</Base>

@@ -1,0 +1,47 @@
+---
+import { getCollection } from 'astro:content';
+import Hub from '../../layouts/Hub.astro';
+import Listings from '../../components/Listings.astro';
+import Sources from '../../components/Sources.astro';
+import LinkList from '../../components/LinkList.astro';
+import { allLinks, byOrder, count, median, money, placeName, US } from '../../lib';
+const schools = await getCollection('schools');
+const states = await getCollection('states');
+const nsa = schools.filter((s) => s.data.nsa).length;
+const online = schools.filter((s) => s.data.online.length > 0).length;
+const yearly = (pick: (s: (typeof schools)[number]) => boolean): number => median(schools.filter((s) => s.data.price?.kind === 'year' && pick(s)).map((s) => s.data.price?.local ?? 0)) ?? 0;
+const college = yearly((s) => s.data.type === 'public' && !s.data.awards.includes('bachelor'));
+const university = yearly((s) => s.data.type === 'public' && s.data.awards.includes('bachelor'));
+const private4 = yearly((s) => s.data.type === 'nonprofit' && s.data.awards.includes('bachelor'));
+const questions = byOrder(await getCollection('schoolQuestions'));
+const links = await allLinks();
+const next = ['/schools/online/', '/guides/choosing-a-school/', '/guides/paying-for-school/', '/guides/bootcamps/'].flatMap((href) => links.filter((l) => l.href === href));
+---
+<Hub title="Cybersecurity Schools by State, With Prices" description={`Find ${count(schools.length)} U.S. schools that teach cybersecurity, with prices, degree levels, online options and NSA recognition, from government records.`} name="Schools" path="/schools/" h1="Find a cybersecurity school" lead={`We list ${count(schools.length)} schools from government records, with prices. ${count(nsa)} of them are recognized by the National Security Agency. None of them paid to be here.`}>
+  <p slot="top" class="mt-7 flex flex-wrap gap-3"><a href="#states" class="btn">Choose your state</a><a href="/schools/online/" class="btn btn-quiet">{count(online)} online schools</a></p>
+  <section id="states" aria-labelledby="states-title" class="bg-surface px-gutter py-band"><div class="mx-auto max-w-page">
+    <h2 id="states-title" class="text-title-l">Schools by state</h2>
+    <ul class="mt-8 grid grid-cols-2 gap-x-8 md:grid-cols-3 lg:grid-cols-4">
+      {states.map((state) => <li class="border-t border-rule"><a href={`/schools/${state.id}/`} class="flex min-h-12 items-baseline justify-between gap-3 py-2.5 font-semibold text-ink no-underline hover:underline">{placeName(state)} <span class="text-small font-normal text-ink-soft">{schools.filter((s) => s.data.state === state.data.abbr).length}</span></a></li>)}
+    </ul>
+  </div></section>
+  <section aria-labelledby="prices" class="on-dark bg-navy px-gutter py-band"><div class="mx-auto max-w-page">
+    <h2 id="prices" class="max-w-head text-title-l">Start with the public price</h2>
+    <p class="mt-5 max-w-text text-lead text-on-dark-soft">These are middle prices for a year of tuition and fees, for local students, among the schools on our list.</p>
+    <dl class="mt-10 grid gap-x-10 gap-y-8 md:grid-cols-3">
+      {[[college, 'Community and technical colleges', 'Public schools that offer certificates or associate degrees'], [university, 'Public universities', "Public schools that offer bachelor's degrees"], [private4, 'Private nonprofit universities', "The published price. Many students pay less after school grants"]].map(([value, name, note]) => <div class="border-t border-rule-dark pt-5"><dt class="font-semibold">{name}</dt><dd><span class="block font-display text-title-l font-bold">{money(Number(value))}</span><span class="mt-2 block text-small text-on-dark-soft">{note}.</span></dd></div>)}
+    </dl>
+    <p class="mt-10 max-w-text text-small text-on-dark-soft">2024–25 prices. Books, housing and exam fees are extra. Analysts earned a middle {money(US.analyst)} in 2025, but most people start in a job that pays less, so keep what you borrow small.</p>
+  </div></section>
+  <section aria-labelledby="ask" class="bg-fog px-gutter py-band"><div class="mx-auto max-w-page">
+    <div class="grid gap-x-16 gap-y-12 lg:grid-cols-2">
+      <div><h2 id="ask" class="text-title-l">Ask every school these five things</h2>
+        <ol class="mt-7 grid gap-5">{questions.map(({ data }) => <li><p class="font-display text-title-s font-bold">{data.question}</p><p class="text-ink-soft">{data.why} {data.link && <a href={data.link.url}>{data.link.label}</a>}</p></li>)}</ol></div>
+      <div><h2 class="text-title-l">How to read our lists</h2>
+        <div class="prose mt-7"><p><strong>We don't rank schools.</strong> Nobody publishes reliable job placement for each cybersecurity program, so a "top 25" would be a guess. We sort by number of recent graduates.</p><p><strong>NSA-recognized</strong> means the National Security Agency named the school a Center of Academic Excellence in cyber defense or cyber operations. It's the best independent check there is. A school without it can still be good.</p><p><strong>Online</strong> means the school told the government at least one program can be finished at a distance.</p></div>
+        <div class="mt-8"><Sources items={[{ label: 'U.S. Department of Education, IPEDS, 2024–25', url: 'https://nces.ed.gov/ipeds/' }, { label: 'CAE Community, NSA-recognized institutions, December 2026', url: 'https://maps.caecommunity.org/' }]} /></div></div>
+    </div>
+    <div class="mt-14 empty:hidden"><Listings /></div>
+  </div></section>
+  <div class="bg-surface px-gutter py-band"><div class="mx-auto max-w-page"><h2 class="text-title-l">Before you apply</h2><div class="mt-6"><LinkList items={next} /></div></div></div>
+</Hub>

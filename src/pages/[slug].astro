@@ -1,0 +1,13 @@
+---
+import { getCollection, render, type CollectionEntry } from 'astro:content';
+import Article from '../layouts/Article.astro';
+import { site } from '../config';
+import { editor } from '../lib';
+export const getStaticPaths = async () => (await getCollection('site', ({ id }) => id !== 'contact')).map((entry) => ({ params: { slug: entry.id }, props: { entry } }));
+interface Props { entry: CollectionEntry<'site'> }
+const { entry } = Astro.props;
+const { Content } = await render(entry);
+// The editor, for search engines. Contact has its own template because of the form.
+const schema = entry.id === 'about' ? [{ '@type': 'AboutPage', url: `${site.url}/about/`, name: entry.data.h1, mainEntity: editor }] : [];
+---
+<Article data={entry.data} path={`/${entry.id}/`} plain={entry.data.related.length === 0} extraSchema={schema}><Content /></Article>

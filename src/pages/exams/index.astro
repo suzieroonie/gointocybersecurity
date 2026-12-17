@@ -1,0 +1,28 @@
+---
+import { getCollection } from 'astro:content';
+import Hub from '../../layouts/Hub.astro';
+import { byOrder } from '../../lib';
+const exams = byOrder(await getCollection('exams'));
+---
+<Hub title="Cybersecurity Certifications: Which to Take First" description="Seven cybersecurity certifications compared by level, cost and purpose, with the one most beginners should look at first." name="Exams" path="/exams/" h1="Which certification should you take first?" lead="For most beginners it's Security+. If you've never worked with computers, start with A+ instead. The rest can wait." light="sign-ins">
+  <div class="bg-surface px-gutter py-band"><div class="mx-auto max-w-page">
+    <h2 class="text-title-l">Seven certifications compared</h2>
+    <table class="mt-8 block w-full text-left md:table">
+      <caption class="sr-only">Certifications by level, cost and what they're for</caption>
+      <thead class="sr-only md:not-sr-only md:table-header-group"><tr class="border-b-2 border-ink"><th scope="col" class="w-1/4 py-3 pr-8">Certification</th><th scope="col" class="py-3 pr-8">Level</th><th scope="col" class="py-3 pr-8">What it's for</th><th scope="col" class="py-3">Cost</th></tr></thead>
+      <tbody class="block md:table-row-group">{exams.map((e) => (
+        <tr class="block border-b border-rule py-5 align-baseline md:table-row md:py-0">
+          <th scope="row" class="block font-display text-title-s font-bold md:table-cell md:py-5 md:pr-8"><a href={`/exams/${e.id}/`} class="text-ink">{e.data.short}</a></th>
+          <td class="block text-small font-semibold text-link md:table-cell md:py-5 md:pr-8">{e.data.level}</td>
+          <td class="block pt-1 md:table-cell md:py-5 md:pr-8">{e.data.blurb}</td>
+          <td class="block pt-1 md:table-cell md:py-5 md:whitespace-nowrap">{e.data.cost}</td>
+        </tr>))}</tbody>
+    </table>
+    <p class="mt-6 max-w-text text-small text-ink-soft">Costs are U.S. list prices for one try, checked in December 2026. They change, so confirm with the exam group before you pay.</p>
+    <div class="prose mt-16">
+      <h2>How to choose in two minutes</h2>
+      <ul><li><strong>New to computers?</strong> <a href="/exams/a-plus/">A+</a>, then look for help desk work.</li><li><strong>Comfortable with computers, new to security?</strong> <a href="/exams/security-plus/">Security+</a>.</li><li><strong>Want a cheaper first step?</strong> <a href="/exams/certified-in-cybersecurity/">Certified in Cybersecurity</a>.</li><li><strong>Want lessons, not only a test?</strong> The <a href="/exams/google-cybersecurity-certificate/">Google certificate</a>.</li></ul>
+      <p>One certification and a story about something you fixed will do more for you than three certifications and no story.</p>
+    </div>
+  </div></div>
+</Hub>

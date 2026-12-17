@@ -3,12 +3,14 @@ import { getCollection } from 'astro:content';
 import Section from './Section.astro';
 import Listings from './Listings.astro';
 import { esyoh } from '../config';
-import { byOrder } from '../lib';
+import { byOrder, count } from '../lib';
 type Props = Record<string, never>;
 const questions = byOrder(await getCollection('schoolQuestions'));
+const total = (await getCollection('schools')).length;
 const hasListing = esyoh.live || esyoh.showSample;
 ---
-<Section id="schools" title="Make the school earn your money">
+<Section id="schools" title="Make the school earn your money" lead={`We list ${count(total)} U.S. schools from government records, with prices. They don't pay to be there.`}>
+  <p class="mt-7 flex flex-wrap gap-3"><a href="/schools/" class="btn">Find schools in your state</a><a href="/schools/online/" class="btn btn-quiet">Online schools</a></p>
   <div class:list={['mt-12 grid items-stretch gap-8', hasListing && 'lg:grid-cols-[minmax(0,1fr)_minmax(0,1.2fr)]']}>
     <div class="asks on-dark">
       <h3 class="text-title-m">Ask every school these five things</h3>

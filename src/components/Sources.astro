@@ -1,0 +1,10 @@
+---
+interface Props { items: { label: string; url: string }[] }
+const { items } = Astro.props;
+---
+{items.length > 0 && (
+  <section aria-labelledby="sources" class="text-small text-ink-soft">
+    <h2 id="sources" class="font-body text-small font-semibold text-ink">Where this came from</h2>
+    <ul class="mt-2 grid gap-1.5">{items.map((s) => <li><a href={s.url}>{s.label}</a></li>)}</ul>
+  </section>
+)}

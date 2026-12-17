@@ -1,0 +1,290 @@
+[
+ {
+  "id": "atlanta",
+  "name": "Atlanta",
+  "analyst": 131490,
+  "jobs": 4550,
+  "support": 62110,
+  "state": "georgia"
+ },
+ {
+  "id": "augusta-ga",
+  "name": "Augusta, Ga.",
+  "analyst": 106110,
+  "jobs": 190,
+  "support": 57580,
+  "state": "georgia"
+ },
+ {
+  "id": "austin",
+  "name": "Austin",
+  "analyst": 134100,
+  "jobs": 2390,
+  "support": 61990,
+  "state": "texas"
+ },
+ {
+  "id": "baltimore",
+  "name": "Baltimore",
+  "analyst": 138170,
+  "jobs": 4600,
+  "support": 62950,
+  "state": "maryland"
+ },
+ {
+  "id": "boston",
+  "name": "Boston",
+  "analyst": 136550,
+  "jobs": 5220,
+  "support": 77850,
+  "state": "massachusetts"
+ },
+ {
+  "id": "charlotte",
+  "name": "Charlotte",
+  "analyst": 131440,
+  "jobs": 2640,
+  "support": 60220,
+  "state": "north-carolina"
+ },
+ {
+  "id": "chicago",
+  "name": "Chicago",
+  "analyst": 125310,
+  "jobs": 3480,
+  "support": 60730,
+  "state": "illinois"
+ },
+ {
+  "id": "cincinnati",
+  "name": "Cincinnati",
+  "analyst": 114300,
+  "jobs": 1320,
+  "support": 59350,
+  "state": "ohio"
+ },
+ {
+  "id": "colorado-springs",
+  "name": "Colorado Springs",
+  "analyst": 130880,
+  "jobs": 1000,
+  "support": 59930,
+  "state": "colorado"
+ },
+ {
+  "id": "columbus-ohio",
+  "name": "Columbus, Ohio",
+  "analyst": 122600,
+  "jobs": 1650,
+  "support": 62540,
+  "state": "ohio"
+ },
+ {
+  "id": "dallas-fort-worth",
+  "name": "Dallas-Fort Worth",
+  "analyst": 133610,
+  "jobs": 7080,
+  "support": 60710,
+  "state": "texas"
+ },
+ {
+  "id": "denver",
+  "name": "Denver",
+  "analyst": 136670,
+  "jobs": 3580,
+  "support": 75480,
+  "state": "colorado"
+ },
+ {
+  "id": "detroit",
+  "name": "Detroit",
+  "analyst": 108990,
+  "jobs": 1520,
+  "support": 59040,
+  "state": "michigan"
+ },
+ {
+  "id": "houston",
+  "name": "Houston",
+  "analyst": 126370,
+  "jobs": 2110,
+  "support": 59250,
+  "state": "texas"
+ },
+ {
+  "id": "huntsville-ala",
+  "name": "Huntsville, Ala.",
+  "analyst": 130330,
+  "jobs": 1840,
+  "support": 49740,
+  "state": "alabama"
+ },
+ {
+  "id": "indianapolis",
+  "name": "Indianapolis",
+  "analyst": 98060,
+  "jobs": 980,
+  "support": 60080,
+  "state": "indiana"
+ },
+ {
+  "id": "kansas-city",
+  "name": "Kansas City",
+  "analyst": 104010,
+  "jobs": 1810,
+  "support": 60210,
+  "state": "missouri"
+ },
+ {
+  "id": "los-angeles",
+  "name": "Los Angeles",
+  "analyst": 129630,
+  "jobs": 4820,
+  "support": 75070,
+  "state": "california"
+ },
+ {
+  "id": "miami",
+  "name": "Miami",
+  "analyst": 125310,
+  "jobs": 3300,
+  "support": 60500,
+  "state": "florida"
+ },
+ {
+  "id": "minneapolis-st-paul",
+  "name": "Minneapolis-St. Paul",
+  "analyst": 130710,
+  "jobs": 2240,
+  "support": 64890,
+  "state": "minnesota"
+ },
+ {
+  "id": "new-york-city",
+  "name": "New York City",
+  "analyst": 140470,
+  "jobs": 11330,
+  "support": 75690,
+  "state": "new-york"
+ },
+ {
+  "id": "orlando",
+  "name": "Orlando",
+  "analyst": 129440,
+  "jobs": 1890,
+  "support": 54430,
+  "state": "florida"
+ },
+ {
+  "id": "philadelphia",
+  "name": "Philadelphia",
+  "analyst": 132560,
+  "jobs": 2710,
+  "support": 62210,
+  "state": "pennsylvania"
+ },
+ {
+  "id": "phoenix",
+  "name": "Phoenix",
+  "analyst": 130360,
+  "jobs": 2590,
+  "support": 62310,
+  "state": "arizona"
+ },
+ {
+  "id": "pittsburgh",
+  "name": "Pittsburgh",
+  "analyst": 103630,
+  "jobs": 1130,
+  "support": 59010,
+  "state": "pennsylvania"
+ },
+ {
+  "id": "raleigh",
+  "name": "Raleigh",
+  "analyst": 143640,
+  "jobs": 2510,
+  "support": 62460,
+  "state": "north-carolina"
+ },
+ {
+  "id": "riverside-calif",
+  "name": "Riverside, Calif.",
+  "analyst": 114970,
+  "jobs": 350,
+  "support": 72140,
+  "state": "california"
+ },
+ {
+  "id": "st-louis",
+  "name": "St. Louis",
+  "analyst": 106420,
+  "jobs": 1640,
+  "support": 60940,
+  "state": "missouri"
+ },
+ {
+  "id": "san-antonio",
+  "name": "San Antonio",
+  "analyst": 122560,
+  "jobs": 1350,
+  "support": 57400,
+  "state": "texas"
+ },
+ {
+  "id": "san-diego",
+  "name": "San Diego",
+  "analyst": 132120,
+  "jobs": 1330,
+  "support": 74020,
+  "state": "california"
+ },
+ {
+  "id": "san-francisco",
+  "name": "San Francisco",
+  "analyst": 162310,
+  "jobs": 3730,
+  "support": 89440,
+  "state": "california"
+ },
+ {
+  "id": "san-jose",
+  "name": "San Jose",
+  "analyst": 176120,
+  "jobs": 2280,
+  "support": 93590,
+  "state": "california"
+ },
+ {
+  "id": "seattle",
+  "name": "Seattle",
+  "analyst": 161780,
+  "jobs": 4700,
+  "support": 78330,
+  "state": "washington"
+ },
+ {
+  "id": "tampa",
+  "name": "Tampa",
+  "analyst": 118970,
+  "jobs": 2460,
+  "support": 61050,
+  "state": "florida"
+ },
+ {
+  "id": "virginia-beach",
+  "name": "Virginia Beach",
+  "analyst": 126030,
+  "jobs": 1490,
+  "support": 59650,
+  "state": "virginia"
+ },
+ {
+  "id": "washington-d-c",
+  "name": "Washington, D.C.",
+  "analyst": 148950,
+  "jobs": 16560,
+  "support": 77860,
+  "state": "district-of-columbia"
+ }
+]

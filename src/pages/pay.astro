@@ -1,0 +1,55 @@
+---
+import { getCollection } from 'astro:content';
+import Hub from '../layouts/Hub.astro';
+import PayRange from '../components/PayRange.astro';
+import Sources from '../components/Sources.astro';
+import { count, money, placeName, US } from '../lib';
+const states = await getCollection('states');
+const cities = (await getCollection('cities')).sort((a, b) => b.data.analyst - a.data.analyst);
+const known = states.filter((s) => s.data.analyst);
+const real = (s: (typeof states)[number]): number => ((s.data.analyst ?? 0) / s.data.prices) * 100;
+const paid = [...known].sort((a, b) => (b.data.analyst ?? 0) - (a.data.analyst ?? 0)).slice(0, 5);
+const feels = [...known].sort((a, b) => real(b) - real(a)).slice(0, 5);
+const jobs = [...states].filter((s) => s.data.jobs).sort((a, b) => (b.data.jobs ?? 0) - (a.data.jobs ?? 0)).slice(0, 5);
+const lists = [
+  { title: 'Highest pay', rows: paid.map((s) => [s, money(s.data.analyst ?? 0)] as const) },
+  { title: 'Goes furthest after living costs', rows: feels.map((s) => [s, money(real(s))] as const) },
+  { title: 'Most analysts working there', rows: jobs.map((s) => [s, count(s.data.jobs ?? 0)] as const) },
+];
+---
+<Hub title="Cybersecurity Salary by State and City (2025 Data)" description="What security analysts, network support and help desk staff earn in every state and 36 metro areas, adjusted for living costs. Official May 2025 figures." name="Pay" path="/pay/" h1="What cybersecurity work pays" lead="Headlines quote the pay for experienced analysts. Here's that figure for every state, next to what the jobs people start in pay." light="sign-ins">
+  <section aria-labelledby="us" class="on-dark bg-steel px-gutter py-band"><div class="mx-auto max-w-page">
+    <h2 id="us" class="text-title-l">Across the United States</h2>
+    <div class="mt-10 grid gap-x-14 gap-y-10 lg:grid-cols-3">
+      <PayRange name="User support (help desk)" middle={US.support} low={40980} high={100540} us={US.support} />
+      <PayRange name="Network support" middle={US.network} low={47120} high={127780} us={US.network} />
+      <PayRange name="Information security analysts" middle={US.analyst} low={US.analystLow} high={US.analystHigh} us={US.analyst} accent />
+    </div>
+    <p class="mt-10 max-w-text">If you're starting out, look at the low end of each range first. The government counts most security jobs together, from new analysts to specialists with 20 years behind them.</p>
+  </div></section>
+  <section aria-labelledby="best" class="bg-surface px-gutter py-band"><div class="mx-auto max-w-page">
+    <h2 id="best" class="text-title-l">Where analysts do best</h2>
+    <div class="mt-9 grid gap-x-14 gap-y-10 lg:grid-cols-3">{lists.map((list) => <div><h3 class="text-title-s">{list.title}</h3><ol class="mt-3">{list.rows.map(([s, value]) => <li class="flex justify-between gap-4 border-t border-rule py-2.5"><a href={`/schools/${s.id}/`} class="text-ink">{placeName(s)}</a><strong>{value}</strong></li>)}</ol></div>)}</div>
+  </div></section>
+  <section aria-labelledby="states" class="bg-fog px-gutter py-band"><div class="mx-auto max-w-page">
+    <h2 id="states" class="text-title-l">Every state</h2>
+    <p class="mt-4 max-w-text text-lead text-ink-soft">"Feels like" adjusts analyst pay for local prices. Choose a state to see its schools.</p>
+    <div class="mt-8 overflow-x-auto" tabindex="0" role="region" aria-labelledby="states">
+      <table class="w-full min-w-[44rem] text-left"><caption class="sr-only">Middle yearly pay by state, May 2025</caption>
+        <thead><tr class="border-b-2 border-ink">{['State', 'Analysts', 'Feels like', 'Network support', 'Help desk', 'Analyst jobs'].map((h) => <th scope="col" class="py-3 pr-6">{h}</th>)}</tr></thead>
+        <tbody>{states.map((s) => <tr class="border-b border-rule"><th scope="row" class="py-2.5 pr-6 font-semibold"><a href={`/schools/${s.id}/`} class="text-ink">{placeName(s)}</a></th>{[s.data.analyst && money(s.data.analyst), s.data.analyst && money(real(s)), s.data.network && money(s.data.network), s.data.support && money(s.data.support), s.data.jobs && count(s.data.jobs)].map((v) => <td class="py-2.5 pr-6">{v ?? <span class="text-small text-ink-soft">Not published</span>}</td>)}</tr>)}</tbody>
+      </table>
+    </div>
+  </div></section>
+  <section aria-labelledby="cities" class="bg-surface px-gutter py-band"><div class="mx-auto grid max-w-page gap-x-20 gap-y-12 lg:grid-cols-[minmax(0,1fr)_18rem]">
+    <div class="min-w-0"><h2 id="cities" class="text-title-l">36 metro areas</h2>
+      <p class="mt-4 max-w-text text-lead text-ink-soft">The Washington, D.C. area alone has about 16,560 security analysts, more than any other area on this list.</p>
+      <div class="mt-8 overflow-x-auto" tabindex="0" role="region" aria-labelledby="cities">
+        <table class="w-full min-w-[32rem] text-left"><caption class="sr-only">Middle yearly pay by metro area, May 2025</caption>
+          <thead><tr class="border-b-2 border-ink">{['Metro area', 'Analysts', 'Help desk', 'Analyst jobs'].map((h) => <th scope="col" class="py-3 pr-6">{h}</th>)}</tr></thead>
+          <tbody>{cities.map((c) => <tr class="border-b border-rule"><th scope="row" class="py-2.5 pr-6 font-semibold">{c.data.name}</th><td class="py-2.5 pr-6">{money(c.data.analyst)}</td><td class="py-2.5 pr-6">{money(c.data.support)}</td><td class="py-2.5 pr-6">{count(c.data.jobs)}</td></tr>)}</tbody>
+        </table>
+      </div></div>
+    <Sources items={[{ label: 'Bureau of Labor Statistics, state and metro wages, May 2025', url: 'https://www.bls.gov/oes/' }, { label: 'Bureau of Labor Statistics, information security analysts', url: 'https://www.bls.gov/ooh/computer-and-information-technology/information-security-analysts.htm' }, { label: 'Bureau of Labor Statistics, computer support specialists', url: 'https://www.bls.gov/ooh/computer-and-information-technology/computer-support-specialists.htm' }, { label: 'Bureau of Economic Analysis, regional price levels, 2025', url: 'https://fred.stlouisfed.org/release?rid=403' }]} />
+  </div></section>
+</Hub>

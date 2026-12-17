@@ -10,11 +10,11 @@ const share = (months: number): string => `${(months / 48) * 100}%`;
 <Section id="training" tone="fog" title="Five ways to train" lead="Start with the shortest one that gets you hired. You can add the next while you're earning.">
   <div class="scale mt-12" aria-hidden="true">{['Start', '1 year', '2 years', '3 years', '4 years'].map((label) => <span>{label}</span>)}</div>
   <ul>
-    {routes.map(({ data }) => (
+    {routes.map(({ id, data }) => (
       <li class="route">
         <div class="track" aria-hidden="true"><i class="maybe" style={`width:${share(data.monthsTo)}`}></i><i class="sure" style={`width:${share(data.monthsFrom)}`}></i></div>
         <div class="grid gap-x-12 gap-y-3 pt-4 md:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)_minmax(0,1fr)]">
-          <div><h3 class="text-title-m">{data.name}</h3><p class="mt-2 font-semibold text-link">{data.time}</p></div>
+          <div><h3 class="text-title-m"><a href={`/training/${id}/`} class="text-ink decoration-rule-strong decoration-2 hover:decoration-accent">{data.name}</a></h3><p class="mt-2 font-semibold text-link">{data.time}</p></div>
           <div><p class="text-small font-semibold">Best if</p><p class="text-ink-soft">{data.best}</p></div>
           <div><p class="text-small font-semibold">Watch out</p><p class="text-ink-soft">{data.watch}</p></div>
         </div>

@@ -1,0 +1,80 @@
+---
+import { getCollection, getEntries } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import PageTop from '../../components/PageTop.astro';
+import SchoolList from '../../components/SchoolList.astro';
+import PayRange from '../../components/PayRange.astro';
+import Listings from '../../components/Listings.astro';
+import FaqList from '../../components/FaqList.astro';
+import Sources from '../../components/Sources.astro';
+import { count, crumbs, faqSchema, median, money, placeName, plural, US, type State } from '../../lib';
+export const getStaticPaths = async () => (await getCollection('states')).map((state) => ({ params: { state: state.id }, props: { state } }));
+interface Props { state: State }
+const { state } = Astro.props;
+const d = state.data;
+const here = placeName(state);
+const every = await getCollection('schools');
+const schools = every.filter((s) => s.data.state === d.abbr).sort((a, b) => b.data.graduates - a.data.graduates || a.data.name.localeCompare(b.data.name));
+const near = await getEntries(d.near);
+const cities = (await getCollection('cities')).filter((c) => c.data.state.id === state.id);
+const nsa = schools.filter((s) => s.data.nsa);
+const online = schools.filter((s) => s.data.online.length > 0);
+const colleges = schools.filter((s) => s.data.type === 'public' && s.data.price?.kind === 'year');
+const twoYear = colleges.filter((s) => !s.data.awards.includes('bachelor'));
+const cheap = [...(twoYear.length > 0 ? twoYear : colleges)].sort((a, b) => (a.data.price?.local ?? 0) - (b.data.price?.local ?? 0))[0];
+const middle = median(twoYear.map((s) => s.data.price?.local ?? 0));
+const biggest = schools[0];
+const real = d.analyst ? Math.round(d.analyst / d.prices * 100) : undefined;
+const diff = Math.round(Math.abs(d.prices - 100));
+const pace = d.growth === undefined ? undefined : d.growth > 31 ? 'faster than' : d.growth < 26 ? 'slower than' : 'about as fast as';
+const ranked = (await getCollection('states')).filter((s) => s.data.analyst);
+const top = [...ranked].sort((a, b) => (b.data.analyst ?? 0) / b.data.prices - (a.data.analyst ?? 0) / a.data.prices).findIndex((s) => s.id === state.id) + 1;
+const faqs = [
+  ...(d.analyst ? [{ q: `How much do cybersecurity analysts make in ${here}?`, a: `The middle pay for information security analysts in ${here} was ${money(d.analyst)} a year in May 2025. The lowest-paid tenth earned under ${money(d.low ?? 0)}, which is a fairer guide for someone starting out, and the highest-paid tenth earned over ${money(d.high ?? 0)}.` }] : []),
+  ...(d.support ? [{ q: `What does an entry-level IT job pay in ${here}?`, a: `Computer user support, the help desk work many people start in, paid a middle ${money(d.support)} a year in ${here} in May 2025.` }] : []),
+  ...(cheap?.data.price ? [{ q: `What's the cheapest cybersecurity school in ${here}?`, a: `Among the public ${twoYear.length > 0 ? 'community and technical colleges' : 'schools'} on this page, ${cheap.data.name} in ${cheap.data.city} reported the lowest yearly price, at ${money(cheap.data.price.local)} in tuition and fees for local students in 2024–25. Books and exam fees are usually extra.` }] : []),
+  { q: `Can I study cybersecurity online in ${here}?`, a: online.length > 0 ? `Yes. ${plural(online.length, 'school')} on this page ${online.length === 1 ? 'reports' : 'report'} at least one cybersecurity program you can finish at a distance. You can also use a national online school, as long as it accepts students from ${here}.` : `None of the schools on this page reported a program you can finish fully online. National online schools may accept students from ${here}, so ask each one before you apply.` },
+];
+const path = `/schools/${state.id}/`;
+const schema = [crumbs([['Schools', '/schools/'], [here, path]]), ...faqSchema(faqs), { '@type': 'ItemList', name: `Cybersecurity schools in ${here}`, numberOfItems: schools.length, itemListElement: schools.slice(0, 25).map((s, i) => ({ '@type': 'ListItem', position: i + 1, item: { '@type': 'CollegeOrUniversity', name: s.data.name, address: { '@type': 'PostalAddress', addressLocality: s.data.city, addressRegion: s.data.state }, ...(s.data.web ? { url: `https://${s.data.web}` } : {}) } })) }];
+const sources = [{ label: 'U.S. Department of Education, IPEDS, 2024–25', url: 'https://nces.ed.gov/ipeds/' }, { label: 'CAE Community, NSA-recognized institutions', url: 'https://maps.caecommunity.org/' }, { label: 'Bureau of Labor Statistics, wages, May 2025', url: 'https://www.bls.gov/oes/' }, { label: 'Projections Central, 2024–2034', url: 'https://projectionscentral.org/longterm' }, { label: 'Bureau of Economic Analysis, price levels', url: 'https://fred.stlouisfed.org/release?rid=403' }];
+---
+<Base title={`Cybersecurity Schools in ${here}: Prices and Pay`} description={`Compare ${plural(schools.length, 'cybersecurity school')} in ${here} by price, degree and NSA recognition, and see what security and IT jobs pay there.`} schema={schema}>
+  <PageTop trail={[['Schools', '/schools/'], [here]]} title={`Cybersecurity schools in ${here}`} lead={`${plural(schools.length, 'school')} in ${here} ${schools.length === 1 ? 'teaches' : 'teach'} cybersecurity. ${nsa.length > 0 ? `${nsa.length === schools.length ? 'All' : count(nsa.length)} ${nsa.length === 1 ? 'is' : 'are'} recognized by the NSA` : 'None is on the NSA\'s list yet'}${d.analyst ? `, and analysts here earn a middle ${money(d.analyst)} a year.` : '.'}`}>
+    <p class="mt-7 flex flex-wrap gap-3"><a href="#schools" class="btn">See the schools</a>{d.analyst && <a href="#pay" class="btn btn-quiet">See the pay</a>}</p>
+  </PageTop>
+  <section id="schools" aria-labelledby="schools-title" class="bg-surface px-gutter py-band"><div class="mx-auto max-w-page">
+    <h2 id="schools-title" class="text-title-l">{schools.length === 1 ? 'The school' : `All ${schools.length} schools`} in {here}</h2>
+    <p class="mt-4 mb-8 max-w-text text-lead text-ink-soft">Sorted by number of recent graduates. {biggest && biggest.data.graduates > 0 && `${biggest.data.name} had the most, with ${count(biggest.data.graduates)}. `}{middle && twoYear.length > 2 && `A year at a public community or technical college here costs local students a middle ${money(middle)}, against $4,531 nationally.`}</p>
+    <SchoolList schools={schools} />
+    <p class="mt-6 max-w-head text-small text-ink-soft">Prices are 2024–25 tuition and fees for local students. Schools don't pay to be in this list. <a href="/how-we-work/">How we built it</a>.</p>
+  </div></section>
+  {(d.analyst || d.support) && <section id="pay" aria-labelledby="pay-title" class="on-dark bg-navy px-gutter py-band"><div class="mx-auto max-w-page">
+    <h2 id="pay-title" class="text-title-l">What the work pays in {here}</h2>
+    <div class="mt-10 grid gap-12 lg:grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)] lg:gap-20">
+      <div class="grid content-start gap-10">
+        {d.analyst && <PayRange name="Information security analysts" middle={d.analyst} low={d.low} high={d.high} us={US.analyst} accent />}
+        {d.network && <PayRange name="Network support" middle={d.network} us={US.network} />}
+        {d.support && <PayRange name="User support (help desk)" middle={d.support} us={US.support} />}
+      </div>
+      <div class="grid content-start gap-5">
+        {real && <p>Prices in {here} run {diff < 1 ? 'close to the national average' : `about ${diff}% ${d.prices > 100 ? 'above' : 'below'} the national average`}. After adjusting for that, an analyst's pay feels like <strong>{money(real)}</strong>, which ranks {top} out of the {ranked.length} places with figures.</p>}
+        {d.jobs && <p>About <strong>{count(d.jobs)}</strong> people worked as security analysts here in 2025.{d.openings && d.openings > 0 && <> The state expects about <strong>{count(d.openings)}</strong> openings a year through 2034{d.openings < 60 && ', which is a small market, so look at remote and nearby jobs too'}.</>}</p>}
+        {d.growth !== undefined && d.growth > 0 && <p>These jobs are expected to grow <strong>{Math.round(d.growth)}%</strong> here from 2024 to 2034, {pace} the country as a whole.</p>}
+        {d.support && d.analyst && <p>Most people start in support and move up. In {here}, that step is worth about <strong>{money(d.analyst - d.support)}</strong> a year.</p>}
+        {cities.length > 0 && <div><h3 class="text-title-s">By metro area</h3><ul class="mt-2">{cities.map((c) => <li class="flex justify-between gap-4 border-t border-rule-dark py-2.5"><span>{c.data.name}</span><span><strong>{money(c.data.analyst)}</strong> <span class="text-small text-on-dark-soft">analysts</span></span></li>)}</ul></div>}
+      </div>
+    </div>
+    <p class="mt-10 max-w-head text-small text-on-dark-soft">Middle (median) yearly pay, May 2025. The dashed line is the U.S. middle for the same job.{!d.analyst && ' The government didn\'t publish a figure for security analysts here.'}</p>
+  </div></section>}
+  <section aria-labelledby="faq" class="bg-fog px-gutter py-band"><div class="mx-auto max-w-page">
+    <div class="mb-14 empty:hidden"><Listings /></div>
+    <div class="grid gap-12 lg:grid-cols-[minmax(0,1fr)_18rem] lg:gap-20">
+      <div><h2 id="faq" class="mb-6 text-title-m">Common questions</h2><FaqList items={faqs} /></div>
+      <div class="grid content-start gap-8">
+        {near.length > 0 && <div><h2 class="text-title-s">Nearby</h2><ul class="mt-2">{near.map((n) => <li><a href={`/schools/${n.id}/`} class="inline-block py-1">Schools in {placeName(n)}</a></li>)}</ul></div>}
+        <Sources items={sources} />
+      </div>
+    </div>
+  </div></section>
+</Base>

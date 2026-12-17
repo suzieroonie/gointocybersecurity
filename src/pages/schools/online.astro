@@ -1,0 +1,32 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import PageTop from '../../components/PageTop.astro';
+import SchoolList from '../../components/SchoolList.astro';
+import Listings from '../../components/Listings.astro';
+import FaqList from '../../components/FaqList.astro';
+import Sources from '../../components/Sources.astro';
+import { count, crumbs, faqSchema, median, money } from '../../lib';
+const schools = (await getCollection('schools')).filter((s) => s.data.online.length > 0).sort((a, b) => b.data.graduates - a.data.graduates);
+const nsa = schools.filter((s) => s.data.nsa).length;
+const bachelors = schools.filter((s) => s.data.online.includes('bachelor'));
+const middle = median(bachelors.filter((s) => s.data.price?.kind === 'year').map((s) => s.data.price?.local ?? 0)) ?? 0;
+const biggest = schools[0];
+const faqs = [
+  { q: 'Do employers take online cybersecurity degrees seriously?', a: 'Yes, when the school is accredited. The diploma usually doesn\'t say how you took the classes. What you can show you\'ve done matters more.' },
+  { q: 'How much does an online cybersecurity bachelor\'s cost?', a: `Among the ${count(bachelors.length)} schools here with an online bachelor's, the middle price was ${money(middle)} a year in tuition and fees for local students in 2024–25. Public schools may charge more if you live in another state, so ask for the online rate in writing.` },
+  { q: 'Can I take an online program from a school in another state?', a: 'Usually, but not always. Schools need approval to enroll students in each state. Ask the school if it accepts students from yours before you apply.' },
+];
+---
+<Base title={`Online Cybersecurity Schools: ${count(schools.length)} Compared`} description={`Compare ${count(schools.length)} schools with online cybersecurity certificates and degrees, with prices and NSA recognition, from government records.`} schema={[crumbs([['Schools', '/schools/'], ['Online schools', '/schools/online/']]), ...faqSchema(faqs)]}>
+  <PageTop trail={[['Schools', '/schools/'], ['Online schools']]} title="Online cybersecurity schools" lead={`${count(schools.length)} schools say you can finish at least one cybersecurity program at a distance, and ${count(nsa)} of those schools are NSA-recognized.`} />
+  <section aria-labelledby="list" class="bg-surface px-gutter py-band"><div class="mx-auto max-w-page">
+    <h2 id="list" class="text-title-l">Every online option we found</h2>
+    <p class="mt-4 mb-8 max-w-text text-lead text-ink-soft">Sorted by number of recent graduates, online and on campus together. {biggest && `${biggest.data.name} had the most, with ${count(biggest.data.graduates)}.`} Bigger isn't better, but it does mean the program is well established.</p>
+    <SchoolList schools={schools} showState onlineOnly />
+  </div></section>
+  <section aria-labelledby="faq" class="bg-fog px-gutter py-band"><div class="mx-auto max-w-page">
+    <div class="mb-14 empty:hidden"><Listings /></div>
+    <div class="grid gap-12 lg:grid-cols-[minmax(0,1fr)_18rem] lg:gap-20"><div><h2 id="faq" class="mb-6 text-title-m">Common questions</h2><FaqList items={faqs} open /></div><Sources items={[{ label: 'U.S. Department of Education, IPEDS, 2024–25', url: 'https://nces.ed.gov/ipeds/' }, { label: 'CAE Community, NSA-recognized institutions', url: 'https://maps.caecommunity.org/' }]} /></div>
+  </div></section>
+</Base>

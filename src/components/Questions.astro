@@ -1,23 +1,11 @@
 ---
 import { getCollection } from 'astro:content';
 import Section from './Section.astro';
+import FaqList from './FaqList.astro';
 import { byOrder } from '../lib';
 type Props = Record<string, never>;
-const faqs = byOrder(await getCollection('faqs'));
+const faqs = byOrder(await getCollection('faqs')).map(({ data }) => ({ q: data.question, a: data.answer, sources: data.sources }));
 ---
 <Section id="questions" title="What beginners ask first" split>
-  <div class="mt-8 border-t lg:mt-0 border-rule-strong">
-    {faqs.map(({ data }, i) => (
-      <details open={i === 0} class="group border-b border-rule-strong">
-        <summary class="flex cursor-pointer list-none items-center justify-between gap-6 py-5">
-          <h3 class="text-title-s">{data.question}</h3>
-          <svg viewBox="0 0 16 16" class="size-5 flex-none group-open:rotate-180" aria-hidden="true"><path d="M2 5l6 6 6-6" fill="none" class="stroke-ink" stroke-width="2.5" /></svg>
-        </summary>
-        <div class="pb-6">
-          <p class="max-w-text">{data.answer}</p>
-          {data.sources.length > 0 && <p class="mt-3 text-small text-ink-soft">Sources: {data.sources.map((s, n) => <>{n > 0 && ', '}<a href={s.url}>{s.label}</a></>)}</p>}
-        </div>
-      </details>
-    ))}
-  </div>
+  <div class="mt-8 lg:mt-0"><FaqList items={faqs} open /></div>
 </Section>

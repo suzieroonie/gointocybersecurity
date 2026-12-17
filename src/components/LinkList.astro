@@ -1,0 +1,23 @@
+---
+// A plain list of pages: name, one line about it and a short fact on the right.
+interface Props { items: { href: string; short: string; blurb: string; note?: string }[]; level?: 'h2' | 'h3' }
+const { items, level: Heading = 'h3' } = Astro.props;
+---
+<ul class="border-t border-rule">
+  {items.map((item) => (
+    <li class="border-b border-rule">
+      <a href={item.href} class="row">
+        <Heading class="text-title-m">{item.short}</Heading>
+        <span class="text-ink-soft">{item.blurb}</span>
+        {item.note && <span class="note">{item.note}</span>}
+      </a>
+    </li>
+  ))}
+</ul>
+<style>
+  .row { display: grid; gap: 0.35rem 3rem; padding-block: 1.35rem; color: var(--color-ink); text-decoration: none; transition: background 0.2s; }
+  .row :is(h2, h3) { text-decoration: underline transparent; text-decoration-thickness: 3px; text-underline-offset: 0.14em; transition: text-decoration-color 0.2s; }
+  .row:hover :is(h2, h3) { text-decoration-color: var(--color-accent); }
+  .note { font-size: var(--text-small); font-weight: 650; color: var(--color-link); }
+  @media (width >= 56rem) { .row { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1.4fr) minmax(8rem, 0.5fr); align-items: baseline; } }
+</style>

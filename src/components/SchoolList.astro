@@ -1,0 +1,71 @@
+---
+// School rows with filters. The filters are radio buttons and CSS, so there's no script.
+import { AWARD, TYPE, money, type School } from '../lib';
+interface Props { schools: School[]; showState?: boolean; onlineOnly?: boolean }
+const { schools, showState = false, onlineOnly = false } = Astro.props;
+const offers = (school: School): readonly string[] => (onlineOnly ? school.data.online : school.data.awards);
+const has = { certificate: ['certificate'], associate: ['associate'], bachelor: ['bachelor'], master: ['master', 'graduate-certificate', 'doctorate'] } as const;
+const tags = (school: School): string => [
+  ...Object.entries(has).filter(([, kinds]) => kinds.some((kind) => offers(school).includes(kind))).map(([name]) => name),
+  ...(school.data.online.length > 0 ? ['online'] : []), ...(school.data.nsa ? ['nsa'] : []),
+].join(' ');
+const all = [
+  { id: 'all', label: 'All', n: schools.length },
+  { id: 'certificate', label: 'Certificate' }, { id: 'associate', label: 'Associate' }, { id: 'bachelor', label: "Bachelor's" }, { id: 'master', label: 'Graduate' },
+  ...(onlineOnly ? [] : [{ id: 'online', label: 'Online option' }]), { id: 'nsa', label: 'NSA-recognized' },
+].map((filter) => ({ ...filter, n: filter.id === 'all' ? schools.length : schools.filter((s) => tags(s).split(' ').includes(filter.id)).length })).filter((filter) => filter.n > 0);
+const price = (school: School): { amount: string; note: string } => {
+  const p = school.data.price;
+  if (!p) return { amount: 'Ask', note: 'No price reported' };
+  if (p.kind === 'program') return { amount: money(p.local), note: 'whole program' };
+  const away = p.away > p.local ? `, ${money(p.away)} from out of state` : '';
+  const level = offers(school).every((award) => ['master', 'graduate-certificate', 'doctorate'].includes(award)) ? ', undergraduate' : '';
+  return { amount: money(p.local), note: `${p.kind === 'year' ? `a year${level}` : 'a year, graduate'}${away}` };
+};
+---
+<div class="finder">
+  <fieldset class="filters">
+    <legend class="text-small font-semibold">Show</legend>
+    {all.map((filter, i) => <><input type="radio" name="show" id={`show-${filter.id}`} value={filter.id} checked={i === 0} class="sr-only" /><label for={`show-${filter.id}`}>{filter.label} <span class="font-normal">{filter.n}</span></label></>)}
+  </fieldset>
+  <ul class="mt-6 border-t border-rule-strong">
+    {schools.map((school) => {
+      const cost = price(school);
+      const { name, city, state, web, type, online, nsa, broad } = school.data;
+      return (
+        <li data-tags={tags(school)} class="school">
+          <div>
+            <h3 class="text-title-s">{web ? <a href={`https://${web}`} rel="nofollow" class="text-ink decoration-rule-strong hover:decoration-accent">{name}</a> : name}</h3>
+            <p class="text-small text-ink-soft">{city}{showState && `, ${state}`}. {TYPE[type]}.</p>
+          </div>
+          <div>
+            <p>{offers(school).map((award) => AWARD[award as keyof typeof AWARD]).join(', ') || 'Computing programs'}</p>
+            <p class="text-small text-ink-soft">
+              {nsa && <strong class="text-link">NSA-recognized through {nsa}. </strong>}
+              {!onlineOnly && online.length > 0 && <>Online: {online.map((award) => AWARD[award].toLowerCase()).join(', ')}. </>}
+              {broad && <>Reports cybersecurity under a wider computing program. </>}
+            </p>
+          </div>
+          <p class="cost"><span class="font-display text-title-s font-bold">{cost.amount}</span> <span class="text-small text-ink-soft">{cost.note}</span></p>
+        </li>
+      );
+    })}
+  </ul>
+</div>
+<style>
+  .filters { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+  legend { float: left; margin: 0.6rem 0.75rem 0 0; }
+  label { display: inline-flex; gap: 0.4rem; align-items: center; min-height: var(--spacing-tap); padding: 0 1rem; border: 1.5px solid var(--color-rule-strong); border-radius: var(--radius-control); font-weight: 650; font-size: var(--text-small); cursor: pointer; }
+  label:hover { background: var(--color-fog); }
+  input:checked + label { background: var(--color-ink); border-color: var(--color-ink); color: var(--color-on-dark); }
+  input:focus-visible + label { outline: 3px solid var(--color-focus); outline-offset: 3px; }
+  .school { display: grid; gap: 0.5rem 2.5rem; padding-block: 1.15rem; border-bottom: 1px solid var(--color-rule); }
+  .cost span { display: inline; }
+  @media (width >= 56rem) { .school { grid-template-columns: minmax(0, 1.25fr) minmax(0, 1.3fr) minmax(0, 0.75fr); } .cost span { display: block; } }
+  .finder:has(#show-certificate:checked) .school:not([data-tags~='certificate']),
+  .finder:has(#show-associate:checked) .school:not([data-tags~='associate']),
+  .finder:has(#show-bachelor:checked) .school:not([data-tags~='bachelor']),
+  .finder:has(#show-master:checked) .school:not([data-tags~='master']),
+  .finder:has(#show-online:checked) .school:not([data-tags~='online']),
+  .finder:has(#show-nsa:checked) .school:not([data-tags~='nsa']) { display: none; }
+</style>

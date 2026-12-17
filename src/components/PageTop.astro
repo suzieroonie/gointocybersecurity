@@ -1,0 +1,45 @@
+---
+// The top of every inner page: the same tower, with one light on.
+import { Image } from 'astro:assets';
+import night from '../assets/tower/night.webp';
+import email from '../assets/tower/light-email.webp';
+import signIns from '../assets/tower/light-sign-ins.webp';
+import { getEntry } from 'astro:content';
+interface Props { trail: [string, string?][]; title: string; lead: string; light?: 'email' | 'sign-ins' }
+const { trail, title, lead, light = 'email' } = Astro.props;
+const entry = await getEntry('cases', light);
+if (!entry) throw new Error(`No practice case called ${light}`);
+const spot = entry.data.light.glow;
+---
+<div class="top on-dark px-gutter">
+  <div class="view" aria-hidden="true"><div class="stage">
+    <Image src={night} alt="" widths={[1200, 1800]} sizes="70rem" loading="eager" class="base" />
+    <Image src={light === 'email' ? email : signIns} alt="" loading="eager" class="glow" style={`left:${spot.left}%;top:${spot.top}%;width:${spot.width}%;height:${spot.height}%`} />
+  </div></div>
+  <div class="mx-auto max-w-page">
+    <div class="words">
+      <nav aria-label="Breadcrumb" class="text-small">
+        <ol class="flex flex-wrap gap-x-2">
+          <li><a href="/">Home</a></li>
+          {trail.map(([name, href]) => <li class="before:mr-2 before:text-on-dark-soft before:content-['/']">{href ? <a href={href}>{name}</a> : <span aria-current="page" class="text-on-dark-soft">{name}</span>}</li>)}
+        </ol>
+      </nav>
+      <h1 class="mt-5 text-title-l">{title}</h1>
+      <p class="mt-5 max-w-text text-lead text-on-dark-soft">{lead}</p>
+      <slot />
+    </div>
+  </div>
+</div>
+<style>
+  .top { position: relative; isolation: isolate; overflow: clip; background: var(--color-navy); padding-block: 7rem 3.5rem; }
+  .view { display: none; }
+  @media (width >= 64rem) {
+    .top { padding-block: 9rem 4.5rem; }
+    .words { max-width: 58%; }
+    .view { display: block; position: absolute; inset: 0 0 0 auto; width: 44%; z-index: -1; overflow: hidden; mask-image: linear-gradient(90deg, transparent, black 45%); }
+    .stage { position: absolute; right: -6rem; top: -3rem; width: 74rem; aspect-ratio: 1.6; }
+    .stage :global(img) { position: absolute; max-width: none; }
+    .base { inset: 0; width: 100%; height: 100%; }
+    .glow { mix-blend-mode: screen; }
+  }
+</style>

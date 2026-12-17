@@ -1,0 +1,18 @@
+---
+interface Props { items: { q: string; a: string; sources?: { label: string; url: string }[] }[]; level?: 'h2' | 'h3'; open?: boolean }
+const { items, level: Heading = 'h3', open = false } = Astro.props;
+---
+<div class="border-t border-rule-strong">
+  {items.map((item, i) => (
+    <details open={open && i === 0} class="group border-b border-rule-strong">
+      <summary class="flex cursor-pointer list-none items-center justify-between gap-6 py-4">
+        <Heading class="text-title-s">{item.q}</Heading>
+        <svg viewBox="0 0 16 16" class="size-4 flex-none group-open:rotate-180" aria-hidden="true"><path d="M2 5l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.5" /></svg>
+      </summary>
+      <div class="pb-6">
+        <p class="max-w-text">{item.a}</p>
+        {item.sources && item.sources.length > 0 && <p class="mt-3 text-small text-ink-soft">Sources: {item.sources.map((s, n) => <>{n > 0 && ', '}<a href={s.url}>{s.label}</a></>)}</p>}
+      </div>
+    </details>
+  ))}
+</div>

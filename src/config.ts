@@ -7,6 +7,8 @@ export const site = {
   name: 'Go Into Cybersecurity',
   url: 'https://gointocybersecurity.com',
   launched,
+  // Shown as the editor on written pages and the About page. Use real people only.
+  author: 'Jill Caren',
 } as const;
 
 // ESYOH school listings. Until the site is approved, leave `live` false and the IDs blank.

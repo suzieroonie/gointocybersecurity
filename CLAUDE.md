@@ -19,6 +19,7 @@ Run `check` and `build` before every commit. Both must pass with no errors.
 - `src/styles/global.css`: Tailwind import, token import, base styles
 - `src/content.config.ts`: every collection and its schema
 - `src/content/<collection>/`: page content
+- `src/content/schools.json`, `states.json`, `cities.json`: government records, rebuilt from source each year
 - `src/components/`, `src/layouts/`, `src/pages/`: templates only, no long-form copy
 - `src/assets/`: every image that appears on a page
 
@@ -111,6 +112,17 @@ This site earns money from ESYOH school listings. ESYOH reviews a finished site 
 - While `launched` is `false`, every page carries `noindex, nofollow`.
 - Until ESYOH approves the site, no listings appear on the public site. The made-up sample shows only in a private preview: `PUBLIC_PREVIEW=true npm run build`.
 - Mark every paid listing "Sponsored" and keep the disclosure in the footer. Listings never change the advice, pay figures or order of schools.
+
+## Pages
+
+- Careers, training, exams, guides and the site's own pages are Markdown files in `src/content/`. Add a file and the page, its menu entries and its links appear.
+- `/schools/` covers every state from one template. School lists are sorted by recent graduates and are never ranked.
+- A page's `related` links must exist. The build stops if one doesn't.
+
+## Contact form
+
+- `worker/index.ts` sends the messages. The address they go to is the `CONTACT_TO` secret in Cloudflare.
+- This repo is public. Never put that address in code, content, comments or commits, and never show it on the site.
 
 ## Facts and originality
 

@@ -1,0 +1,1015 @@
+[
+ {
+  "id": "alabama",
+  "abbr": "AL",
+  "name": "Alabama",
+  "near": [
+   "florida",
+   "georgia",
+   "mississippi",
+   "tennessee"
+  ],
+  "prices": 89.875,
+  "analyst": 122730,
+  "low": 66090,
+  "high": 170690,
+  "network": 61890,
+  "support": 49630,
+  "jobs": 4010,
+  "growth": 26.7,
+  "openings": 290
+ },
+ {
+  "id": "alaska",
+  "abbr": "AK",
+  "name": "Alaska",
+  "near": [
+   "washington"
+  ],
+  "prices": 104.044,
+  "analyst": 114990,
+  "low": 75770,
+  "high": 149270,
+  "network": 86110,
+  "support": 63110,
+  "jobs": 300,
+  "growth": 0.0,
+  "openings": 10
+ },
+ {
+  "id": "arizona",
+  "abbr": "AZ",
+  "name": "Arizona",
+  "near": [
+   "california",
+   "nevada",
+   "new-mexico",
+   "utah"
+  ],
+  "prices": 101.328,
+  "analyst": 125260,
+  "low": 78330,
+  "high": 176390,
+  "network": 68880,
+  "support": 61410,
+  "jobs": 3420,
+  "growth": 34.8,
+  "openings": 390
+ },
+ {
+  "id": "arkansas",
+  "abbr": "AR",
+  "name": "Arkansas",
+  "near": [
+   "louisiana",
+   "mississippi",
+   "missouri",
+   "oklahoma",
+   "tennessee",
+   "texas"
+  ],
+  "prices": 86.075,
+  "analyst": 103490,
+  "low": 59410,
+  "high": 140900,
+  "network": 59460,
+  "support": 46360,
+  "jobs": 1460,
+  "growth": 36.0,
+  "openings": 90
+ },
+ {
+  "id": "california",
+  "abbr": "CA",
+  "name": "California",
+  "near": [
+   "arizona",
+   "nevada",
+   "oregon"
+  ],
+  "prices": 111.341,
+  "analyst": 138570,
+  "low": 66070,
+  "high": 221000,
+  "network": 79190,
+  "support": 79570,
+  "jobs": 15570,
+  "growth": 29.1,
+  "openings": 1400
+ },
+ {
+  "id": "colorado",
+  "abbr": "CO",
+  "name": "Colorado",
+  "near": [
+   "kansas",
+   "nebraska",
+   "new-mexico",
+   "utah",
+   "wyoming"
+  ],
+  "prices": 103.554,
+  "analyst": 135220,
+  "low": 87560,
+  "high": 208650,
+  "network": 82750,
+  "support": 71900,
+  "jobs": 5700,
+  "growth": 51.2,
+  "openings": 670
+ },
+ {
+  "id": "connecticut",
+  "abbr": "CT",
+  "name": "Connecticut",
+  "near": [
+   "massachusetts",
+   "new-york",
+   "rhode-island"
+  ],
+  "prices": 104.062,
+  "analyst": 130570,
+  "low": 79780,
+  "high": 175590,
+  "network": 81890,
+  "support": 70210,
+  "jobs": 1170,
+  "growth": 25.0,
+  "openings": 100
+ },
+ {
+  "id": "delaware",
+  "abbr": "DE",
+  "name": "Delaware",
+  "near": [
+   "maryland",
+   "new-jersey",
+   "pennsylvania"
+  ],
+  "prices": 98.269,
+  "analyst": 137030,
+  "low": 82500,
+  "high": 184990,
+  "network": 60580,
+  "support": 62160,
+  "jobs": 720,
+  "growth": 18.9,
+  "openings": 50
+ },
+ {
+  "id": "district-of-columbia",
+  "abbr": "DC",
+  "name": "District of Columbia",
+  "near": [
+   "maryland",
+   "virginia"
+  ],
+  "prices": 108.621,
+  "analyst": 135090,
+  "low": 86280,
+  "high": 189510,
+  "network": 91370,
+  "support": 80950,
+  "jobs": 1510,
+  "growth": 12.3,
+  "openings": 140
+ },
+ {
+  "id": "florida",
+  "abbr": "FL",
+  "name": "Florida",
+  "near": [
+   "alabama",
+   "georgia"
+  ],
+  "prices": 102.074,
+  "analyst": 124860,
+  "low": 75410,
+  "high": 174600,
+  "network": 75740,
+  "support": 58740,
+  "jobs": 14220,
+  "growth": 39.6,
+  "openings": 1390
+ },
+ {
+  "id": "georgia",
+  "abbr": "GA",
+  "name": "Georgia",
+  "near": [
+   "alabama",
+   "florida",
+   "north-carolina",
+   "south-carolina",
+   "tennessee"
+  ],
+  "prices": 95.414,
+  "analyst": 128970,
+  "low": 77060,
+  "high": 178650,
+  "network": 79180,
+  "support": 60440,
+  "jobs": 6290,
+  "growth": 31.9,
+  "openings": 510
+ },
+ {
+  "id": "hawaii",
+  "abbr": "HI",
+  "name": "Hawaii",
+  "near": [
+   "california"
+  ],
+  "prices": 109.812,
+  "analyst": 126250,
+  "low": 76390,
+  "high": 172780,
+  "network": 83620,
+  "support": 56760,
+  "jobs": 580,
+  "growth": 24.6,
+  "openings": 50
+ },
+ {
+  "id": "idaho",
+  "abbr": "ID",
+  "name": "Idaho",
+  "near": [
+   "montana",
+   "nevada",
+   "oregon",
+   "utah",
+   "washington",
+   "wyoming"
+  ],
+  "prices": 97.433,
+  "network": 63340,
+  "support": 59170,
+  "jobs": 840,
+  "growth": 38.3,
+  "openings": 70
+ },
+ {
+  "id": "illinois",
+  "abbr": "IL",
+  "name": "Illinois",
+  "near": [
+   "indiana",
+   "iowa",
+   "kentucky",
+   "missouri",
+   "wisconsin"
+  ],
+  "prices": 99.726,
+  "analyst": 124180,
+  "low": 78760,
+  "high": 172830,
+  "network": 68530,
+  "support": 59860,
+  "jobs": 5260,
+  "growth": 20.6,
+  "openings": 340
+ },
+ {
+  "id": "indiana",
+  "abbr": "IN",
+  "name": "Indiana",
+  "near": [
+   "illinois",
+   "kentucky",
+   "michigan",
+   "ohio"
+  ],
+  "prices": 92.487,
+  "analyst": 101420,
+  "low": 60450,
+  "high": 163370,
+  "network": 73100,
+  "support": 56510,
+  "jobs": 2260,
+  "growth": 39.3,
+  "openings": 250
+ },
+ {
+  "id": "iowa",
+  "abbr": "IA",
+  "name": "Iowa",
+  "near": [
+   "illinois",
+   "minnesota",
+   "missouri",
+   "nebraska",
+   "south-dakota",
+   "wisconsin"
+  ],
+  "prices": 89.613,
+  "analyst": 119710,
+  "low": 71550,
+  "high": 169620,
+  "network": 64600,
+  "support": 58810,
+  "jobs": 1160,
+  "growth": 28.4,
+  "openings": 100
+ },
+ {
+  "id": "kansas",
+  "abbr": "KS",
+  "name": "Kansas",
+  "near": [
+   "colorado",
+   "missouri",
+   "nebraska",
+   "oklahoma"
+  ],
+  "prices": 91.446,
+  "analyst": 100620,
+  "low": 63730,
+  "high": 155490,
+  "network": 60060,
+  "support": 56150,
+  "jobs": 1830,
+  "growth": 25.4,
+  "openings": 120
+ },
+ {
+  "id": "kentucky",
+  "abbr": "KY",
+  "name": "Kentucky",
+  "near": [
+   "illinois",
+   "indiana",
+   "missouri",
+   "ohio",
+   "tennessee",
+   "virginia",
+   "west-virginia"
+  ],
+  "prices": 90.787,
+  "analyst": 103630,
+  "low": 64650,
+  "high": 157810,
+  "support": 57850,
+  "jobs": 1680,
+  "growth": 5.6,
+  "openings": 110
+ },
+ {
+  "id": "louisiana",
+  "abbr": "LA",
+  "name": "Louisiana",
+  "near": [
+   "arkansas",
+   "mississippi",
+   "texas"
+  ],
+  "prices": 87.763,
+  "analyst": 92990,
+  "low": 66660,
+  "high": 139190,
+  "network": 58680,
+  "support": 52440,
+  "jobs": 720,
+  "growth": 27.1,
+  "openings": 50
+ },
+ {
+  "id": "maine",
+  "abbr": "ME",
+  "name": "Maine",
+  "near": [
+   "new-hampshire",
+   "massachusetts"
+  ],
+  "prices": 97.113,
+  "analyst": 101730,
+  "low": 63210,
+  "high": 181020,
+  "network": 72990,
+  "support": 60890,
+  "jobs": 400,
+  "growth": 23.6,
+  "openings": 20
+ },
+ {
+  "id": "maryland",
+  "abbr": "MD",
+  "name": "Maryland",
+  "near": [
+   "delaware",
+   "district-of-columbia",
+   "pennsylvania",
+   "virginia",
+   "west-virginia"
+  ],
+  "prices": 103.986,
+  "analyst": 139640,
+  "low": 79130,
+  "high": 216570,
+  "network": 96680,
+  "support": 64750,
+  "jobs": 8650,
+  "growth": 27.8,
+  "openings": 850
+ },
+ {
+  "id": "massachusetts",
+  "abbr": "MA",
+  "name": "Massachusetts",
+  "near": [
+   "connecticut",
+   "new-hampshire",
+   "new-york",
+   "rhode-island",
+   "vermont"
+  ],
+  "prices": 106.732,
+  "analyst": 136550,
+  "low": 85790,
+  "high": 226190,
+  "network": 88650,
+  "support": 75070,
+  "jobs": 6100,
+  "growth": 20.4,
+  "openings": 450
+ },
+ {
+  "id": "michigan",
+  "abbr": "MI",
+  "name": "Michigan",
+  "near": [
+   "indiana",
+   "ohio",
+   "wisconsin"
+  ],
+  "prices": 95.062,
+  "analyst": 106230,
+  "low": 64150,
+  "high": 165730,
+  "network": 65900,
+  "support": 56240,
+  "jobs": 3280,
+  "growth": 22.0,
+  "openings": 260
+ },
+ {
+  "id": "minnesota",
+  "abbr": "MN",
+  "name": "Minnesota",
+  "near": [
+   "iowa",
+   "north-dakota",
+   "south-dakota",
+   "wisconsin"
+  ],
+  "prices": 99.611,
+  "analyst": 130710,
+  "low": 83140,
+  "high": 169750,
+  "network": 76000,
+  "support": 63630,
+  "jobs": 2680,
+  "growth": 22.3,
+  "openings": 200
+ },
+ {
+  "id": "mississippi",
+  "abbr": "MS",
+  "name": "Mississippi",
+  "near": [
+   "alabama",
+   "arkansas",
+   "louisiana",
+   "tennessee"
+  ],
+  "prices": 88.0,
+  "analyst": 87690,
+  "low": 51170,
+  "high": 138900,
+  "network": 63410,
+  "support": 52230,
+  "jobs": 480,
+  "growth": 69.5,
+  "openings": 80
+ },
+ {
+  "id": "missouri",
+  "abbr": "MO",
+  "name": "Missouri",
+  "near": [
+   "arkansas",
+   "illinois",
+   "iowa",
+   "kansas",
+   "kentucky",
+   "nebraska",
+   "oklahoma",
+   "tennessee"
+  ],
+  "prices": 91.116,
+  "analyst": 103440,
+  "low": 60700,
+  "high": 161430,
+  "network": 72780,
+  "support": 59770,
+  "jobs": 3260,
+  "growth": 27.2,
+  "openings": 360
+ },
+ {
+  "id": "montana",
+  "abbr": "MT",
+  "name": "Montana",
+  "near": [
+   "idaho",
+   "north-dakota",
+   "south-dakota",
+   "wyoming"
+  ],
+  "prices": 96.811,
+  "analyst": 81950,
+  "low": 57000,
+  "high": 158220,
+  "network": 61150,
+  "support": 58460,
+  "jobs": 380
+ },
+ {
+  "id": "nebraska",
+  "abbr": "NE",
+  "name": "Nebraska",
+  "near": [
+   "colorado",
+   "iowa",
+   "kansas",
+   "missouri",
+   "south-dakota",
+   "wyoming"
+  ],
+  "prices": 92.196,
+  "analyst": 92550,
+  "low": 66630,
+  "high": 147150,
+  "network": 65450,
+  "support": 60830,
+  "jobs": 1210,
+  "growth": 24.2,
+  "openings": 100
+ },
+ {
+  "id": "nevada",
+  "abbr": "NV",
+  "name": "Nevada",
+  "near": [
+   "arizona",
+   "california",
+   "idaho",
+   "oregon",
+   "utah"
+  ],
+  "prices": 101.482,
+  "analyst": 106200,
+  "low": 57160,
+  "high": 178990,
+  "network": 85790,
+  "support": 57870,
+  "jobs": 1330,
+  "growth": 25.4,
+  "openings": 130
+ },
+ {
+  "id": "new-hampshire",
+  "abbr": "NH",
+  "name": "New Hampshire",
+  "near": [
+   "maine",
+   "massachusetts",
+   "vermont"
+  ],
+  "prices": 104.388,
+  "analyst": 124000,
+  "low": 61940,
+  "high": 187820,
+  "network": 72330,
+  "support": 60660,
+  "jobs": 590,
+  "growth": 25.3,
+  "openings": 60
+ },
+ {
+  "id": "new-jersey",
+  "abbr": "NJ",
+  "name": "New Jersey",
+  "near": [
+   "delaware",
+   "new-york",
+   "pennsylvania"
+  ],
+  "prices": 109.91,
+  "analyst": 134820,
+  "low": 86860,
+  "high": 204220,
+  "network": 87440,
+  "support": 64470,
+  "jobs": 4860,
+  "growth": 23.0,
+  "openings": 380
+ },
+ {
+  "id": "new-mexico",
+  "abbr": "NM",
+  "name": "New Mexico",
+  "near": [
+   "arizona",
+   "colorado",
+   "oklahoma",
+   "texas"
+  ],
+  "prices": 93.618,
+  "analyst": 130070,
+  "low": 99100,
+  "high": 199990,
+  "network": 64550,
+  "support": 53280,
+  "jobs": 2470,
+  "growth": 36.5,
+  "openings": 170
+ },
+ {
+  "id": "new-york",
+  "abbr": "NY",
+  "name": "New York",
+  "near": [
+   "connecticut",
+   "massachusetts",
+   "new-jersey",
+   "pennsylvania",
+   "vermont"
+  ],
+  "prices": 108.843,
+  "analyst": 134660,
+  "low": 83110,
+  "high": 216220,
+  "network": 77540,
+  "support": 72560,
+  "jobs": 10060,
+  "growth": 20.4,
+  "openings": 720
+ },
+ {
+  "id": "north-carolina",
+  "abbr": "NC",
+  "name": "North Carolina",
+  "near": [
+   "georgia",
+   "south-carolina",
+   "tennessee",
+   "virginia"
+  ],
+  "prices": 92.248,
+  "analyst": 131540,
+  "low": 77150,
+  "high": 173670,
+  "support": 60120,
+  "jobs": 8670,
+  "growth": 27.7,
+  "openings": 580
+ },
+ {
+  "id": "north-dakota",
+  "abbr": "ND",
+  "name": "North Dakota",
+  "near": [
+   "minnesota",
+   "montana",
+   "south-dakota"
+  ],
+  "prices": 91.278,
+  "analyst": 107540,
+  "low": 69480,
+  "high": 139360,
+  "network": 73550,
+  "support": 61310,
+  "jobs": 310,
+  "growth": 31.4,
+  "openings": 30
+ },
+ {
+  "id": "ohio",
+  "abbr": "OH",
+  "name": "Ohio",
+  "near": [
+   "indiana",
+   "kentucky",
+   "michigan",
+   "pennsylvania",
+   "west-virginia"
+  ],
+  "prices": 92.082,
+  "analyst": 110480,
+  "low": 68070,
+  "high": 171450,
+  "network": 70080,
+  "support": 59720,
+  "jobs": 6010,
+  "growth": 25.1,
+  "openings": 420
+ },
+ {
+  "id": "oklahoma",
+  "abbr": "OK",
+  "name": "Oklahoma",
+  "near": [
+   "arkansas",
+   "colorado",
+   "kansas",
+   "missouri",
+   "new-mexico",
+   "texas"
+  ],
+  "prices": 87.234,
+  "analyst": 94000,
+  "low": 56050,
+  "high": 158320,
+  "network": 78740,
+  "support": 52040,
+  "jobs": 1640,
+  "growth": 22.4,
+  "openings": 100
+ },
+ {
+  "id": "oregon",
+  "abbr": "OR",
+  "name": "Oregon",
+  "near": [
+   "california",
+   "idaho",
+   "nevada",
+   "washington"
+  ],
+  "prices": 105.292,
+  "network": 68900,
+  "support": 62840,
+  "jobs": 2250,
+  "growth": 26.4,
+  "openings": 120
+ },
+ {
+  "id": "pennsylvania",
+  "abbr": "PA",
+  "name": "Pennsylvania",
+  "near": [
+   "delaware",
+   "maryland",
+   "new-jersey",
+   "new-york",
+   "ohio",
+   "west-virginia"
+  ],
+  "prices": 97.714,
+  "analyst": 117770,
+  "low": 67840,
+  "high": 170870,
+  "network": 78310,
+  "support": 58670,
+  "jobs": 4660,
+  "growth": 26.3,
+  "openings": 360
+ },
+ {
+  "id": "rhode-island",
+  "abbr": "RI",
+  "name": "Rhode Island",
+  "near": [
+   "connecticut",
+   "massachusetts"
+  ],
+  "prices": 101.965,
+  "analyst": 109420,
+  "low": 74880,
+  "high": 170180,
+  "network": 82970,
+  "support": 62510,
+  "jobs": 710,
+  "growth": 18.6,
+  "openings": 60
+ },
+ {
+  "id": "south-carolina",
+  "abbr": "SC",
+  "name": "South Carolina",
+  "near": [
+   "georgia",
+   "north-carolina"
+  ],
+  "prices": 91.97,
+  "analyst": 105800,
+  "low": 66410,
+  "high": 166530,
+  "network": 76790,
+  "support": 52080,
+  "jobs": 1720,
+  "growth": 33.8,
+  "openings": 140
+ },
+ {
+  "id": "south-dakota",
+  "abbr": "SD",
+  "name": "South Dakota",
+  "near": [
+   "iowa",
+   "minnesota",
+   "montana",
+   "nebraska",
+   "north-dakota",
+   "wyoming"
+  ],
+  "prices": 91.047,
+  "analyst": 116640,
+  "low": 71610,
+  "high": 161700,
+  "network": 53650,
+  "support": 48260,
+  "jobs": 770,
+  "growth": 33.2,
+  "openings": 30
+ },
+ {
+  "id": "tennessee",
+  "abbr": "TN",
+  "name": "Tennessee",
+  "near": [
+   "alabama",
+   "arkansas",
+   "georgia",
+   "kentucky",
+   "mississippi",
+   "missouri",
+   "north-carolina",
+   "virginia"
+  ],
+  "prices": 93.134,
+  "analyst": 115430,
+  "low": 63870,
+  "high": 250590,
+  "network": 77640,
+  "support": 55990,
+  "jobs": 3330,
+  "growth": 29.4,
+  "openings": 250
+ },
+ {
+  "id": "texas",
+  "abbr": "TX",
+  "name": "Texas",
+  "near": [
+   "arkansas",
+   "louisiana",
+   "new-mexico",
+   "oklahoma"
+  ],
+  "prices": 96.748,
+  "analyst": 129890,
+  "low": 77990,
+  "high": 178550,
+  "network": 66780,
+  "support": 59490,
+  "jobs": 16130,
+  "growth": 41.2,
+  "openings": 1340
+ },
+ {
+  "id": "utah",
+  "abbr": "UT",
+  "name": "Utah",
+  "near": [
+   "arizona",
+   "colorado",
+   "idaho",
+   "nevada",
+   "wyoming"
+  ],
+  "prices": 101.746,
+  "analyst": 99690,
+  "low": 48630,
+  "high": 168830,
+  "support": 61110,
+  "jobs": 1910,
+  "growth": 36.6,
+  "openings": 170
+ },
+ {
+  "id": "vermont",
+  "abbr": "VT",
+  "name": "Vermont",
+  "near": [
+   "massachusetts",
+   "new-hampshire",
+   "new-york"
+  ],
+  "prices": 97.998,
+  "analyst": 109750,
+  "low": 74840,
+  "high": 179130,
+  "network": 72400,
+  "support": 63030,
+  "jobs": 220,
+  "growth": 21.0,
+  "openings": 10
+ },
+ {
+  "id": "virginia",
+  "abbr": "VA",
+  "name": "Virginia",
+  "near": [
+   "district-of-columbia",
+   "kentucky",
+   "maryland",
+   "north-carolina",
+   "tennessee",
+   "west-virginia"
+  ],
+  "prices": 99.307,
+  "analyst": 134900,
+  "low": 81410,
+  "high": 205750,
+  "network": 76760,
+  "support": 65040,
+  "jobs": 19120,
+  "growth": 29.5,
+  "openings": 1820
+ },
+ {
+  "id": "washington",
+  "abbr": "WA",
+  "name": "Washington",
+  "near": [
+   "idaho",
+   "oregon"
+  ],
+  "prices": 108.423,
+  "analyst": 154940,
+  "low": 96730,
+  "high": 211720,
+  "network": 101750,
+  "support": 75220,
+  "jobs": 6030,
+  "growth": 29.4,
+  "openings": 470
+ },
+ {
+  "id": "west-virginia",
+  "abbr": "WV",
+  "name": "West Virginia",
+  "near": [
+   "kentucky",
+   "maryland",
+   "ohio",
+   "pennsylvania",
+   "virginia"
+  ],
+  "prices": 87.371,
+  "network": 46840,
+  "support": 55350
+ },
+ {
+  "id": "wisconsin",
+  "abbr": "WI",
+  "name": "Wisconsin",
+  "near": [
+   "illinois",
+   "iowa",
+   "michigan",
+   "minnesota"
+  ],
+  "prices": 93.525,
+  "analyst": 101550,
+  "low": 62110,
+  "high": 162260,
+  "network": 81010,
+  "support": 58810,
+  "jobs": 2130,
+  "growth": 25.3,
+  "openings": 150
+ },
+ {
+  "id": "wyoming",
+  "abbr": "WY",
+  "name": "Wyoming",
+  "near": [
+   "colorado",
+   "idaho",
+   "montana",
+   "nebraska",
+   "south-dakota",
+   "utah"
+  ],
+  "prices": 93.812,
+  "analyst": 98710,
+  "low": 75580,
+  "high": 198230,
+  "network": 61780,
+  "support": 65100,
+  "jobs": 140
+ }
+]

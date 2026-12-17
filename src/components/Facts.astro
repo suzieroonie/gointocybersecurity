@@ -1,0 +1,14 @@
+---
+interface Props { items: { label: string; value: string }[]; wide?: boolean }
+const { items, wide = false } = Astro.props;
+---
+{items.length > 0 && (
+  <dl class:list={['facts', { wide }]}>
+    {items.map((fact) => <div><dt class="text-small text-ink-soft">{fact.label}</dt><dd class="mt-0.5 font-display text-title-s font-bold">{fact.value}</dd></div>)}
+  </dl>
+)}
+<style>
+  .facts { display: grid; }
+  .facts > div { padding-block: 0.8rem; border-top: 1px solid var(--color-rule-strong); }
+  .wide { grid-template-columns: repeat(auto-fit, minmax(min(12rem, 100%), 1fr)); gap: 0 2.5rem; }
+</style>

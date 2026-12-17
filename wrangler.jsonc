@@ -1,5 +1,11 @@
 {
   "name": "gointocybersecurity",
   "compatibility_date": "2026-12-01",
-  "assets": { "directory": "./dist", "not_found_handling": "404-page" }
+  "main": "worker/index.ts",
+  "assets": { "directory": "./dist", "binding": "ASSETS", "not_found_handling": "404-page", "run_worker_first": ["/api/*"] },
+  // Sends contact form messages. The address they go to is the CONTACT_TO secret in Cloudflare.
+  "send_email": [{ "name": "EMAIL" }],
+  // At most 3 messages a minute from one visitor.
+  "ratelimits": [{ "name": "LIMIT", "namespace_id": "7302", "simple": { "limit": 3, "period": 60 } }],
+  "observability": { "enabled": true }
 }

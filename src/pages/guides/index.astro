@@ -1,0 +1,13 @@
+---
+import { getCollection } from 'astro:content';
+import Hub from '../../layouts/Hub.astro';
+import LinkList from '../../components/LinkList.astro';
+import { byOrder } from '../../lib';
+const all = byOrder(await getCollection('guides'));
+const groups = ['Getting started', 'Paying for it', 'Getting hired'] as const;
+---
+<Hub title="Cybersecurity Guides for Beginners" description="Plain-English guides to starting a cybersecurity career: no experience, costs, financial aid, choosing a school, resumes and interviews." name="Guides" path="/guides/" h1="Guides for beginners" lead="Short answers to the questions that come up before, during and after training.">
+  <div class="bg-surface px-gutter py-band"><div class="mx-auto grid max-w-page gap-16">
+    {groups.map((name) => <section><h2 class="text-title-l">{name}</h2><div class="mt-6"><LinkList items={all.filter((e) => e.data.group === name).map((e) => ({ href: `/guides/${e.id}/`, short: e.data.short, blurb: e.data.blurb }))} /></div></section>)}
+  </div></div>
+</Hub>

@@ -1,0 +1,9 @@
+---
+import { getCollection, render, type CollectionEntry } from 'astro:content';
+import Article from '../../layouts/Article.astro';
+export const getStaticPaths = async () => (await getCollection('guides')).map((entry) => ({ params: { slug: entry.id }, props: { entry } }));
+interface Props { entry: CollectionEntry<'guides'> }
+const { entry } = Astro.props;
+const { Content } = await render(entry);
+---
+<Article data={entry.data} path={`/guides/${entry.id}/`} section={['Guides', '/guides/']}><Content /></Article>
