@@ -19,7 +19,7 @@
     "low": 47120,
     "middle": 76220,
     "high": 127780,
-    "need": "Usually an associate degree, or a diploma plus IT certifications",
+    "need": "An associate degree, or a diploma plus IT certifications",
     "does": "Keep a company's network up, and learn what normal looks like.",
     "short": "Network support"
   },
@@ -31,7 +31,7 @@
     "low": 75090,
     "middle": 129180,
     "high": 199850,
-    "need": "Usually a bachelor's degree and a few years in IT",
+    "need": "A bachelor's degree and a few years in IT",
     "does": "The cases upstairs, with bigger stakes.",
     "short": "Security analyst"
   }
