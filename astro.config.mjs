@@ -2,6 +2,7 @@ import { readFileSync, readdirSync } from 'node:fs';
 import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
 import tailwindcss from '@tailwindcss/vite';
+import newTab from './new-tab.mjs';
 
 // The date each page last changed, for the sitemap. Written pages use their own "updated" date.
 const read = (path) => readFileSync(new URL(path, import.meta.url), 'utf8');
@@ -17,6 +18,6 @@ for (const folder of ['careers', 'training', 'exams', 'guides', 'site']) {
 export default defineConfig({
   site: 'https://gointocybersecurity.com',
   trailingSlash: 'always',
-  integrations: [sitemap({ serialize: (item) => ({ ...item, lastmod: changed[new URL(item.url).pathname] ?? dates.records }) })],
+  integrations: [sitemap({ serialize: (item) => ({ ...item, lastmod: changed[new URL(item.url).pathname] ?? dates.records }) }), newTab()],
   vite: { plugins: [tailwindcss()] },
 });

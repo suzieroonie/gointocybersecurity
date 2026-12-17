@@ -34,6 +34,7 @@ Run `check` and `build` before every commit. Both must pass with no errors.
 
 - Choose the element by meaning: `header`, `nav`, `main`, `article`, `section`, `aside`, `footer`, `table`, `dl`. Use `div` and `span` only when nothing else fits.
 - One `h1` per page. Never skip a heading level or pick one for its size.
+- Links to other websites open in a new tab. `new-tab.mjs` adds this to every page at build time, so don't add `target` by hand. ESYOH widgets need their own `new_window: 'y'` setting.
 - Links go somewhere; buttons do something. Never put a click handler on a `div`.
 - Every form field has a visible `label`. Placeholder text is not a label.
 - Data tables have a `caption` and `th` cells with `scope`.
