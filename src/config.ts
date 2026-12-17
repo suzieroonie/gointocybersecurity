@@ -9,6 +9,8 @@ export const site = {
   launched,
   // Shown as the editor on written pages and the About page. Use real people only.
   author: 'Jill Caren',
+  // Clicky visitor stats (clicky.com). Goes on every page through Base.astro.
+  clickyId: '101516451',
 } as const;
 
 // ESYOH school listings. Until the site is approved, leave `live` false and the IDs blank.

@@ -46,6 +46,7 @@ Run `check` and `build` before every commit. Both must pass with no errors.
 - Use `client:visible` or `client:idle`. Use `client:load` only if it must work the moment the page opens. Avoid `client:only`.
 - Content must still be readable with JavaScript turned off.
 - Ask before adding a UI framework or any client-side dependency.
+- `Base.astro` loads Clicky visitor stats on every page (Jill asked for this). Every page must use that layout. If tracking changes, update the privacy page too.
 
 ## Design tokens
 

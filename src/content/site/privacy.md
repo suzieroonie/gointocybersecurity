@@ -20,7 +20,11 @@ The practice cases and school filters run on your own device. Your answers aren'
 
 Like nearly every website, ours is delivered by a hosting company, Cloudflare. It keeps basic technical records, such as IP addresses and pages requested, to keep the site secure and working.
 
-Cloudflare also adds a small script that counts visits and measures how quickly pages load. We use the totals to see which pages are useful and whether anything is slow.
+Cloudflare also adds a small script that counts visits and measures how quickly pages load.
+
+## How we count visits
+
+We use a service called Clicky to see how many people visit, which pages they read, how they found us, what kind of device they use and roughly where they are. We use its standard privacy settings, which shorten IP addresses and don't use tracking cookies. We use this only to improve the site. You can read [how Clicky handles privacy](https://clicky.com/help/faq/privacy).
 
 ## If you use our contact form
 
