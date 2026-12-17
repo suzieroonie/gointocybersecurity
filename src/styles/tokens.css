@@ -57,7 +57,7 @@
   --text-title-l--line-height: 1;
   --text-choice: clamp(2.25rem, 1.8rem + 1.6vw, 3.25rem);
   --text-choice--line-height: 1;
-  --text-title-xl: clamp(3.4rem, 0.6rem + 5.9vw, 6.25rem);
+  --text-title-xl: clamp(3.4rem, 0.6rem + 5.9vw, 6rem);
   --text-title-xl--line-height: 0.95;
 
   --spacing: 0.25rem;
