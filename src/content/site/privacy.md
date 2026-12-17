@@ -24,7 +24,7 @@ Cloudflare also adds a small script that counts visits and measures how quickly 
 
 ## How we count visits
 
-We use a service called Clicky to see how many people visit, which pages they read, how they found us, what kind of device they use and roughly where they are. Clicky receives your IP address, a number that identifies your internet connection, and may set a cookie, a small file in your browser, to tell new visitors from returning ones. We use this only to improve the site. You can read [how Clicky handles privacy](https://clicky.com/help/faq/privacy).
+We use a service called Clicky to see how many people visit, which pages they read, how they found us, what kind of device they use and roughly where they are. Clicky records your IP address, a number that identifies your internet connection. It also sets a cookie, a small file in your browser, to tell new visitors from returning ones. If you visit from Brazil or the European Economic Area, Clicky shortens your IP address and doesn't use tracking cookies. We use this only to improve the site. You can read [how Clicky handles privacy](https://clicky.com/help/faq/privacy).
 
 ## If you use our contact form
 
