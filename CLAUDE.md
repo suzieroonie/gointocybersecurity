@@ -130,6 +130,11 @@ This site earns money from ESYOH school listings. ESYOH reviews a finished site 
 - `src/dates.json` feeds the sitemap. Change `home` when the home page changes and `records` when the school or pay data is rebuilt. Written pages use their own `updated` date.
 - `/llms.txt` builds itself from the content. `robots.txt` allows every crawler, AI tools included.
 
+## Security
+
+- `public/_headers` sets the browser security headers. The Content-Security-Policy leaves scripts unrestricted on purpose, because Clicky and ESYOH load their own code. Test the ESYOH widget after any change there.
+- `workers_dev` and `preview_urls` stay off in `wrangler.jsonc`, so the site has no address that skips Cloudflare's security rules.
+
 ## Contact form
 
 - `worker/index.ts` sends the messages. The address they go to is the `CONTACT_TO` secret in Cloudflare.
